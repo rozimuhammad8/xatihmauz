@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Word (.docx) shablonlari bilan ishlashning umumiy quroli.
+"""Word (.docx) şablonlari bilan işlaşning umumiy quroli.
 
-Ikkala tizim ham shu moduldan foydalanadi:
-  * core  — Shablons/Ariza/*.docx ("Bosh ijtimoiy" arizalari)
+Ikkala tizim ham şu moduldan foydalanadi:
+  * core  — Shablons/Ariza/*.docx ("Boş ijtimoiy" arizalari)
   * xat   — Shablons/reeystr/*.docx ("Reestr tizimi" xatlari)
 
-Asosiy muammo: Word bitta jumlani bir necha <w:r> (run) ga bo'lib tashlaydi
-(imlo tekshiruvi, til belgisi va h.k. sababli), shuning uchun oddiy
-`paragraph.text.replace(...)` ishlamaydi — matn run chegaralaridan o'tib
-almashtirilishi kerak. Shu mantiq uyjoy.py dasturidan olingan va bu yerda
+Asosiy muammo: Word bitta jumlani bir neça <w:r> (run) ga bölib taşlaydi
+(imlo tekşiruvi, til belgisi va h.k. sababli), şuning uçun oddiy
+`paragraph.text.replace(...)` işlamaydi — matn run çegaralaridan ötib
+almaştirilişi kerak. Şu mantiq uyjoy.py dasturidan olingan va bu yerda
 bitta joyda saqlanadi.
 """
 import copy
@@ -23,22 +23,22 @@ class ShablonTopilmadi(Exception):
     """Kerakli .docx shablon fayli topilmadi yoki belgilanmagan.
 
     Ikkala tizim ham (core/docx_export.py, core/xizmat_export.py,
-    reestr/docx_templates.py) shu istisnoni ko'taradi — view'lar buni
-    ushlab, foydalanuvchiga 500-xatolik o'rniga tushunarli xabar ko'rsatadi.
+    reestr/docx_templates.py) şu istisnoni kötaradi — view'lar buni
+    uşlab, foydalanuvçiga 500-xatolik örniga tuşunarli xabar körsatadi.
     """
 
 
 # ------------------------------------------------------------
-# MATN ALMASHTIRISH (run chegaralaridan o'tib)
+# MATN ALMAŞTIRIŞ (run çegaralaridan ötib)
 # ------------------------------------------------------------
 def _replace_once(paragraph, old, new, start=0):
-    """`old`ning `start`dan boshlab birinchi uchrashini `new`ga almashtiradi.
+    """`old`ning `start`dan boşlab birinçi uçraşini `new`ga almaştiradi.
 
-    Qaytadan almashtirilgan matn ichidan qidirmaslik uchun (masalan
-    new="S.MutalibovA" bo'lsa-yu old="S.Mutalibov" bo'lsa, new o'zi old'ni
-    ichiga oladi va har safar qayta topilib cheksiz o'sib ketishi mumkin edi)
-    keyingi qidiruv shu almashtirilgan matndan KEYINGI joydan boshlanadi.
-    Yana uchrashi topilsa uning boshlanish indeksini, topilmasa None qaytaradi.
+    Qaytadan almaştirilgan matn içidan qidirmaslik uçun (masalan
+    new="S.MutalibovA" bölsa-yu old="S.Mutalibov" bölsa, new özi old'ni
+    içiga oladi va har safar qayta topilib çeksiz ösib ketişi mumkin edi)
+    keyingi qidiruv şu almaştirilgan matndan KEYINGI joydan boşlanadi.
+    Yana uçraşi topilsa uning boşlaniş indeksini, topilmasa None qaytaradi.
     """
     runs = paragraph.runs
     full_text = "".join(r.text for r in runs)
@@ -83,9 +83,9 @@ def replace_in_paragraph(paragraph, replacements):
 
 
 def iter_all_paragraphs(doc):
-    """Hujjatdagi BARCHA abzatslar: asosiy matn, jadvallar (ichma-ich ham),
-    kolontitullar. Shablonning qaysi qismida placeholder turganidan qat'i
-    nazar topilishi uchun."""
+    """Hujjatdagi BARÇA abzatslar: asosiy matn, jadvallar (içma-iç ham),
+    kolontitullar. Şablonning qaysi qismida placeholder turganidan qat'i
+    nazar topilişi uçun."""
 
     def from_table(table):
         for row in table.rows:
@@ -113,7 +113,7 @@ def replace_in_doc(doc, replacements):
 # ABZATS DARAJASIDAGI AMALLAR
 # ------------------------------------------------------------
 def find_paragraph(doc, marker):
-    """Matnida `marker` bo'lgan birinchi abzatsni qaytaradi (topilmasa None)."""
+    """Matnida `marker` bölgan birinçi abzatsni qaytaradi (topilmasa None)."""
     for p in iter_all_paragraphs(doc):
         if marker in p.text:
             return p
@@ -128,13 +128,13 @@ def delete_paragraph(paragraph):
 
 
 def _blank_clone(paragraph):
-    """Abzatsning run'larsiz nusxasi — abzats formatlari (tekislash, chekinish,
-    intervallar) saqlanadi, ichidagi matn esa tozalanadi."""
+    """Abzatsning run'larsiz nusxasi — abzats formatlari (tekislaş, çekiniş,
+    intervallar) saqlanadi, içidagi matn esa tozalanadi."""
     clone = copy.deepcopy(paragraph._p)
     for r in clone.findall(qn("w:r")):
         clone.remove(r)
-    # Word'ning imlo/grammatika belgilari nusxada ortiqcha bo'sh joy hosil
-    # qilmasligi uchun olib tashlanadi.
+    # Word'ning imlo/grammatika belgilari nusxada ortiqça böş joy hosil
+    # qilmasligi uçun olib taşlanadi.
     for tag in ("w:proofErr", "w:bookmarkStart", "w:bookmarkEnd"):
         for el in clone.findall(qn(tag)):
             clone.remove(el)
@@ -142,17 +142,17 @@ def _blank_clone(paragraph):
 
 
 def _source_rpr(paragraph):
-    """Abzatsdagi birinchi run'ning formatlash bloki (<w:rPr>) — yangi
-    run'lar aynan shu shrift/o'lcham/rangni meros qilib oladi."""
+    """Abzatsdagi birinçi run'ning formatlaş bloki (<w:rPr>) — yangi
+    run'lar aynan şu shrift/ölcham/rangni meros qilib oladi."""
     runs = paragraph._p.findall(qn("w:r"))
     return runs[0].find(qn("w:rPr")) if runs else None
 
 
 def _make_run(p_elem, rpr_src, text, bold=None, italic=None):
-    """Yangi <w:r> elementi yasaydi (hujjatga qo'shmaydi).
+    """Yangi <w:r> elementi yasaydi (hujjatga qöşmaydi).
 
-    Format `rpr_src` dan meros olinadi; bold/italic faqat None BO'LMAGANDA
-    ustidan yoziladi, ya'ni shablonning shrifti/o'lchami/rangi saqlanadi.
+    Format `rpr_src` dan meros olinadi; bold/italic faqat None BÖLMAGANDA
+    ustidan yoziladi, ya'ni şablonning shrifti/ölchami/rangi saqlanadi.
     """
     r_elem = p_elem.makeelement(qn("w:r"), {})
     if rpr_src is not None:
@@ -183,9 +183,9 @@ def _make_run(p_elem, rpr_src, text, bold=None, italic=None):
 
 
 def _normalize_segments(item):
-    """Bandni segmentlar ro'yxatiga keltiradi.
+    """Bandni segmentlar röyxatiga keltiradi.
 
-    Qabul qilinadigan ko'rinishlar:
+    Qabul qilinadigan körinişlar:
       "oddiy matn"
       [("matn", {}), ("qalin", {"bold": True})]
     """
@@ -199,13 +199,13 @@ def _normalize_segments(item):
 
 
 def expand_paragraph(paragraph, items):
-    """Marker abzatsini har bir band uchun ALOHIDA abzats bilan almashtiradi.
+    """Marker abzatsini har bir band uçun ALOHIDA abzats bilan almaştiradi.
 
-    `items` — matnlar yoki segment ro'yxatlari. Har bir yangi abzats marker
-    abzatsining formatini (shrift, o'lcham, tekislash, qizil chiziq) meros
-    qiladi, shuning uchun shablonni Wordda qanday bezasangiz, natija ham
-    shunday chiqadi. Bandlar bo'sh bo'lsa, marker abzatsining o'zi ham
-    o'chiriladi.
+    `items` — matnlar yoki segment röyxatlari. Har bir yangi abzats marker
+    abzatsining formatini (şrift, ölçam, tekislaş, qizil çiziq) meros
+    qiladi, şuning uçun şablonni Wordda qanday bezasangiz, natija ham
+    şunday çiqadi. Bandlar böş bölsa, marker abzatsining özi ham
+    öçiriladi.
     """
     rpr_src = _source_rpr(paragraph)
     anchor = paragraph._p
@@ -220,8 +220,8 @@ def expand_paragraph(paragraph, items):
 
 
 def set_paragraph_segments(paragraph, segments):
-    """Abzats ichidagi barcha run'larni yangi segmentlar bilan almashtiradi
-    (abzats formati o'zgarmaydi)."""
+    """Abzats içidagi barça run'larni yangi segmentlar bilan almaştiradi
+    (abzats formati özgarmaydi)."""
     rpr_src = _source_rpr(paragraph)
     p_elem = paragraph._p
     for r in p_elem.findall(qn("w:r")):
@@ -232,8 +232,8 @@ def set_paragraph_segments(paragraph, segments):
 
 
 def _consolidate(paragraph, needle, start=0):
-    """`needle` bir necha run'ga bo'linib ketgan bo'lsa, uni BITTA run ichiga
-    yig'adi va (run indeksi, run ichidagi siljish) juftligini qaytaradi."""
+    """`needle` bir neça run'ga bölinib ketgan bölsa, uni BITTA run içiga
+    yiğadi va (run indeksi, run içidagi siljiş) juftligini qaytaradi."""
     runs = paragraph.runs
     full_text = "".join(r.text for r in runs)
     idx = full_text.find(needle, start)
@@ -266,14 +266,14 @@ def _consolidate(paragraph, needle, start=0):
 
 
 def replace_with_segments(paragraph, placeholder, segments):
-    """`placeholder` matnini FORMATLANGAN segmentlar bilan almashtiradi.
+    """`placeholder` matnini FORMATLANGAN segmentlar bilan almaştiradi.
 
-    expand_paragraph() butun abzatsni almashtirsa, bu funksiya abzats ichidagi
-    bitta so'zni almashtiradi va atrofidagi qo'lda yozilgan matnni tegmay
-    qoldiradi. Shu sababli shablonda jumlani ("Sizning oilangiz foydalanuvida
-    bo'lgan {avto_royxati} mavjudligi sababli.") Wordda erkin tahrirlash
-    mumkin, lekin ro'yxat ichidagi avtomobil rusumi/raqami baribir qalin
-    chiqadi. Almashtirilgan bo'lsa True qaytaradi.
+    expand_paragraph() butun abzatsni almaştirsa, bu funksiya abzats içidagi
+    bitta sözni almaştiradi va atrofidagi qölda yozilgan matnni tegmay
+    qoldiradi. Şu sababli şablonda jumlani ("Sizning oilangiz foydalanuvida
+    bölgan {avto_royxati} mavjudligi sababli.") Wordda erkin tahrirlaş
+    mumkin, lekin röyxat içidagi avtomobil rusumi/raqami baribir qalin
+    çiqadi. Almaştirilgan bölsa True qaytaradi.
     """
     topilgan = _consolidate(paragraph, placeholder)
     if topilgan is None:
@@ -301,25 +301,25 @@ def replace_with_segments(paragraph, placeholder, segments):
 
 
 # ------------------------------------------------------------
-# YUKLAB OLISH FAYL NOMI (Content-Disposition)
+# YUKLAB OLIŞ FAYL NOMI (Content-Disposition)
 # ------------------------------------------------------------
 _TAQIQLANGAN_BELGILAR = re.compile(r'[\/:*?"<>|]+')
 
 
 def _ascii_zaxira_nomi(nomi):
-    """Eski brauzerlar uchun ASCII zaxira nomi: diakritik belgili lotin
-    harflari (unicodedata orqali) oddiy harfga tushiriladi, qolgan ASCII
-    bo'lmagan belgilar (kirilcha va h.k.) olib tashlanadi.
+    """Eski brauzerlar uçun ASCII zaxira nomi: diakritik belgili lotin
+    harflari (unicodedata orqali) oddiy harfga tuşiriladi, qolgan ASCII
+    bölmagan belgilar (kirilça va h.k.) olib taşlanadi.
 
-    Natijada harf/raqam umuman qolmasa (masalan butunlay kirilcha nom —
-    faqat ".docx" kabi kengaytma qoladi), bo'sh qatorga tenglashtiriladi —
-    chaqiruvchi shu holatda umumiy zaxira nomiga (masalan "hujjat.docx")
-    o'tishi uchun."""
+    Natijada harf/raqam umuman qolmasa (masalan butunlay kirilça nom —
+    faqat ".docx" kabi kengaytma qoladi), böş qatorga tenglaştiriladi —
+    çaqiruvçi şu holatda umumiy zaxira nomiga (masalan "hujjat.docx")
+    ötişi uçun."""
     normallashgan = unicodedata.normalize("NFKD", nomi)
     faqat_ascii = normallashgan.encode("ascii", "ignore").decode("ascii")
     faqat_ascii = re.sub(r"[^A-Za-z0-9._-]+", "_", faqat_ascii).strip("_")
-    # Kengaytmani (masalan ".docx") olib tashlab tekshiramiz — aks holda
-    # kengaytmaning o'z harflari "mazmun bor" deb noto'g'ri hisoblanardi.
+    # Kengaytmani (masalan ".docx") olib taşlab tekşiramiz — aks holda
+    # kengaytmaning öz harflari "mazmun bor" deb notöğri hisoblanardi.
     tanasi = re.sub(r"\.[A-Za-z0-9]+$", "", faqat_ascii)
     if not re.search(r"[A-Za-z0-9]", tanasi):
         return ""
@@ -328,8 +328,8 @@ def _ascii_zaxira_nomi(nomi):
 
 def xavfsiz_fayl_nomi(nomi, sukut="hujjat"):
     r"""Fayl nomidan Windows/brauzer taqiqlagan belgilarni (\ / : * ? " < > |)
-    olib tashlaydi va bo'sh joylarni "_" ga almashtiradi. O'zbekcha maxsus
-    harflar (o', g', ʻ, ʼ) SAQLANIB QOLADI — ular Windows uchun taqiqlanmagan,
+    olib taşlaydi va böş joylarni "_" ga almashtiradi. Özbekcha maxsus
+    harflar (ö, ğ, ʻ, ʼ) SAQLANIB QOLADI — ular Windows uçun taqiqlanmagan,
     faqat Content-Disposition sarlavhasida alohida kodlanishi kerak (qarang:
     content_disposition_header)."""
     tozalangan = _TAQIQLANGAN_BELGILAR.sub("", nomi)
@@ -341,20 +341,20 @@ def content_disposition_header(fayl_nomi):
     """`Content-Disposition: attachment; filename=...` qiymatini RFC 6266 ga
     mos tarzda quradi.
 
-    Fuqaro ismida o'zbekcha maxsus belgi (masalan "Go'zaloy" dagi ʻ/' harfi
-    kod nuqtasiga qarab, yoki mobil klaviaturada avtomatik almashtirilgan
-    qayrilgan tirnoq ’) bo'lsa, oddiy `filename="..."` HTTP sarlavhasi
-    Latin-1'ga sig'maydi — Django buni yuborishda xato beradi yoki server
-    proksisi buzilgan sarlavhani butunlay tashlab yuboradi, natijada brauzer
-    umuman nom topolmay "download.docx" deb ataydi (aynan shu xato kuzatilgan).
+    Fuqaro ismida özbekça maxsus belgi (masalan "Gözaloy" dagi ʻ/' harfi
+    kod nuqtasiga qarab, yoki mobil klaviaturada avtomatik almaştirilgan
+    qayrilgan tirnoq ’) bölsa, oddiy `filename="..."` HTTP sarlavhasi
+    Latin-1'ga siğmaydi — Django buni yuborişda xato beradi yoki server
+    proksisi buzilgan sarlavhani butunlay taşlab yuboradi, natijada brauzer
+    umuman nom topolmay "download.docx" deb ataydi (aynan şu xato kuzatilgan).
 
-    Yechim ikkala qiymatni ham beradi:
-      filename="..."   — faqat ASCII zaxira (eski brauzerlar uchun)
-      filename*=UTF-8'' — to'liq, asl nom (RFC 5987 foiz-kodlash bilan;
-                          bu qism har doim ASCII-xavfsiz, chunki quote()
-                          barcha ASCII bo'lmagan baytlarni %XX ko'rinishiga
-                          o'giradi)
-    Zamonaviy brauzerlarning barchasi filename*= ni afzal ko'radi.
+    Yeçim ikkala qiymatni ham beradi:
+      filename="..."   — faqat ASCII zaxira (eski brauzerlar uçun)
+      filename*=UTF-8'' — töliq, asl nom (RFC 5987 foiz-kodlaş bilan;
+                          bu qism har doim ASCII-xavfsiz, çunki quote()
+                          barça ASCII bölmagan baytlarni %XX körinişiga
+                          ögiradi)
+    Zamonaviy brauzerlarning barçasi filename*= ni afzal köradi.
     """
     ascii_nom = _ascii_zaxira_nomi(fayl_nomi) or "hujjat.docx"
     utf8_nom = quote(fayl_nomi, safe="")

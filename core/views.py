@@ -36,7 +36,7 @@ class KirishView(auth_views.LoginView):
 
 @login_required
 def root_redirect(request):
-    """Login qilgandan keyin foydalanuvchining roliga qarab tegishli dashboardga yo'naltiradi."""
+    """Login qilgandan keyin foydalanuvçining roliga qarab tegişli dashboardga yönaltiradi."""
     profil = getattr(request.user, "profil", None)
     rol = profil.rol if profil else XodimProfil.ROL_BOSH_IJTIMOIY
     if rol == XodimProfil.ROL_REESTR:
@@ -108,8 +108,8 @@ class DashboardView(RolTalabMixin, LoginRequiredMixin, TemplateView):
         ctx["xizmat_turlari"] = XizmatHujjati.TUR_CHOICES
         ctx["xizmat_form"] = XizmatHujjatiForm()
 
-        # Talabnoma uchun VM 539-son qarori asosidagi tavsiyalar (core/talabnoma.py).
-        # Maydonlar erkin matnni ham qabul qiladi — bu faqat taklif ro'yxati.
+        # Talabnoma uçun VM 539-son qarori asosidagi tavsiyalar (core/talabnoma.py).
+        # Maydonlar erkin matnni ham qabul qiladi — bu faqat taklif röyxati.
         ctx["talabnoma_tashkilotlari"] = tashkilot_nomlari(ctx["xodim_tuman"])
         ctx["talabnoma_yordamlari"] = barcha_yordamlar()
         ctx["talabnoma_xaritasi_json"] = json.dumps(
@@ -140,7 +140,7 @@ def ariza_create(request):
                 if not ariza.kollegal_qaror:
                     messages.error(
                         request,
-                        "\"Mahalla yettiligi\" sababi tanlanganda kollegal qaror raqami kiritilishi shart.",
+                        "\"Mahalla yettiligi\" sababi tanlanganda kollegal qaror raqami kiritilişi şart.",
                     )
                     return redirect("core:dashboard")
             else:
@@ -149,7 +149,7 @@ def ariza_create(request):
             ariza.rad_sabab_kodlari = []
             ariza.boshqa_sabab_matni = ""
         ariza.save()
-        messages.success(request, "Ariza muvaffaqiyatli qo'shildi.")
+        messages.success(request, "Ariza muvaffaqiyatli qöşildi.")
     else:
         messages.error(request, "Formada xatolik bor: " + "; ".join(
             f"{f}: {', '.join(e)}" for f, e in form.errors.items()
@@ -165,7 +165,7 @@ def _ariza_uchun_ruxsat(request, ariza):
 def ariza_detail(request, pk):
     ariza = get_object_or_404(Ariza, pk=pk)
     if not _ariza_uchun_ruxsat(request, ariza):
-        return HttpResponseForbidden("Sizga bu arizani ko'rishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu arizani körişga ruxsat yöq.")
     return JsonResponse(_ariza_dict(ariza))
 
 
@@ -174,7 +174,7 @@ def ariza_detail(request, pk):
 def ariza_edit(request, pk):
     ariza = get_object_or_404(Ariza, pk=pk)
     if not _ariza_uchun_ruxsat(request, ariza):
-        return HttpResponseForbidden("Sizga bu arizani tahrirlashga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu arizani tahrirlaşga ruxsat yöq.")
 
     form = ArizaForm(request.POST, instance=ariza)
     if form.is_valid():
@@ -186,7 +186,7 @@ def ariza_edit(request, pk):
                 if not ariza.kollegal_qaror:
                     messages.error(
                         request,
-                        "\"Mahalla yettiligi\" sababi tanlanganda kollegal qaror raqami kiritilishi shart.",
+                        "\"Mahalla yettiligi\" sababi tanlanganda kollegal qaror raqami kiritilişi şart.",
                     )
                     return redirect("core:dashboard")
             else:
@@ -208,17 +208,17 @@ def ariza_edit(request, pk):
 def ariza_delete(request, pk):
     ariza = get_object_or_404(Ariza, pk=pk)
     if not _ariza_uchun_ruxsat(request, ariza):
-        return HttpResponseForbidden("Sizga bu arizani o'chirishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu arizani öçirişga ruxsat yöq.")
     ariza.delete()
-    messages.success(request, "Ariza o'chirildi.")
+    messages.success(request, "Ariza öçirildi.")
     return redirect("core:dashboard")
 
 
 def _docx_javobi(buffer, fayl_nomi):
-    """Tayyor .docx ni yuklab olinadigan javobga o'raydi. Fayl nomidagi
-    Windows ruxsat bermaydigan belgilar olib tashlanadi, o'zbekcha maxsus
-    harflar (o', g', ʻ, ʼ) esa RFC 6266 kodlash bilan saqlanadi — aks holda
-    brauzer haqiqiy nomni o'qiy olmay "download.docx" deb qo'yib yuboradi."""
+    """Tayyor .docx ni yuklab olinadigan javobga öraydi. Fayl nomidagi
+    Windows ruxsat bermaydigan belgilar olib taşlanadi, özbekça maxsus
+    harflar (ö, ğ, ʻ, ʼ) esa RFC 6266 kodlaş bilan saqlanadi — aks holda
+    brauzer haqiqiy nomni öqiy olmay "download.docx" deb qöyib yuboradi."""
     xavfsiz_nom = xavfsiz_fayl_nomi(fayl_nomi, sukut="hujjat.docx")
     response = HttpResponse(
         buffer.read(),
@@ -232,7 +232,7 @@ def _docx_javobi(buffer, fayl_nomi):
 def ariza_export(request, pk):
     ariza = get_object_or_404(Ariza, pk=pk)
     if not _ariza_uchun_ruxsat(request, ariza):
-        return HttpResponseForbidden("Sizga bu arizani yuklab olishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu arizani yuklab olişga ruxsat yöq.")
     try:
         buffer, _andoza_nomi = ariza_docx_yaratish(ariza)
     except ShablonTopilmadi as xato:
@@ -242,7 +242,7 @@ def ariza_export(request, pk):
         logger.exception("Ariza eksportida xatolik (ariza id=%s)", ariza.pk)
         messages.error(
             request,
-            "Hujjatni yaratib bo'lmadi. Shablon fayli buzilgan bo'lishi mumkin — "
+            "Hujjatni yaratib bölmadi. Şablon fayli buzilgan bölişi mumkin — "
             "administratorga xabar bering.",
         )
         return redirect("core:dashboard")
@@ -255,7 +255,7 @@ def ariza_export(request, pk):
 def ariza_preview(request, pk):
     ariza = get_object_or_404(Ariza, pk=pk)
     if not _ariza_uchun_ruxsat(request, ariza):
-        return HttpResponseForbidden("Sizga bu arizani ko'rishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu arizani körişga ruxsat yöq.")
     try:
         malumotlar = ariza_preview_malumotlari(ariza)
     except ShablonTopilmadi as xato:
@@ -265,7 +265,7 @@ def ariza_preview(request, pk):
         logger.exception("Ariza preview'ida xatolik (ariza id=%s)", ariza.pk)
         messages.error(
             request,
-            "Hujjatni ko'rsatib bo'lmadi. Shablon fayli buzilgan bo'lishi mumkin — "
+            "Hujjatni körsatib bölmadi. Şablon fayli buzilgan bölişi mumkin — "
             "administratorga xabar bering.",
         )
         return redirect("core:dashboard")
@@ -276,14 +276,14 @@ def ariza_preview(request, pk):
 
 # ============================================================
 # XIZMAT HUJJATLARI (bildirgi / ogohlantirish / talabnoma)
-# Arizalardan alohida: fuqaroga emas, xodim yoki boshqa tashkilotga
-# yoziladi. Ruxsat qoidalari arizalarnikiga to'liq mos.
+# Arizalardan alohida: fuqaroga emas, xodim yoki boshqa taşkilotga
+# yoziladi. Ruxsat qoidalari arizalarnikiga töliq mos.
 # ============================================================
 def _xizmat_dict(hujjat):
     return {
         "id": hujjat.id,
-        # Manzil shu yerda hosil qilinadi — shablondagi JS uni qattiq
-        # yozib qo'ymasligi uchun (URL tuzilishi o'zgarsa ham ishlayveradi).
+        # Manzil şu yerda hosil qilinadi — şablondagi JS uni qattiq
+        # yozib qöymasligi uçun (URL tuzilişi özgarsa ham işlayveradi).
         "edit_url": reverse("core:xizmat_edit", args=[hujjat.id]),
         "turi": hujjat.turi,
         "mahalla": hujjat.mahalla,
@@ -313,7 +313,7 @@ def xizmat_create(request):
         hujjat = form.save(commit=False)
         hujjat.created_by = request.user
         hujjat.save()
-        messages.success(request, "Xizmat hujjati qo'shildi.")
+        messages.success(request, "Xizmat hujjati qöşildi.")
     else:
         messages.error(request, "Formada xatolik bor: " + "; ".join(
             f"{form.fields[f].label if f in form.fields else f}: {', '.join(e)}"
@@ -326,7 +326,7 @@ def xizmat_create(request):
 def xizmat_detail(request, pk):
     hujjat = get_object_or_404(XizmatHujjati, pk=pk)
     if not _xizmat_uchun_ruxsat(request, hujjat):
-        return HttpResponseForbidden("Sizga bu hujjatni ko'rishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu hujjatni körişga ruxsat yöq.")
     return JsonResponse(_xizmat_dict(hujjat))
 
 
@@ -335,7 +335,7 @@ def xizmat_detail(request, pk):
 def xizmat_edit(request, pk):
     hujjat = get_object_or_404(XizmatHujjati, pk=pk)
     if not _xizmat_uchun_ruxsat(request, hujjat):
-        return HttpResponseForbidden("Sizga bu hujjatni tahrirlashga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu hujjatni tahrirlaşga ruxsat yöq.")
     form = XizmatHujjatiForm(request.POST, instance=hujjat)
     if form.is_valid():
         form.save()
@@ -353,9 +353,9 @@ def xizmat_edit(request, pk):
 def xizmat_delete(request, pk):
     hujjat = get_object_or_404(XizmatHujjati, pk=pk)
     if not _xizmat_uchun_ruxsat(request, hujjat):
-        return HttpResponseForbidden("Sizga bu hujjatni o'chirishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu hujjatni öçirişga ruxsat yöq.")
     hujjat.delete()
-    messages.success(request, "Xizmat hujjati o'chirildi.")
+    messages.success(request, "Xizmat hujjati öçirildi.")
     return redirect("core:dashboard")
 
 
@@ -363,7 +363,7 @@ def xizmat_delete(request, pk):
 def xizmat_export(request, pk):
     hujjat = get_object_or_404(XizmatHujjati, pk=pk)
     if not _xizmat_uchun_ruxsat(request, hujjat):
-        return HttpResponseForbidden("Sizga bu hujjatni yuklab olishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu hujjatni yuklab olişga ruxsat yöq.")
     try:
         buffer, _shablon = xizmat_docx_yaratish(hujjat)
     except ShablonTopilmadi as xato:
@@ -373,7 +373,7 @@ def xizmat_export(request, pk):
         logger.exception("Xizmat hujjati eksportida xatolik (id=%s)", hujjat.pk)
         messages.error(
             request,
-            "Hujjatni yaratib bo'lmadi. Shablon fayli buzilgan bo'lishi mumkin — "
+            "Hujjatni yaratib bölmadi. Şablon fayli buzilgan bölişi mumkin — "
             "administratorga xabar bering.",
         )
         return redirect("core:dashboard")

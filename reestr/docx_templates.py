@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 """Reestr tizimi xatlarini Shablons/reeystr/*.docx asosida yaratadi.
 
-Ilgari xat butunlay kodda qurilardi (docx_generator.py) — jumlani o'zgartirish
-uchun Python faylini tahrirlash kerak edi. Endi "Bosh ijtimoiy" arizalaridagi
-kabi tayyor .docx shablon o'qiladi va ichidagi placeholder'lar to'ldiriladi,
-ya'ni matnni Wordda ochib tahrirlash kifoya.
+Ilgari xat butunlay kodda qurilardi (docx_generator.py) — jumlani özgartiriş
+uçun Python faylini tahrirlaş kerak edi. Endi "Boş ijtimoiy" arizalaridagi
+kabi tayyor .docx shablon öqiladi va içidagi placeholder'lar töldiriladi,
+ya'ni matnni Wordda oçib tahrirlaş kifoya.
 
-Shablonda uch xil belgi ishlatiladi:
+Şablonda uç xil belgi işlatiladi:
 
-  {fio}, {ariza_sanasi} ...   — oddiy matn bilan almashtiriladi
-  {avto_royxati} ...          — formatlangan (ichida qalin qismi bor) ro'yxat
-  {?avtoRad} ...              — abzats boshidagi SHART: sharti bajarilmasa
-                                butun abzats hujjatdan o'chiriladi
+  {fio}, {ariza_sanasi} ...   — oddiy matn bilan almaştiriladi
+  {avto_royxati} ...          — formatlangan (içida qalin qismi bor) röyxat
+  {?avtoRad} ...              — abzats boşidagi ŞART: şarti bajarilmasa
+                                butun abzats hujjatdan öçiriladi
 
-Shablon fayli topilmasa yoki papka o'chirilgan bo'lsa, ShablonTopilmadi
-ko'tariladi (qarang: reestr/views.py xat_export) — kod-asosidagi zaxira
-generator yo'q, yagona manba shablon fayllari.
+Şablon fayli topilmasa yoki papka öçirilgan bölsa, ShablonTopilmadi
+kötariladi (qarang: reestr/views.py xat_export) — kod-asosidagi zaxira
+generator yöq, yagona manba shablon fayllari.
 """
 import io
 
@@ -36,29 +36,29 @@ from .shablon_qurish import SHABLONLAR
 
 
 def shablon_yolini_topish(template):
-    """Shablon kodiga mos (.docx yo'li, fayl nomi) juftligi.
+    """Şablon kodiga mos (.docx yöli, fayl nomi) juftligi.
 
     core.docx_export.shablon_yolini_topish() bilan bir xil ism va
-    xatti-harakat — ikkala tizim ham xuddi shu tarzda ShablonTopilmadi
-    ko'taradi.
+    xatti-harakat — ikkala tizim ham xuddi şu tarzda ShablonTopilmadi
+    kötaradi.
     """
     kirish = SHABLONLAR.get(template)
     if not kirish:
         raise ShablonTopilmadi(
-            f"\"{template}\" shabloni uchun .docx fayli belgilanmagan."
+            f"\"{template}\" şabloni uçun .docx fayli belgilanmagan."
         )
     fayl_nomi = kirish[0]
     yol = settings.REESTR_SHABLONLAR_DIR / fayl_nomi
     if not yol.exists():
         raise ShablonTopilmadi(
-            f"Shablon fayli topilmadi: Shablons/reeystr/{fayl_nomi}. "
-            "Uni tiklash uchun: python manage.py reestr_shablon"
+            f"Şablon fayli topilmadi: Shablons/reeystr/{fayl_nomi}. "
+            "Uni tiklaş uçun: python manage.py reestr_shablon"
         )
     return yol, fayl_nomi
 
 
 # ------------------------------------------------------------
-# QIYMATLARNI TAYYORLASH
+# QIYMATLARNI TAYYORLAŞ
 # ------------------------------------------------------------
 def _sana(value):
     """'2026-07-16' -> '2026-yil 16-iyul'."""
@@ -69,10 +69,10 @@ def _sana(value):
 
 
 def _davrlar(data):
-    """Tasdiqlash xatidagi "... oyidan" va "... uchun" davrlari.
+    """Tasdiqlaş xatidagi "... oyidan" va "... uçun" davrlari.
 
-    Mantiq docx_generator.build_tasdiqlandi dagi bilan bir xil: tasdiq/to'lov
-    sanasi bo'sh bo'lsa, ariza sanasidagi oyga qaytiladi.
+    Mantiq docx_generator.build_tasdiqlandi dagi bilan bir xil: tasdiq/tölov
+    sanasi böş bölsa, ariza sanasidagi oyga qaytiladi.
     """
     tasdiq = data.get("tasdiqMalumotlari") or {}
     ariza_year, _ariza_day, ariza_month = dg.split_date(data.get("arizaVaqti"))
@@ -85,7 +85,7 @@ def _davrlar(data):
     elif davr_oy:
         davr_tolov = f"{davr_oy} oyi"
     else:
-        davr_tolov = "tegishli davr"
+        davr_tolov = "tegişli davr"
     return davr_oy, davr_tolov
 
 
@@ -109,7 +109,7 @@ def _oddiy_almashtirishlar(data):
         "{tolov_summasi}": dg.format_money(tasdiq.get("tolovSum")),
         "{tayinlash_qoshimcha}": data.get("tayinlashQoshimcha") or "",
         "{qoshimcha_malumot}": data.get("qoshimchaMalumot") or "",
-        "{tashkilot_nomi}": data.get("tashkilotNomi") or "Tashkilot",
+        "{tashkilot_nomi}": data.get("tashkilotNomi") or "Taşkilot",
         "{rahbar}": data.get("tashkilotRahbar") or "",
         "{ijrochi}": data.get("ijrochi") or "",
         "{tuman}": data.get("tuman") or "",
@@ -117,7 +117,7 @@ def _oddiy_almashtirishlar(data):
 
 
 def _shartlar(data):
-    """Har bir {?belgi} uchun: abzats hujjatda qolsinmi?"""
+    """Har bir {?belgi} uçun: abzats hujjatda qolsinmi?"""
     rad = data.get("radSabablari") or {}
     tasdiq = data.get("tasdiqMalumotlari") or {}
     return {
@@ -134,7 +134,7 @@ def _shartlar(data):
 
 
 def _segment_almashtirishlari(data):
-    """Ichida qalin qismi bo'lgan dinamik ro'yxatlar."""
+    """Içida qalin qismi bölgan dinamik röyxatlar."""
     rad = data.get("radSabablari") or {}
     natija = {}
     if rad.get("avtoRad"):
@@ -145,11 +145,11 @@ def _segment_almashtirishlari(data):
 
 
 # ------------------------------------------------------------
-# SHABLONNI TO'LDIRISH
+# ŞABLONNI TÖLDIRIŞ
 # ------------------------------------------------------------
 def _shartli_abzatslarni_ishlash(doc, shartlar):
-    """Shart bajarilmagan abzatslarni o'chiradi, bajarilganidan belgini olib
-    tashlaydi."""
+    """Şart bajarilmagan abzatslarni öçiradi, bajarilganidan belgini olib
+    taşlaydi."""
     for paragraph in list(iter_all_paragraphs(doc)):
         matn = paragraph.text.lstrip()
         for belgi, qolsin in shartlar.items():
@@ -170,10 +170,10 @@ def _segmentlarni_qoyish(doc, segmentlar):
 
 
 def render_letter(data):
-    """Xat yozuvi (letter dict) uchun to'ldirilgan .docx — BytesIO qaytaradi.
+    """Xat yozuvi (letter dict) uçun töldirilgan .docx — BytesIO qaytaradi.
 
-    Shablon topilmasa ShablonTopilmadi ko'taradi (masalan "arizaKiritilmagan"
-    — unga hech qachon .docx yasalmagan, yoki papka o'chirilgan bo'lsa).
+    Şablon topilmasa ShablonTopilmadi kötaradi (masalan "arizaKiritilmagan"
+    — unga heç qaçon .docx yasalmagan, yoki papka öçirilgan bölsa).
     """
     yol, _fayl_nomi = shablon_yolini_topish(data.get("template"))
     doc = Document(str(yol))

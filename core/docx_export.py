@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""DOCX eksport: Shablons/Ariza/*.docx fayllarni to'ldirib, tayyor hujjat qaytaradi.
+"""DOCX eksport: Shablons/Ariza/*.docx fayllarni töldirib, tayyor hujjat qaytaradi.
 
-Run (bir necha <w:r> ga bo'lingan) chegaralaridan qat'iy nazar matn almashtirish
-mantig'i core/docx_utils.py da — u "Reestr tizimi" bilan umumiy.
+Run (bir neça <w:r> ga bölingan) çegaralaridan qat'iy nazar matn almaştiriş
+mantiği core/docx_utils.py da — u "Reestr tizimi" bilan umumiy.
 """
 import io
 from html import escape
@@ -31,41 +31,41 @@ def format_sana(d):
 
 
 def shablon_yolini_topish(kategoriya, holat):
-    """(kategoriya, holat) juftligi uchun shablon faylini qaytaradi.
+    """(kategoriya, holat) juftligi uçun shablon faylini qaytaradi.
 
-    Ilgari bu yer to'g'ridan-to'g'ri TEMPLATE_FAYLLAR[...] edi: kategoriya
-    ro'yxatdan chiqarilgan bo'lsa (masalan "favqulodda") yoki shablon fayli
-    o'chib ketgan bo'lsa, foydalanuvchi 500-xatolik ko'rardi. Endi sababi
-    tushunarli xabar beriladi.
+    Ilgari bu yer töğridan-töğri TEMPLATE_FAYLLAR[...] edi: kategoriya
+    röyxatdan çiqarilgan bölsa (masalan "favqulodda") yoki shablon fayli
+    öçib ketgan bölsa, foydalanuvçi 500-xatolik körardi. Endi sababi
+    tuşunarli xabar beriladi.
     """
     fayl_nomi = TEMPLATE_FAYLLAR.get((kategoriya, holat))
     if not fayl_nomi:
         raise ShablonTopilmadi(
-            f"\"{kategoriya}\" kategoriyasi va \"{holat}\" holati uchun shablon "
-            "belgilanmagan. Bu kategoriya tizimdan olib tashlangan bo'lishi mumkin — "
-            "arizani mavjud kategoriyalardan biriga o'zgartiring."
+            f"\"{kategoriya}\" kategoriyasi va \"{holat}\" holati uçun şablon "
+            "belgilanmagan. Bu kategoriya tizimdan olib taşlangan bölişi mumkin — "
+            "arizani mavjud kategoriyalardan biriga özgartiring."
         )
     yol = settings.SHABLONLAR_DIR / fayl_nomi
     if not yol.exists():
         raise ShablonTopilmadi(
-            f"Shablon fayli topilmadi: Shablons/Ariza/{fayl_nomi}"
+            f"Şablon fayli topilmadi: Shablons/Ariza/{fayl_nomi}"
         )
     return yol, fayl_nomi
 
 
 def _imzo_malumotlari(ariza):
-    """Direktor/ijrochi ma'lumotlari — .docx to'ldirishda ham, preview'da ham
-    xuddi shu joydan olinadi, shuning uchun ikkalasi hech qachon farq qilmaydi."""
+    """Direktor/ijrochi ma'lumotlari — .docx töldirişda ham, preview'da ham
+    xuddi şu joydan olinadi, şuning uçun ikkalasi heç qaçon farq qilmaydi."""
     profil = getattr(ariza.created_by, "profil", None)
     tashkilot = profil.tashkilot if profil else None
-    tashkilot_nomi = tashkilot.nomi if tashkilot else "Tashkilot"
+    tashkilot_nomi = tashkilot.nomi if tashkilot else "Taşkilot"
     tashkilot_rahbar = tashkilot.rahbar if tashkilot else ""
     ijrochi = ijrochi_qisqa_ism(ariza.created_by)
     return tashkilot_nomi, tashkilot_rahbar, ijrochi
 
 
 def ariza_docx_yaratish(ariza):
-    """Ariza obyekti asosida to'ldirilgan docx faylni BytesIO sifatida qaytaradi."""
+    """Ariza obyekti asosida töldirilgan docx faylni BytesIO sifatida qaytaradi."""
     shablon_yoli, fayl_nomi = shablon_yolini_topish(ariza.kategoriya, ariza.holat)
 
     doc = Document(str(shablon_yoli))
@@ -81,11 +81,13 @@ def ariza_docx_yaratish(ariza):
         "{murojaat_raqami}": ariza.murojaat_raqami,
         "{ariza_raqami}": ariza.ariza_raqami,
         "{tashkilot}": ariza.tashkilot,
-        # Shablonlarda statik yozilgan imzo bloki — endi tashkilot va
-        # xodimning o'ziga moslab almashtiriladi.
+        # Şablonlarda statik yozilgan imzo bloki — endi tashkilot va
+        # xodimning öziga moslab almaştiriladi.
         "Markazi direktori:": f"{tashkilot_nomi} direktori:",
         "S.Mutalibov": tashkilot_rahbar,
-        "Ijrochi: Y.Olimjonov": f"Ijrochi: {ijrochi}",
+        "Ijroçi: Y.Olimjonov": f"Ijroçi: {ijrochi}",
+        # Eski alifbodagi (qölda tahrirlangan) shablonlar uçun ham işlasin.
+        "Ijrochi: Y.Olimjonov": f"Ijroçi: {ijrochi}",
     }
 
     if ariza.holat == "tayinlangan":
@@ -96,12 +98,12 @@ def ariza_docx_yaratish(ariza):
         replace_in_doc(doc, replacements)
         sabablar = ariza.rad_sabablari_royxati()
         # "Mahalla yettiligi" sababi matnida {kollegal_qaror} bor (reasons.py) —
-        # rad_sabablari_royxati() bu matnni ariza obyektidan bilmagani uchun
-        # placeholder shu yerda to'ldiriladi (tayinlangan holatdagi kabi).
+        # rad_sabablari_royxati() bu matnni ariza obyektidan bilmagani uçun
+        # placeholder şu yerda töldiriladi (tayinlangan holatdagi kabi).
         matnlar = [
             f"{i + 1}) {t.replace('{kollegal_qaror}', ariza.kollegal_qaror)}"
             for i, (_, t) in enumerate(sabablar)
-        ] or ["Sabab ko'rsatilmagan."]
+        ] or ["Sabab körsatilmagan."]
         marker = find_paragraph(doc, PLACEHOLDER)
         if marker is not None:
             expand_paragraph(marker, matnlar)
@@ -113,12 +115,12 @@ def ariza_docx_yaratish(ariza):
 
 
 def _runlarni_html_qilish(paragraph):
-    """Paragraf runlarini (bold/italic holatini saqlab) HTML qatoriga yig'adi.
+    """Paragraf runlarini (bold/italic holatini saqlab) HTML qatoriga yiğadi.
 
-    Ketma-ket kelgan bir xil formatdagi runlar birlashtiriladi — Word docx
-    matnni ko'plab kichik runlarga bo'lib saqlaydi (masalan bitta so'z ham
-    bir necha run bo'lishi mumkin), shuning uchun run boshiga qarab emas,
-    holat o'zgarganda ajratib chiqiladi.
+    Ketma-ket kelgan bir xil formatdagi runlar birlaştiriladi — Word docx
+    matnni köplab kiçik runlarga bölib saqlaydi (masalan bitta söz ham
+    bir neça run bölişi mumkin), şuning uçun run boşiga qarab emas,
+    holat özgarganda ajratib çiqiladi.
     """
     qismlar = []
     joriy_matn = []
@@ -148,19 +150,19 @@ def _runlarni_html_qilish(paragraph):
 
 
 def ariza_preview_malumotlari(ariza):
-    """Ariza uchun HTML preview'da ko'rsatiladigan ma'lumotlarni qaytaradi.
+    """Ariza uçun HTML preview'da körsatiladigan ma'lumotlarni qaytaradi.
 
-    Muhim: matn to'g'ridan-to'g'ri eksport qilinadigan (haqiqiy) .docx dan
-    o'qiladi — alohida "preview matni" moduli yozilmagan. Shu sababli preview
-    va yuklab olinadigan hujjat matni hech qachon bir-biridan farq qilmaydi
-    (Reestr tizimida bunday ajralib qolish bir necha marta xatolikka olib
+    Muhim: matn töğridan-töğri eksport qilinadigan (haqiqiy) .docx dan
+    öqiladi — alohida "preview matni" moduli yozilmagan. Şu sababli preview
+    va yuklab olinadigan hujjat matni heç qaçon bir-biridan farq qilmaydi
+    (Reestr tizimida bunday ajralib qoliş bir neça marta xatolikka olib
     kelgan edi).
 
     Imzo qatori (direktor/ijrochi) alohida ajratib olinadi va toza HTML bilan
-    chiziladi — chunki shablon faylida bu qator Wordda tekislash uchun juda
-    ko'p \xa0/tab belgilari bilan yozilgan va uni o'zgarishsiz veb-sahifaga
-    chiqarish chiroyli ko'rinmaydi. Qiymatlar (tashkilot nomi, rahbar, ijrochi)
-    esa aynan .docx ni to'ldirishda ishlatilgan joydan olinadi.
+    çiziladi — çunki shablon faylida bu qator Wordda tekislaş uçun juda
+    köp \xa0/tab belgilari bilan yozilgan va uni özgarişsiz veb-sahifaga
+    çiqariş çiroyli körinmaydi. Qiymatlar (tashkilot nomi, rahbar, ijrochi)
+    esa aynan .docx ni töldirişda işlatilgan joydan olinadi.
     """
     buffer, _fayl_nomi = ariza_docx_yaratish(ariza)
     doc = Document(buffer)
@@ -171,7 +173,7 @@ def ariza_preview_malumotlari(ariza):
         oddiy_matn = p.text.replace("\xa0", " ").strip()
         if not oddiy_matn:
             continue
-        if "direktori:" in oddiy_matn or oddiy_matn.startswith("Ijrochi:"):
+        if "direktori:" in oddiy_matn or oddiy_matn.startswith(("Ijroçi:", "Ijrochi:")):
             continue
         paragraphs.append({
             "html": _runlarni_html_qilish(p),

@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Foydalanuvchi kiritgan matn va sonlarni saqlashdan oldin bir xil, to'g'ri
-ko'rinishga keltirish uchun umumiy yordamchi funksiyalar (core va xat ilovalari
-uchun umumiy)."""
+"""Foydalanuvçi kiritgan matn va sonlarni saqlaşdan oldin bir xil, töğri
+körinişga keltiriş uçun umumiy yordamçi funksiyalar (core va xat ilovalari
+uçun umumiy)."""
 import re
 
-_SOZ_BOSHI_RE = re.compile(r"(^|[.\s])([a-zʻʼ])")
-_BIRINCHI_HARF_RE = re.compile(r"[a-zʻʼ]")
+_SOZ_BOSHI_RE = re.compile(r"(^|[.\s])([a-zöğşçʻʼ])")
+_BIRINCHI_HARF_RE = re.compile(r"[a-zöğşçʻʼ]")
 
-# F.I.O oxiridagi otasining ismi qo'shimchalari rasmiy hujjatlarda KICHIK
+# F.I.O oxiridagi otasining ismi qöşimçalari rasmiy hujjatlarda KIÇIK
 # harf bilan yoziladi: "Yusupova Yorqinoy Xakimjon qizi", "Aliyev Vali
-# Valijon o'g'li". Bularsiz title-case ularni "Qizi"/"O'g'li" qilib
+# Valijon öğli". Bularsiz title-case ularni "Qizi"/"Öğli" qilib
 # yuborardi.
 _QOSHIMCHALAR = {"qiz", "qizi", "ogli", "oglii", "ugli", "ugly"}
-_APOSTROFLAR = str.maketrans({"ʻ": "", "ʼ": "", "‘": "", "’": "", "`": "", "'": ""})
+# Yangi alifboda "o'g'li" -> "öğli": harf belgilari ham oddiy o/g ga tushiriladi.
+_APOSTROFLAR = str.maketrans({"ʻ": "", "ʼ": "", "‘": "", "’": "", "`": "", "'": "", "ö": "o", "ğ": "g"})
 
 
 def _qoshimchami(soz):
@@ -21,8 +22,8 @@ def _qoshimchami(soz):
 
 def _qoshimchalarni_kichiklashtirish(text):
     sozlar = text.split(" ")
-    # Faqat OXIRIDAGI qo'shimchalar kichiklashtiriladi — ism o'rtasidagi
-    # tasodifiy so'z tegmasin.
+    # Faqat OXIRIDAGI qöşimçalar kiçiklaştiriladi — ism örtasidagi
+    # tasodifiy söz tegmasin.
     for i in range(len(sozlar) - 1, -1, -1):
         if not sozlar[i]:
             continue
@@ -38,9 +39,9 @@ def _bosh_va_oxiridagi_boshliqlarni_tozalash(text):
 
 
 def smart_title_case(text):
-    """Har bir so'zning birinchi harfini katta, qolganini kichik qiladi.
+    """Har bir sözning birinçi harfini katta, qolganini kiçik qiladi.
     Apostrofdan keyingi harfni katta qilmaydi (masalan "guz'ar" -> "Guz'ar",
-    "KATTA guZ'Ar" -> "Katta Guz'ar"), ortiqcha probellarni yig'ishtiradi."""
+    "KATTA guZ'Ar" -> "Katta Guz'ar"), ortiqça probellarni yiğiştiradi."""
     text = _bosh_va_oxiridagi_boshliqlarni_tozalash(text)
     if not text:
         return ""
@@ -50,8 +51,8 @@ def smart_title_case(text):
 
 
 def smart_sentence_case(text):
-    """Faqat matndagi birinchi harfni katta, qolganini kichik qiladi (tashkilot
-    nomlari kabi bir martalik nomlar uchun)."""
+    """Faqat matndagi birinçi harfni katta, qolganini kiçik qiladi (taşkilot
+    nomlari kabi bir martalik nomlar uçun)."""
     text = _bosh_va_oxiridagi_boshliqlarni_tozalash(text)
     if not text:
         return ""
@@ -65,7 +66,7 @@ def smart_sentence_case(text):
 
 def _parse_number(value):
     """'2 220000', '2220000.00', '2,220,000', '2.220.000,00' kabi turli
-    formatdagi sonlarni ishonchli tarzda floatga aylantiradi."""
+    formatdagi sonlarni işonçli tarzda floatga aylantiradi."""
     if value is None or value == "":
         return None
     if isinstance(value, (int, float)):
@@ -90,8 +91,8 @@ def _parse_number(value):
 
 
 def ijrochi_qisqa_ism(user):
-    """F.I.O dan 'I.Familya' ko'rinishini hosil qiladi (masalan 'D.Atamirzayev'),
-    imzo blokidagi "Ijrochi:" qatori uchun. Familya bo'lmasa, foydalanuvchi
+    """F.I.O dan 'I.Familya' körinişini hosil qiladi (masalan 'D.Atamirzayev'),
+    imzo blokidagi "Ijroçi:" qatori uçun. Familya bölmasa, foydalanuvçi
     nomi (username) qaytariladi."""
     if not user:
         return ""
@@ -105,9 +106,9 @@ def ijrochi_qisqa_ism(user):
 
 
 def smart_money(value):
-    """Turli formatda kiritilgan summani bitta ko'rinishga keltiradi:
-    '2 220000' yoki '2220000.00' -> '2 220 000' (butun so'm, minglik probel
-    bilan ajratilgan). Sonni tushuna olmasa, kiritilgan matnni o'zgarishsiz
+    """Turli formatda kiritilgan summani bitta körinişga keltiradi:
+    '2 220000' yoki '2220000.00' -> '2 220 000' (butun söm, minglik probel
+    bilan ajratilgan). Sonni tuşuna olmasa, kiritilgan matnni özgarişsiz
     qaytaradi."""
     if not value:
         return ""
@@ -119,10 +120,10 @@ def smart_money(value):
 
 
 # ------------------------------------------------------------------
-# KIRITISHNI O'ZI TO'G'RILASH
-# Xodim shoshib, turli formatda yozishi mumkin. Formani xato bilan qaytarish
-# o'rniga, tushunarli bo'lgan hamma narsa avtomatik to'g'ri ko'rinishga
-# keltiriladi. Faqat umuman tushunib bo'lmaydigan qiymat xato beradi.
+# KIRITIŞNI ÖZI TÖĞRILAŞ
+# Xodim şoşib, turli formatda yozişi mumkin. Formani xato bilan qaytariş
+# örniga, tuşunarli bölgan hamma narsa avtomatik töğri körinişga
+# keltiriladi. Faqat umuman tuşunib bölmaydigan qiymat xato beradi.
 # ------------------------------------------------------------------
 import datetime as _datetime
 
@@ -142,7 +143,7 @@ def sanani_oqish(value):
     """Turli formatdagi sanani `datetime.date` ga aylantiradi.
 
     '2026-07-16', '16.07.2026', '16/07/2026', '16-07-2026', '2026/07/16'
-    hammasi bir xil natija beradi. Tushunib bo'lmasa None qaytaradi.
+    hammasi bir xil natija beradi. Tuşunib bölmasa None qaytaradi.
     """
     if value in (None, ""):
         return None
@@ -163,31 +164,87 @@ def sanani_oqish(value):
     return None
 
 
-# Kirilcha -> lotincha. Shablonlardan ko'chirilgan murojaat matni ko'pincha
-# kirilchada keladi; brauzerdagi JS uni o'giradi, lekin server ham
-# ishonmasligi kerak — bazaga har doim lotincha tushsin.
+# ------------------------------------------------------------------
+# YANGI ÖZBEK LOTIN ALIFBOSI (2026-yil 21-oktabrdagi qonun)
+# O' -> Ö, G' -> Ğ, Sh -> Ş, Ch -> Ç. "Ng" alohida harf bo'lmaydi, lekin
+# yozilişi özgarmaydi ("ng"). Tutuq belgisi (ma'lum) saqlanadi.
+# `Ts -> C` özgarişi rasmiy manbalarda tasdiqlanmagan — qöllanmaydi.
+# ------------------------------------------------------------------
+_APOSTROF_BELGILARI = "'’‘ʻʼ`"
+
+# Faqat söz içida (harflar orasida) işlaydigan almaştiriş.
+_OG_RE = re.compile("([oOgG])[" + re.escape(_APOSTROF_BELGILARI) + "]")
+_SH_RE = re.compile(r"([sS])[hH]")
+_CH_RE = re.compile(r"([cC])[hH]")
+_OG_XARITA = {"o": "ö", "O": "Ö", "g": "ğ", "G": "Ğ"}
+
+# Almaştirilmaydigan söz/ildizlar: ingliz tilidagi nomlar, brendlar.
+_SAQLANADIGAN_ILDIZLAR = ("chrome", "cloudflare", "chromium", "shablons", "django", "attachment", "checkbox", "mdash", "recheck")
+
+# Almaştirilmaydigan bölaklar: {joy_tutuvchilar}, havola, elektron poçta,
+# fayl yöli va kengaytmali nomlar (ariza.docx, sr.ihma.uz va h.k.).
+_HIMOYALANGAN_RE = re.compile(
+    r"\{[^{}]*\}"
+    r"|\S*[/\\@_]\S*"
+    r"|\b[\w-]+(?:\.[\w-]+)*\.(?:docx|xlsx|pdf|py|js|html|json|md|css|txt|uz|com|org|net)\b"
+)
+_SOZ_RE = re.compile("[A-Za-z" + re.escape(_APOSTROF_BELGILARI) + "]+")
+
+
+def _soz_yangi_alifboda(soz):
+    asos = re.sub("[" + re.escape(_APOSTROF_BELGILARI) + "]", "", soz).lower()
+    if asos.startswith(_SAQLANADIGAN_ILDIZLAR):
+        return soz
+    soz = _OG_RE.sub(lambda m: _OG_XARITA[m.group(1)], soz)
+    soz = _SH_RE.sub(lambda m: "Ş" if m.group(1) == "S" else "ş", soz)
+    soz = _CH_RE.sub(lambda m: "Ç" if m.group(1) == "C" else "ç", soz)
+    return soz
+
+
+def yangi_alifboga(text):
+    """Eski lotin yozuvidagi (o', g', sh, ch) matnni yangi alifboga
+    (ö, ğ, ş, ç) ögiradi. Ikki marta çaqirilsa ham natija özgarmaydi.
+    Kirilça, raqam, {joy_tutuvchi}, havola va fayl nomlariga tegilmaydi."""
+    if not text:
+        return text
+    matn = str(text)
+    if not re.search(r"[A-Za-z]['’‘ʻʼ`]|[sScC][hH]", matn):
+        return matn
+    natija = []
+    oxirgi = 0
+    for m in _HIMOYALANGAN_RE.finditer(matn):
+        natija.append(_SOZ_RE.sub(lambda s: _soz_yangi_alifboda(s.group(0)), matn[oxirgi:m.start()]))
+        natija.append(m.group(0))
+        oxirgi = m.end()
+    natija.append(_SOZ_RE.sub(lambda s: _soz_yangi_alifboda(s.group(0)), matn[oxirgi:]))
+    return "".join(natija)
+
+
+# Kirilça -> lotinça (yangi alifbo). Şablonlardan köçirilgan murojaat
+# matni köpinça kirilçada keladi; brauzerdagi JS uni ögiradi, lekin server
+# ham işonmasligi kerak — bazaga har doim yangi lotin alifbosida tuşsin.
 _KIRIL_XARITA = {
     'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Ё': 'Yo',
     'Ж': 'J', 'З': 'Z', 'И': 'I', 'Й': 'Y', 'К': 'K', 'Л': 'L', 'М': 'M',
     'Н': 'N', 'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T', 'У': 'U',
-    'Ф': 'F', 'Х': 'X', 'Ц': 'S', 'Ч': 'Ch', 'Ш': 'Sh', 'Щ': 'Sh', 'Ъ': "'",
+    'Ф': 'F', 'Х': 'X', 'Ц': 'S', 'Ч': 'Ç', 'Ш': 'Ş', 'Щ': 'Ş', 'Ъ': "'",
     'Ы': 'I', 'Ь': '', 'Э': 'E', 'Ю': 'Yu', 'Я': 'Ya',
-    'Ў': "O'", 'Қ': 'Q', 'Ғ': "G'", 'Ҳ': 'H',
+    'Ў': 'Ö', 'Қ': 'Q', 'Ғ': 'Ğ', 'Ҳ': 'H',
 }
 _KIRIL_XARITA.update({k.lower(): v.lower() for k, v in _KIRIL_XARITA.items()})
-_KIRIL_XARITA.update({'ў': "o'", 'қ': 'q', 'ғ': "g'", 'ҳ': 'h'})
+_KIRIL_XARITA.update({'ў': 'ö', 'қ': 'q', 'ғ': 'ğ', 'ҳ': 'h'})
 
 
-# "е" harfi so'z boshida yoki unlidan keyin "ye", aks holda "e" bo'ladi
+# "е" harfi söz boşida yoki unlidan keyin "ye", aks holda "e" böladi
 # ("Елена" -> "Yelena", lekin "Сергей" -> "Sergey"). Qoida brauzerdagi
-# krilToLotin() bilan bir xil — ikkalasi bir xil natija berishi shart.
+# krilToLotin() bilan bir xil — ikkalasi bir xil natija berişi şart.
 _KIRIL_UNLILAR = "aeiouAEIOUаеёиоуыэюяАЕЁИОУЫЭЮЯ"
-_KIRIL_HARFLAR = "a-zA-Zа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ"
+_KIRIL_HARFLAR = "a-zA-ZöÖğĞşŞçÇа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ"
 
 
 def kirilni_lotinga(text):
-    """Kirilcha harflarni lotinchaga o'giradi. Matnda kirilcha bo'lmasa
-    hech narsa o'zgarmaydi."""
+    """Kirilça harflarni lotinçaga ögiradi. Matnda kirilça bölmasa
+    heç narsa özgarmaydi."""
     if not text:
         return text
     matn = str(text)
@@ -209,20 +266,23 @@ def kirilni_lotinga(text):
     return "".join(natija)
 
 
-def tozalangan_matn(value):
-    """Har qanday matnli maydon uchun eng kam normalizatsiya:
-    kirilchani lotinga o'giradi, ortiqcha probel va ko'rinmas belgilarni
-    yig'ishtiradi."""
+def tozalangan_matn(value, yangi_alifbo=True):
+    """Har qanday matnli maydon uçun eng kam normalizatsiya:
+    kirilçani va eski lotin yozuvini (o', g', sh, ch) yangi alifboga
+    ögiradi, ortiqça probel va körinmas belgilarni yiğiştiradi.
+    `yangi_alifbo=False` — kod/kalit qiymatlari uçun (alifbo almaştirilmaydi)."""
     if not value:
         return ""
     matn = kirilni_lotinga(str(value))
-    matn = matn.replace("\xa0", " ").replace("\u200b", "")
+    if yangi_alifbo:
+        matn = yangi_alifboga(matn)
+    matn = matn.replace(chr(0xa0), " ").replace(chr(0x200b), "")
     return " ".join(matn.split())
 
 
 def raqamli_matn(value):
-    """Hisob raqami, murojaat raqami kabi maydonlar: probel va ko'rinmas
-    belgilar olib tashlanadi, qolgani tegilmaydi."""
+    """Hisob raqami, murojaat raqami kabi maydonlar: probel va körinmas
+    belgilar olib taşlanadi, qolgani tegilmaydi."""
     if not value:
         return ""
     return "".join(str(value).split())

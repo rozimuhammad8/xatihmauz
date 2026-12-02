@@ -1,18 +1,18 @@
 """Django sozlamalari.
 
-Muhitga bog'liq qiymatlar (maxfiy kalit, DEBUG, ruxsat etilgan hostlar, baza)
-`.env` faylidan yoki muhit o'zgaruvchilaridan o'qiladi — kodda hech qanday
-maxfiy ma'lumot yozilmaydi. Namuna uchun: `.env.example` faylini nusxalab
+Muhitga boğliq qiymatlar (maxfiy kalit, DEBUG, ruxsat etilgan hostlar, baza)
+`.env` faylidan yoki muhit özgaruvçilaridan öqiladi — kodda heç qanday
+maxfiy ma'lumot yozilmaydi. Namuna uçun: `.env.example` faylini nusxalab
 `.env` deb nomlang.
 
-Ishlab chiqish (development):
-    DJANGO_DEBUG=True bo'lsa, sozlamalar yumshoq: har qanday host qabul
-    qilinadi, xavfsizlik cheklovlari o'chiriladi, xatolar to'liq ko'rsatiladi.
+Işlab çiqiş (development):
+    DJANGO_DEBUG=True bölsa, sozlamalar yumşoq: har qanday host qabul
+    qilinadi, xavfsizlik çeklovlari öçiriladi, xatolar töliq körsatiladi.
 
-Ishga tushirish (production):
-    DJANGO_DEBUG=False (sukut bo'yicha). Bunda DJANGO_SECRET_KEY va
-    DJANGO_ALLOWED_HOSTS majburiy — ularsiz dastur ataylab ishga tushmaydi,
-    chunki noto'g'ri sozlangan server maxfiy ma'lumotni oshkor qilishi mumkin.
+Işga tuşiriş (production):
+    DJANGO_DEBUG=False (sukut böyiça). Bunda DJANGO_SECRET_KEY va
+    DJANGO_ALLOWED_HOSTS majburiy — ularsiz dastur ataylab işga tuşmaydi,
+    çunki notöğri sozlangan server maxfiy ma'lumotni oşkor qilişi mumkin.
 """
 
 import os
@@ -22,10 +22,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # ------------------------------------------------------------------
-# .env FAYLINI O'QISH
-# Tashqi kutubxonasiz, sodda o'quvchi: KALIT=qiymat ko'rinishidagi
-# qatorlar. Muhit o'zgaruvchisi allaqachon o'rnatilgan bo'lsa, .env uni
-# BOSIB O'TMAYDI (server sozlamasi fayldan ustun turadi).
+# .env FAYLINI ÖQIŞ
+# Taşqi kutubxonasiz, sodda öquvçi: KALIT=qiymat körinişidagi
+# qatorlar. Muhit özgaruvçisi allaqaçon örnatilgan bölsa, .env uni
+# BOSIB ÖTMAYDI (server sozlamasi fayldan ustun turadi).
 # ------------------------------------------------------------------
 def _env_faylini_yuklash(yol):
     if not yol.exists():
@@ -64,7 +64,7 @@ def env_list(kalit, sukut=()):
 
 
 class SozlamaXatosi(Exception):
-    """Production uchun majburiy sozlama berilmagan."""
+    """Production uçun majburiy sozlama berilmagan."""
 
 
 # ------------------------------------------------------------------
@@ -72,11 +72,11 @@ class SozlamaXatosi(Exception):
 # ------------------------------------------------------------------
 DEBUG = env_bool("DJANGO_DEBUG", False)
 
-# Ishlab chiqishda tasodifiy kalit yetarli; productionda majburiy.
+# Işlab çiqişda tasodifiy kalit yetarli; productionda majburiy.
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
     if DEBUG:
-        SECRET_KEY = "django-insecure-faqat-ishlab-chiqish-uchun-almashtiring"
+        SECRET_KEY = "django-insecure-faqat-işlab-çiqiş-uçun-almaştiring"
     else:
         raise SozlamaXatosi(
             "DJANGO_SECRET_KEY berilmagan. .env faylida uni belgilang:\n"
@@ -94,7 +94,7 @@ if not ALLOWED_HOSTS:
             "  DJANGO_ALLOWED_HOSTS=ihma.uz,www.ihma.uz,127.0.0.1"
         )
 
-# HTTPS orqali ishlaganda CSRF uchun ishonchli manbalar
+# HTTPS orqali işlaganda CSRF uçun işonçli manbalar
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
 
@@ -114,8 +114,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    # WhiteNoise statik fayllarni Django serverisiz uzatadi (o'rnatilgan
-    # bo'lsa ishlatiladi; bo'lmasa ro'yxatdan chiqariladi — pastga qarang).
+    # WhiteNoise statik fayllarni Django serverisiz uzatadi (örnatilgan
+    # bölsa işlatiladi; bölmasa röyxatdan çiqariladi — pastga qarang).
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -123,12 +123,12 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    # DEBUG=True bo'lsa ham custom 404 sahifasini ko'rsatadi — qarang:
+    # DEBUG=True bölsa ham custom 404 sahifasini körsatadi — qarang:
     # config/middleware.py.
     'config.middleware.Maxsus404Middleware',
 ]
 
-try:  # pragma: no cover — muhitga bog'liq
+try:  # pragma: no cover — muhitga boğliq
     import whitenoise  # noqa: F401
 except ImportError:
     MIDDLEWARE.remove('whitenoise.middleware.WhiteNoiseMiddleware')
@@ -164,8 +164,8 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': env("DJANGO_DB_PATH", BASE_DIR / 'db.sqlite3'),
         'OPTIONS': {
-            # Bir vaqtda bir necha xodim yozayotganda "database is locked"
-            # xatosi o'rniga 20 soniyagacha kutadi.
+            # Bir vaqtda bir neça xodim yozayotganda "database is locked"
+            # xatosi örniga 20 soniyagaça kutadi.
             'timeout': 20,
         },
     }
@@ -193,7 +193,7 @@ USE_TZ = True
 # STATIK FAYLLAR
 # ------------------------------------------------------------------
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'   # `manage.py collectstatic` shu yerga yig'adi
+STATIC_ROOT = BASE_DIR / 'staticfiles'   # `manage.py collectstatic` şu yerga yiğadi
 
 if not DEBUG:
     STORAGES = {
@@ -208,7 +208,7 @@ if not DEBUG:
 
 # ------------------------------------------------------------------
 # SHABLONLAR (.docx)
-# Barcha Word shablonlari bitta "Shablons" papkasida, tizimlar bo'yicha
+# Barça Word şablonlari bitta "Shablons" papkasida, tizimlar böyiça
 # ajratilgan: Ariza / reeystr / xizmat. Qarang: Shablons/README.md
 # ------------------------------------------------------------------
 SHABLONLAR_ROOT = Path(env("SHABLONLAR_ROOT", BASE_DIR / 'Shablons'))
@@ -217,8 +217,8 @@ SHABLONLAR_DIR = SHABLONLAR_ROOT / 'Ariza'
 REESTR_SHABLONLAR_DIR = SHABLONLAR_ROOT / 'reeystr'
 XIZMAT_SHABLONLAR_DIR = SHABLONLAR_ROOT / 'xizmat'
 
-# Xizmat shablonlari yasaladigan haqiqiy namunalar (loyihadan tashqarida)
-XIZMAT_NAMUNA_DIR = BASE_DIR.parent / 'yangi shablonlar'
+# Xizmat şablonlari yasaladigan haqiqiy namunalar (loyihadan taşqarida)
+XIZMAT_NAMUNA_DIR = BASE_DIR.parent / 'yangi şablonlar'
 
 
 # ------------------------------------------------------------------
@@ -240,7 +240,7 @@ if not DEBUG:
     SECURE_REFERRER_POLICY = "same-origin"
     X_FRAME_OPTIONS = "DENY"
 
-    # Teskari proksi (nginx) orqasida HTTPS ishlatilsa
+    # Teskari proksi (nginx) orqasida HTTPS işlatilsa
     if env_bool("DJANGO_HTTPS", False):
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
         SECURE_SSL_REDIRECT = True
@@ -252,9 +252,9 @@ if not DEBUG:
 
 
 # ------------------------------------------------------------------
-# FAYL YUKLASH CHEKLOVI
-# Murojaat .docx fayli brauzerda o'qiladi, lekin formalar orqali katta
-# ma'lumot kelishining oldi olinadi.
+# FAYL YUKLAŞ ÇEKLOVI
+# Murojaat .docx fayli brauzerda öqiladi, lekin formalar orqali katta
+# ma'lumot kelişining oldi olinadi.
 # ------------------------------------------------------------------
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024      # 5 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
@@ -263,9 +263,9 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
 # ------------------------------------------------------------------
-# LOGLASH
-# Xatolar konsolga va (production'da) fayldan tashqari joyga yozilmaydi —
-# xodim ko'rgan xatolikni keyin topib bo'ladi.
+# LOGLAŞ
+# Xatolar konsolga va (production'da) fayldan taşqari joyga yozilmaydi —
+# xodim körgan xatolikni keyin topib böladi.
 # ------------------------------------------------------------------
 LOG_DIR = BASE_DIR / "logs"
 LOG_FAYLGA = env_bool("DJANGO_LOG_FAYLGA", not DEBUG)

@@ -14,10 +14,10 @@ from .text_utils import (
 class EgiluvchanSanaField(forms.DateField):
     """Sanani turli formatda qabul qiladi: 2026-07-16, 16.07.2026, 16/07/2026...
 
-    Django'ning oddiy DateField'i faqat ro'yxatdagi formatlarni tushunadi va
-    boshqasiga "To'g'ri sana kiriting" deb xato beradi. Bu versiya avval
-    sanani_oqish() bilan tushunishga harakat qiladi — xodim qanday yozsa ham
-    ishlaydi.
+    Django'ning oddiy DateField'i faqat röyxatdagi formatlarni tuşunadi va
+    boşqasiga "Töğri sana kiriting" deb xato beradi. Bu versiya avval
+    sanani_oqish() bilan tuşunişga harakat qiladi — xodim qanday yozsa ham
+    işlaydi.
     """
 
     def to_python(self, value):
@@ -30,14 +30,14 @@ class EgiluvchanSanaField(forms.DateField):
 
 
 class NormalizatsiyaAralashmasi:
-    """Saqlashdan oldin barcha matnli maydonlarni bir xil ko'rinishga
-    keltiradi: kirilcha -> lotincha, ortiqcha probellar olib tashlanadi.
+    """Saqlaşdan oldin barça matnli maydonlarni bir xil körinişga
+    keltiradi: kirilça -> lotinça, ortiqça probellar olib taşlanadi.
 
-    Maxsus qoidalar sinf ichida e'lon qilinadi:
-      SARLAVHA_MAYDONLARI — har so'z bosh harf bilan (ism, manzil)
-      JUMLA_MAYDONLARI    — faqat birinchi harf katta (tashkilot nomi)
+    Maxsus qoidalar sinf içida e'lon qilinadi:
+      SARLAVHA_MAYDONLARI — har söz bosh harf bilan (ism, manzil)
+      JUMLA_MAYDONLARI    — faqat birinçi harf katta (tashkilot nomi)
       RAQAM_MAYDONLARI    — probelsiz (hisob raqami)
-      PUL_MAYDONLARI      — "1 500 000" ko'rinishida
+      PUL_MAYDONLARI      — "1 500 000" körinişida
     """
 
     SARLAVHA_MAYDONLARI = ()
@@ -49,7 +49,10 @@ class NormalizatsiyaAralashmasi:
         tozalangan = super().clean()
         for nom, qiymat in list(tozalangan.items()):
             if isinstance(qiymat, str):
-                tozalangan[nom] = tozalangan_matn(qiymat)
+                # Tanlov (choice) maydonlari — kod/kalit qiymatlari (masalan
+                # "davolanish"): ularning alifbosi özgartirilmaydi.
+                kod_maydoni = isinstance(self.fields.get(nom), forms.ChoiceField)
+                tozalangan[nom] = tozalangan_matn(qiymat, yangi_alifbo=not kod_maydoni)
 
         for nom in self.SARLAVHA_MAYDONLARI:
             if tozalangan.get(nom):
@@ -94,13 +97,13 @@ class ArizaForm(NormalizatsiyaAralashmasi, forms.ModelForm):
         ]
 
     def clean(self):
-        cleaned = super().clean()   # normalizatsiya shu yerda bajariladi
+        cleaned = super().clean()   # normalizatsiya şu yerda bajariladi
         if cleaned.get("holat") == "tayinlangan":
             if not cleaned.get("ajratilgan_summa"):
-                self.add_error("ajratilgan_summa", "Tayinlangan holat uchun summa kiritilishi shart.")
+                self.add_error("ajratilgan_summa", "Tayinlangan holat uçun summa kiritilişi şart.")
             if not cleaned.get("kollegal_qaror"):
                 self.add_error("kollegal_qaror",
-                               "Tayinlangan holat uchun kollegal qaror raqami shart.")
+                               "Tayinlangan holat uçun kollegal qaror raqami şart.")
         return cleaned
 
 
@@ -108,16 +111,16 @@ class XizmatHujjatiForm(NormalizatsiyaAralashmasi, forms.ModelForm):
     SARLAVHA_MAYDONLARI = ("mahalla", "xodim_fio", "fuqaro_fio")
     JUMLA_MAYDONLARI = ("qabul_qiluvchi",)
 
-    """Uchala hujjat turi uchun bitta forma — kerakli maydonlar tanlangan
-    turga qarab clean() da tekshiriladi (interfeysda ham shu turga tegishli
-    bo'lim ko'rsatiladi)."""
+    """Uçala hujjat turi uçun bitta forma — kerakli maydonlar tanlangan
+    turga qarab clean() da tekşiriladi (interfeysda ham şu turga tegişli
+    bölim körsatiladi)."""
 
     ish_boshlagan_sana = EgiluvchanSanaField(
         label="Lavozimga kirgan sana", required=False,
         widget=forms.DateInput(attrs={"type": "date"}),
     )
     fuqaro_tugilgan_sana = EgiluvchanSanaField(
-        label="Fuqaro tug'ilgan sana", required=False,
+        label="Fuqaro tuğilgan sana", required=False,
         widget=forms.DateInput(attrs={"type": "date"}),
     )
 
@@ -130,7 +133,7 @@ class XizmatHujjatiForm(NormalizatsiyaAralashmasi, forms.ModelForm):
             "qabul_qiluvchi", "fuqaro_fio", "fuqaro_tugilgan_sana", "yordam_turi",
         ]
 
-    # Tur -> o'sha tur uchun MAJBURIY maydonlar
+    # Tur -> öşa tur uçun MAJBURIY maydonlar
     MAJBURIY = {
         XizmatHujjati.TUR_BILDIRGI: ["ish_boshlagan_sana", "buzilish_sanasi", "ish_vaqti"],
         XizmatHujjati.TUR_OGOHLANTIRISH: ["yigilish_sanasi", "rahbar_lavozimi", "rahbar_fio"],
@@ -145,10 +148,10 @@ class XizmatHujjatiForm(NormalizatsiyaAralashmasi, forms.ModelForm):
 
         for maydon in self.MAJBURIY.get(turi, []):
             if not cleaned.get(maydon):
-                self.add_error(maydon, "Bu maydon ushbu hujjat turi uchun majburiy.")
+                self.add_error(maydon, "Bu maydon uşbu hujjat turi uçun majburiy.")
 
-        # Boshqa turlarga tegishli maydonlar tozalanadi — bazada chalkash
-        # ma'lumot qolmasligi uchun (ariza tizimidagi bilan bir xil yondashuv).
+        # Boşqa turlarga tegişli maydonlar tozalanadi — bazada çalkaş
+        # ma'lumot qolmasligi uçun (ariza tizimidagi bilan bir xil yondaşuv).
         for boshqa_tur, maydonlar in self.MAJBURIY.items():
             if boshqa_tur == turi:
                 continue

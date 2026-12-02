@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kirish — IHMA ish o'rni</title>
+<title>Kiriş — IHMA iş örni</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,20 +88,20 @@
     <div class="logo">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
     </div>
-    <h1>IHMA ish o'rni</h1>
-    <p>Davom etish uchun tizimga kiring</p>
+    <h1>IHMA iş örni</h1>
+    <p>Davom etiş uçun tizimga kiring</p>
   </div>
   <div class="card">
     {% if form.non_field_errors or form.errors %}
       <div class="errors">
         {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-        {% if not form.non_field_errors %}<p>Login yoki parol noto'g'ri kiritildi.</p>{% endif %}
+        {% if not form.non_field_errors %}<p>Login yoki parol notöğri kiritildi.</p>{% endif %}
       </div>
     {% endif %}
     <form method="post" novalidate>
       {% csrf_token %}
       <div class="field">
-        <label for="id_username">Foydalanuvchi nomi</label>
+        <label for="id_username">Foydalanuvçi nomi</label>
         <input type="text" name="username" id="id_username" autocomplete="username" autofocus required>
       </div>
       <div class="field">
@@ -109,10 +109,10 @@
         <input type="password" name="password" id="id_password" autocomplete="current-password" required>
       </div>
       <input type="hidden" name="next" value="{{ next }}">
-      <button type="submit" class="submit">Kirish</button>
+      <button type="submit" class="submit">Kiriş</button>
     </form>
   </div>
-  <p class="foot">Hisob yo'qmi? Administrator bilan bog'laning.</p>
+  <p class="foot">Hisob yöqmi? Administrator bilan boğlaning.</p>
 </div>
 </body>
 </html>

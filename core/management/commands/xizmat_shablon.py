@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Xizmat hujjatlari shablonlarini yasaydi (Shablons/xizmat/*.docx).
+"""Xizmat hujjatlari şablonlarini yasaydi (Shablons/xizmat/*.docx).
 
 Manba — "yangi shablonlar/" papkasidagi haqiqiy namunalar. Ular nusxalanadi
-va ichidagi aniq qiymatlar ({mahalla}, {xodim} kabi) placeholder'larga
-almashtiriladi. Namunaning o'z formati (sahifa o'lchami, shrift, qalin
-qismlar, tabulyatsiya) to'liq saqlanadi — biz faqat matnni almashtiramiz.
+va içidagi aniq qiymatlar ({mahalla}, {xodim} kabi) placeholder'larga
+almaştiriladi. Namunaning öz formati (sahifa ölçami, şrift, qalin
+qismlar, tabulyatsiya) töliq saqlanadi — biz faqat matnni almaştiramiz.
 
     python manage.py xizmat_shablon
     python manage.py xizmat_shablon --force
 
-Almashtirish soni tekshiriladi: namuna matni kutilganidan farq qilsa,
+Almaştiriş soni tekşiriladi: namuna matni kutilganidan farq qilsa,
 buyruq jim qolmasdan xato beradi.
 """
 import shutil
@@ -20,8 +20,8 @@ from docx import Document
 
 from core.docx_utils import iter_all_paragraphs, replace_in_doc
 
-# Har bir shablon uchun: (manba fayl, natija fayl, [(eski matn, placeholder, nechta)])
-# "nechta" — namunada necha marta uchrashi kerakligi. Mos kelmasa xato.
+# Har bir shablon uçun: (manba fayl, natija fayl, [(eski matn, placeholder, neçta)])
+# "neçta" — namunada neça marta uçraşi kerakligi. Mos kelmasa xato.
 KOCHIRISHLAR = {
     "bildirgi": (
         "bildirgi.docx",
@@ -43,7 +43,7 @@ KOCHIRISHLAR = {
             ("Sidiqov Xasanboy", "{xodim}", 1),
             ("Tolmazor", "{mahalla}", 1),
             ("30-iyun", "{yigilish_sanasi}", 1),
-            ("direktor o‘rinbosari Abdullayev Sirojiddin Sadullayevich",
+            ("direktor örinbosari Abdullayev Sirojiddin Sadullayeviç",
              "{rahbar_lavozimi} {rahbar_fio}", 1),
             ("Markaz direktori", "{tashkilot_nomi} direktori", 1),
             ("S.Mutalibov", "{rahbar}", 1),
@@ -53,13 +53,13 @@ KOCHIRISHLAR = {
         "talabnoma.docx",
         "talabnoma.docx",
         [
-            ("Andijon tuman kambagallikni kiskartirish va bandlik bo‘limi",
+            ("Andijon tuman kambagallikni kiskartiriş va bandlik bölimi",
              "{qabul_qiluvchi}", 1),
-            ("MADAZIMOV ABDUMUXTOR MADAMINOVICH", "{xodim}", 1),
+            ("MADAZIMOV ABDUMUXTOR MADAMINOVIÇ", "{xodim}", 1),
             ("IMINOVA DILNOZA MAMATKOMILOVNA", "{fuqaro}", 1),
             ("2010-yil 3-iyun", "{tugilgan_sana}", 1),
             ("Sanoat", "{mahalla}", 1),
-            ("Mahalla xokim yordamchisiga даромад манбаи ва бандликни таъминлаш "
+            ("Mahalla xokim yordamçisiga даромад манбаи ва бандликни таъминлаш "
              "учун йўналтириш", "{yordam_turi}", 1),
             ("Markazi direktori:", "{tashkilot_nomi} direktori:", 1),
             ("S.Mutalibov", "{rahbar}", 1),
@@ -74,20 +74,20 @@ def _toliq_matn(yol):
 
 
 class Command(BaseCommand):
-    help = "Xizmat hujjatlari uchun .docx shablonlarni namunalardan yasaydi"
+    help = "Xizmat hujjatlari uçun .docx şablonlarni namunalardan yasaydi"
 
     def add_arguments(self, parser):
         parser.add_argument("shablonlar", nargs="*",
-                            help=f"Qaysi shablon: {', '.join(KOCHIRISHLAR)}")
+                            help=f"Qaysi şablon: {', '.join(KOCHIRISHLAR)}")
         parser.add_argument("--force", action="store_true",
-                            help="Mavjud fayllarni qayta yozish (qo'lda tahrirlar yo'qoladi!)")
+                            help="Mavjud fayllarni qayta yoziş (qölda tahrirlar yöqoladi!)")
 
     def handle(self, *args, **options):
         manba_papka = settings.XIZMAT_NAMUNA_DIR
         if not manba_papka.exists():
             raise CommandError(
                 f"Namunalar papkasi topilmadi: {manba_papka}\n"
-                "Shablonlar allaqachon yasalgan bo'lsa, bu buyruq kerak emas."
+                "Şablonlar allaqaçon yasalgan bölsa, bu buyruq kerak emas."
             )
         papka = settings.XIZMAT_SHABLONLAR_DIR
         papka.mkdir(parents=True, exist_ok=True)
@@ -95,13 +95,13 @@ class Command(BaseCommand):
         tanlangan = options["shablonlar"] or list(KOCHIRISHLAR)
         notogri = [k for k in tanlangan if k not in KOCHIRISHLAR]
         if notogri:
-            raise CommandError(f"Noma'lum shablon: {', '.join(notogri)}")
+            raise CommandError(f"Noma'lum şablon: {', '.join(notogri)}")
 
         for kod in tanlangan:
             manba_nomi, natija_nomi, almashtirishlar = KOCHIRISHLAR[kod]
             natija = papka / natija_nomi
             if natija.exists() and not options["force"]:
-                self.stdout.write(f"  o'tkazib yuborildi (mavjud): {natija_nomi}")
+                self.stdout.write(f"  ötkazib yuborildi (mavjud): {natija_nomi}")
                 continue
 
             manba = manba_papka / manba_nomi
@@ -114,8 +114,8 @@ class Command(BaseCommand):
                 if topildi != kutilgan:
                     raise CommandError(
                         f"{manba_nomi}: \"{eski[:45]}...\" {topildi} marta topildi, "
-                        f"{kutilgan} kutilgan edi. Namuna o'zgarganmi? "
-                        "KOCHIRISHLAR ro'yxatini yangilang."
+                        f"{kutilgan} kutilgan edi. Namuna özgarganmi? "
+                        "KOÇIRIŞLAR röyxatini yangilang."
                     )
 
             shutil.copyfile(manba, natija)
@@ -126,7 +126,7 @@ class Command(BaseCommand):
             yangi_matn = _toliq_matn(natija)
             qolgan = [eski for eski, _y, _n in almashtirishlar if eski in yangi_matn]
             if qolgan:
-                raise CommandError(f"{natija_nomi}: almashtirilmay qoldi: {qolgan}")
+                raise CommandError(f"{natija_nomi}: almaştirilmay qoldi: {qolgan}")
 
             self.stdout.write(self.style.SUCCESS(f"  yasaldi: {natija_nomi}"))
 

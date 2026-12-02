@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Xizmat hujjatlarini Shablons/xizmat/*.docx asosida yaratadi.
 
-Arizalar eksporti bilan bir xil mantiq: shablon ochiladi, {belgi}lar
-qiymatga almashtiriladi. Matnni o'zgartirish uchun .docx ni Wordda ochish
-kifoya — bu yerdagi kodga tegish shart emas.
+Arizalar eksporti bilan bir xil mantiq: shablon oçiladi, {belgi}lar
+qiymatga almaştiriladi. Matnni özgartiriş uçun .docx ni Wordda oçiş
+kifoya — bu yerdagi kodga tegiş şart emas.
 """
 import io
 
@@ -26,12 +26,12 @@ SHABLON_FAYLLAR = {
 def shablon_yolini_topish(turi):
     fayl_nomi = SHABLON_FAYLLAR.get(turi)
     if not fayl_nomi:
-        raise ShablonTopilmadi(f"\"{turi}\" turi uchun shablon belgilanmagan.")
+        raise ShablonTopilmadi(f"\"{turi}\" turi uçun şablon belgilanmagan.")
     yol = settings.XIZMAT_SHABLONLAR_DIR / fayl_nomi
     if not yol.exists():
         raise ShablonTopilmadi(
-            f"Shablon fayli topilmadi: Shablons/xizmat/{fayl_nomi}. "
-            "Uni tiklash uchun: python manage.py xizmat_shablon"
+            f"Şablon fayli topilmadi: Shablons/xizmat/{fayl_nomi}. "
+            "Uni tiklaş uçun: python manage.py xizmat_shablon"
         )
     return yol, fayl_nomi
 
@@ -59,7 +59,7 @@ def _almashtirishlar(hujjat):
 
 
 def xizmat_docx_yaratish(hujjat):
-    """Hujjat obyekti asosida to'ldirilgan .docx ni (BytesIO, fayl nomi) qaytaradi."""
+    """Hujjat obyekti asosida töldirilgan .docx ni (BytesIO, fayl nomi) qaytaradi."""
     shablon_yoli, fayl_nomi = shablon_yolini_topish(hujjat.turi)
     doc = Document(str(shablon_yoli))
     replace_in_doc(doc, _almashtirishlar(hujjat))

@@ -1,67 +1,67 @@
 # -*- coding: utf-8 -*-
 """
-Har bir kategoriya uchun rad etish sabablari.
-Har bir yozuv: (kod, qisqa_nom (checkbox uchun), to'liq_matn (docx ga yoziladigan)).
-Bu matnlar avval Shablons/Ariza/*_rad.docx fayllarni yaratishda ishlatilgan matnlar bilan bir xil.
+Har bir kategoriya uçun rad etiş sabablari.
+Har bir yozuv: (kod, qisqa_nom (checkbox uçun), töliq_matn (docx ga yoziladigan)).
+Bu matnlar avval Shablons/Ariza/*_rad.docx fayllarni yaratişda işlatilgan matnlar bilan bir xil.
 """
 
 REESTR = (
-    "Sizning Ijtimoiy reestrda ro'yxatda emasligingiz va (yoki) oilangizning o'rtacha daromadi belgilangan "
-    "me'yordan (har bir oila a'zosi uchun minimal iste'mol xarajatlarining 2 baravaridan) oshganligi aniqlangan. "
-    "462-sonli qarorga muvofiq, yordam faqat Ijtimoiy reestrga kiritilgan yoki belgilangan me'yordan oshmagan "
-    "daromadga ega oilalarga ko'rsatilishi belgilangan. Shu sababli, ushbu turdagi yordamni tayinlash imkoni "
-    "bo'lmagan."
+    "Sizning Ijtimoiy reestrda röyxatda emasligingiz va (yoki) oilangizning örtaça daromadi belgilangan "
+    "me'yordan (har bir oila a'zosi uçun minimal iste'mol xarajatlarining 2 baravaridan) oşganligi aniqlangan. "
+    "462-sonli qarorga muvofiq, yordam faqat Ijtimoiy reestrga kiritilgan yoki belgilangan me'yordan oşmagan "
+    "daromadga ega oilalarga körsatilişi belgilangan. Şu sababli, uşbu turdagi yordamni tayinlaş imkoni "
+    "bölmagan."
 )
 
 FUND_LIMIT = (
-    "462-sonli qarorning 2-bandiga muvofiq, \"Saxovat va ko'mak\" jamg'armasi mablag'lari mahallalar kesimida "
-    "aholi soni, kambag'al oilalar soni va nogironligi bo'lgan shaxslar soniga mutanosib ravishda hamda tuman "
-    "toifasiga qarab belgilangan tuzatish koeffitsiyenti (0,88–1,1) asosida har oyning 5-sanasiga qadar "
-    "taqsimlanadi. Mahallangiz uchun joriy oyga taqsimlangan mablag' miqdori to'liq sarflanganligi sababli, "
-    "ushbu bosqichda yordam ko'rsatish imkoni bo'lmagan. Qayta murojaat qilishingiz mumkin."
+    "462-sonli qarorning 2-bandiga muvofiq, \"Saxovat va kömak\" jamğarmasi mablağlari mahallalar kesimida "
+    "aholi soni, kambağal oilalar soni va nogironligi bölgan şaxslar soniga mutanosib ravişda hamda tuman "
+    "toifasiga qarab belgilangan tuzatiş koeffitsiyenti (0,88–1,1) asosida har oyning 5-sanasiga qadar "
+    "taqsimlanadi. Mahallangiz uçun joriy oyga taqsimlangan mablağ miqdori töliq sarflanganligi sababli, "
+    "uşbu bosqiçda yordam körsatiş imkoni bölmagan. Qayta murojaat qilişingiz mumkin."
 )
 
 MAHALLA_YETTILIGI = (
-    "462-sonli qarorga muvofiq, yordam ko'rsatish to'g'risidagi yakuniy qaror \"mahalla yettiligi\" tomonidan "
-    "ko'rib chiqiladi va qabul qilinadi. Arizangiz ko'rib chiqilgach, \"mahalla yettiligi\" tomonidan yordam "
-    "berishni rad etish to'g'risida qaror qabul qilingan (Kollegal qaror raqami-{kollegal_qaror})."
+    "462-sonli qarorga muvofiq, yordam körsatiş töğrisidagi yakuniy qaror \"mahalla yettiligi\" tomonidan "
+    "körib çiqiladi va qabul qilinadi. Arizangiz körib çiqilgaç, \"mahalla yettiligi\" tomonidan yordam "
+    "berişni rad etiş töğrisida qaror qabul qilingan (Kollegal qaror raqami-{kollegal_qaror})."
 )
 
-# "Mahalla yettiligi" barcha kategoriyalarda shu kod bilan belgilangan — rad
+# "Mahalla yettiligi" barça kategoriyalarda şu kod bilan belgilangan — rad
 # etilganda ham (xuddi tayinlangandagi kabi) kollegal qaror raqami talab
-# qilinadi, chunki bu ham "yettilik" ning kollegial qarori hisoblanadi.
+# qilinadi, çunki bu ham "yettilik" ning kollegial qarori hisoblanadi.
 YETTILIK_KOD = "yettilik"
 
 
 def _double_funding(noun):
     return (
-        f"Sizga (yoki oila a'zoingizga) {noun} maqsadida mo'ljallangan yordam \"Ayollar daftari\", \"Yoshlar "
-        "daftari\" yoki \"Saxovat va ko'mak\" jamg'armalaridan biri hisobidan allaqachon ko'rsatilgani "
-        "aniqlangan. 462-sonli qaror bilan tasdiqlangan Nizomga muvofiq, bir xil turdagi ijtimoiy yordam ushbu "
-        "uch jamg'arma mablag'laridan faqat bittasi hisobidan ko'rsatilishi belgilangan. Shu sababli, ushbu "
-        "turdagi yordamni tayinlash imkoni bo'lmagan."
+        f"Sizga (yoki oila a'zoingizga) {noun} maqsadida möljallangan yordam \"Ayollar daftari\", \"Yoshlar "
+        "daftari\" yoki \"Saxovat va kömak\" jamğarmalaridan biri hisobidan allaqaçon körsatilgani "
+        "aniqlangan. 462-sonli qaror bilan tasdiqlangan Nizomga muvofiq, bir xil turdagi ijtimoiy yordam uşbu "
+        "uç jamğarma mablağlaridan faqat bittasi hisobidan körsatilişi belgilangan. Şu sababli, uşbu "
+        "turdagi yordamni tayinlaş imkoni bölmagan."
     )
 
 
-# Faqat tibbiy yo'nalishdagi ikki yangi kategoriya uchun — yordam xarajatni
-# tasdiqlovchi hujjatlar asosida qoplanadi, shuning uchun hujjat yetishmasligi
+# Faqat tibbiy yönalişdagi ikki yangi kategoriya uçun — yordam xarajatni
+# tasdiqlovçi hujjatlar asosida qoplanadi, şuning uçun hujjat yetişmasligi
 # alohida rad sababi hisoblanadi.
 _TIBBIY_HUJJAT_DAVOLANISH = (
-    "Davolanish xarajatlarini tasdiqlovchi hujjatlar (tibbiy muassasaning xulosasi, "
-    "retsept, dori-darmon yoki tibbiy xizmat uchun to'lov hujjatlari) to'liq taqdim "
+    "Davolaniş xarajatlarini tasdiqlovçi hujjatlar (tibbiy muassasaning xulosasi, "
+    "retsept, dori-darmon yoki tibbiy xizmat uçun tölov hujjatlari) töliq taqdim "
     "etilmaganligi aniqlangan. 462-sonli qaror bilan tasdiqlangan Nizomga muvofiq, "
-    "davolanish xarajatlarini qoplash yordami faqat amalga oshirilgan xarajat "
-    "hujjat bilan tasdiqlangan taqdirdagina ko'rsatilishi belgilangan. Shu sababli, "
-    "ushbu turdagi yordamni tayinlash imkoni bo'lmagan."
+    "davolaniş xarajatlarini qoplaş yordami faqat amalga oşirilgan xarajat "
+    "hujjat bilan tasdiqlangan taqdirdagina körsatilişi belgilangan. Şu sababli, "
+    "uşbu turdagi yordamni tayinlaş imkoni bölmagan."
 )
 
 _TIBBIY_HUJJAT_JARROHLIK = (
-    "Jarrohlik amaliyoti zarurligi to'g'risida tibbiy muassasaning xulosasi hamda "
-    "amaliyot xarajatlarini tasdiqlovchi hujjatlar taqdim etilmaganligi aniqlangan. "
+    "Jarrohlik amaliyoti zarurligi töğrisida tibbiy muassasaning xulosasi hamda "
+    "amaliyot xarajatlarini tasdiqlovçi hujjatlar taqdim etilmaganligi aniqlangan. "
     "462-sonli qaror bilan tasdiqlangan Nizomga muvofiq, jarrohlik amaliyoti "
-    "xarajatlarini qoplash yordami faqat vakolatli tibbiy muassasa xulosasi va "
-    "xarajatni tasdiqlovchi hujjatlar asosida ko'rsatilishi belgilangan. Shu sababli, "
-    "ushbu turdagi yordamni tayinlash imkoni bo'lmagan."
+    "xarajatlarini qoplaş yordami faqat vakolatli tibbiy muassasa xulosasi va "
+    "xarajatni tasdiqlovçi hujjatlar asosida körsatilişi belgilangan. Şu sababli, "
+    "uşbu turdagi yordamni tayinlaş imkoni bölmagan."
 )
 
 
@@ -69,75 +69,75 @@ BOSHQA_KOD = "boshqa"
 
 RAD_SABABLARI = {
     "oziq_ovqat": [
-        ("reestr", "Ijtimoiy reestrda emas / daromad chegarasidan oshgan", REESTR),
-        ("ikki_karra", "Xuddi shu maqsadda boshqa jamg'armadan yordam olingan", _double_funding("oziq-ovqat")),
-        ("limit", "Mahalla uchun ajratilgan mablag' (limit) tugagan", FUND_LIMIT),
-        ("yettilik", "\"Mahalla yettiligi\" rad etish qarorini qabul qilgan", MAHALLA_YETTILIGI),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        ("reestr", "Ijtimoiy reestrda emas / daromad çegarasidan oşgan", REESTR),
+        ("ikki_karra", "Xuddi şu maqsadda boşqa jamğarmadan yordam olingan", _double_funding("oziq-ovqat")),
+        ("limit", "Mahalla uçun ajratilgan mablağ (limit) tugagan", FUND_LIMIT),
+        ("yettilik", "\"Mahalla yettiligi\" rad etiş qarorini qabul qilgan", MAHALLA_YETTILIGI),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
     "kiyim_kechak": [
-        ("reestr", "Ijtimoiy reestrda emas / daromad chegarasidan oshgan", REESTR),
-        ("ikki_karra", "Xuddi shu maqsadda boshqa jamg'armadan yordam olingan", _double_funding("kiyim-kechak")),
-        ("limit", "Mahalla uchun ajratilgan mablag' (limit) tugagan", FUND_LIMIT),
-        ("yettilik", "\"Mahalla yettiligi\" rad etish qarorini qabul qilgan", MAHALLA_YETTILIGI),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        ("reestr", "Ijtimoiy reestrda emas / daromad çegarasidan oşgan", REESTR),
+        ("ikki_karra", "Xuddi şu maqsadda boşqa jamğarmadan yordam olingan", _double_funding("kiyim-keçak")),
+        ("limit", "Mahalla uçun ajratilgan mablağ (limit) tugagan", FUND_LIMIT),
+        ("yettilik", "\"Mahalla yettiligi\" rad etiş qarorini qabul qilgan", MAHALLA_YETTILIGI),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
     "kommunal_tolovlar": [
-        ("reestr", "Ijtimoiy reestrda emas / daromad chegarasidan oshgan", REESTR),
-        ("ikki_karra", "Xuddi shu maqsadda boshqa jamg'armadan yordam olingan", _double_funding("kommunal to'lovlar")),
-        ("limit", "Mahalla uchun ajratilgan mablag' (limit) tugagan", FUND_LIMIT),
-        ("yettilik", "\"Mahalla yettiligi\" rad etish qarorini qabul qilgan", MAHALLA_YETTILIGI),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        ("reestr", "Ijtimoiy reestrda emas / daromad çegarasidan oşgan", REESTR),
+        ("ikki_karra", "Xuddi şu maqsadda boşqa jamğarmadan yordam olingan", _double_funding("kommunal tölovlar")),
+        ("limit", "Mahalla uçun ajratilgan mablağ (limit) tugagan", FUND_LIMIT),
+        ("yettilik", "\"Mahalla yettiligi\" rad etiş qarorini qabul qilgan", MAHALLA_YETTILIGI),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
     "davolanish": [
-        ("reestr", "Ijtimoiy reestrda emas / daromad chegarasidan oshgan", REESTR),
-        ("ikki_karra", "Xuddi shu maqsadda boshqa jamg'armadan yordam olingan", _double_funding("davolanish xarajatlari")),
+        ("reestr", "Ijtimoiy reestrda emas / daromad çegarasidan oşgan", REESTR),
+        ("ikki_karra", "Xuddi şu maqsadda boşqa jamğarmadan yordam olingan", _double_funding("davolaniş xarajatlari")),
         ("tibbiy_hujjat", "Tibbiy hujjatlar taqdim etilmagan", _TIBBIY_HUJJAT_DAVOLANISH),
-        ("limit", "Mahalla uchun ajratilgan mablag' (limit) tugagan", FUND_LIMIT),
-        ("yettilik", "\"Mahalla yettiligi\" rad etish qarorini qabul qilgan", MAHALLA_YETTILIGI),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        ("limit", "Mahalla uçun ajratilgan mablağ (limit) tugagan", FUND_LIMIT),
+        ("yettilik", "\"Mahalla yettiligi\" rad etiş qarorini qabul qilgan", MAHALLA_YETTILIGI),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
     "jarrohlik": [
-        ("reestr", "Ijtimoiy reestrda emas / daromad chegarasidan oshgan", REESTR),
-        ("ikki_karra", "Xuddi shu maqsadda boshqa jamg'armadan yordam olingan", _double_funding("jarrohlik amaliyoti xarajatlari")),
-        ("tibbiy_hujjat", "Jarrohlik zarurati haqida tibbiy xulosa yo'q", _TIBBIY_HUJJAT_JARROHLIK),
-        ("limit", "Mahalla uchun ajratilgan mablag' (limit) tugagan", FUND_LIMIT),
-        ("yettilik", "\"Mahalla yettiligi\" rad etish qarorini qabul qilgan", MAHALLA_YETTILIGI),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        ("reestr", "Ijtimoiy reestrda emas / daromad çegarasidan oşgan", REESTR),
+        ("ikki_karra", "Xuddi şu maqsadda boşqa jamğarmadan yordam olingan", _double_funding("jarrohlik amaliyoti xarajatlari")),
+        ("tibbiy_hujjat", "Jarrohlik zarurati haqida tibbiy xulosa yöq", _TIBBIY_HUJJAT_JARROHLIK),
+        ("limit", "Mahalla uçun ajratilgan mablağ (limit) tugagan", FUND_LIMIT),
+        ("yettilik", "\"Mahalla yettiligi\" rad etiş qarorini qabul qilgan", MAHALLA_YETTILIGI),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
     "uy_joy": [
         ("egalik", "Nomida uy-joy egalik huquqi mavjud emas",
-         "Sizning nomingizda ushbu qaror talablariga javob beradigan uy-joy egalik huquqi mavjud emasligi "
-         "aniqlangan. Mazkur qaror bilan tasdiqlangan tartibga muvofiq, yordam faqat ariza beruvchining o'z "
-         "nomiga rasmiylashtirilgan uy-joyi bo'lgan taqdirdagina ko'rsatilishi belgilangan. Shu sababli, "
-         "axborot tizimi tomonidan ariza shakllantirish imkoniyati cheklangan va ushbu turdagi yordamni "
-         "rasmiylashtirish imkoni bo'lmagan."),
-        ("kadastr", "Uy-joy kadastr va soliq organlarida ro'yxatda emas",
-         "Ta'mirlanishi rejalashtirilgan uy-joy kadastr organlarida hisobga olinmagan hamda soliq organlari "
-         "axborot tizimiga soliq to'lovchi sifatida kiritilmaganligi aniqlangan. Mazkur qaror talablariga "
-         "ko'ra, yordam faqat kadastr organlarida hisobga olingan hamda soliq organlari axborot tizimiga "
-         "soliq to'lovchi sifatida kiritilgan uy-joylarga ko'rsatilishi belgilangan. Shu sababli, ushbu "
-         "turdagi yordamni rasmiylashtirish imkoni bo'lmagan."),
+         "Sizning nomingizda uşbu qaror talablariga javob beradigan uy-joy egalik huquqi mavjud emasligi "
+         "aniqlangan. Mazkur qaror bilan tasdiqlangan tartibga muvofiq, yordam faqat ariza beruvçining öz "
+         "nomiga rasmiylaştirilgan uy-joyi bölgan taqdirdagina körsatilişi belgilangan. Şu sababli, "
+         "axborot tizimi tomonidan ariza şakllantiriş imkoniyati çeklangan va uşbu turdagi yordamni "
+         "rasmiylaştiriş imkoni bölmagan."),
+        ("kadastr", "Uy-joy kadastr va soliq organlarida röyxatda emas",
+         "Ta'mirlanişi rejalaştirilgan uy-joy kadastr organlarida hisobga olinmagan hamda soliq organlari "
+         "axborot tizimiga soliq tölovçi sifatida kiritilmaganligi aniqlangan. Mazkur qaror talablariga "
+         "köra, yordam faqat kadastr organlarida hisobga olingan hamda soliq organlari axborot tizimiga "
+         "soliq tölovçi sifatida kiritilgan uy-joylarga körsatilişi belgilangan. Şu sababli, uşbu "
+         "turdagi yordamni rasmiylaştiriş imkoni bölmagan."),
         ("reestr", "Ijtimoiy himoyaga muhtoj toifaga kirmaydi", REESTR.replace(
             "462-sonli qarorga muvofiq", "Mazkur qarorga muvofiq")),
-        ("yettilik", "Mahalla yettiligi tekshiruvidan o'tmagan",
-         "Mahalla yettiligi tomonidan o'tkazilgan o'rganish natijasiga ko'ra, uy-joyingiz ta'mirtalab holatda "
-         "deb topilmagan va (yoki) ta'mirlanishi zarur bo'lgan qismlar aniq belgilanmagan. Mazkur tartibga "
-         "muvofiq, yordam ko'rsatish to'g'risida qaror \"mahalla yettiligi\"ning kollegial xulosasiga asosan "
-         "qabul qilinadi (Kollegal qaror raqami-{kollegal_qaror}). Shu sababli, ushbu turdagi yordamni "
-         "tayinlash imkoni bo'lmagan."),
-        ("mablagh", "Jamg'arma mablag'lari yetarli emas", FUND_LIMIT.replace(
+        ("yettilik", "Mahalla yettiligi tekşiruvidan ötmagan",
+         "Mahalla yettiligi tomonidan ötkazilgan örganiş natijasiga köra, uy-joyingiz ta'mirtalab holatda "
+         "deb topilmagan va (yoki) ta'mirlanişi zarur bölgan qismlar aniq belgilanmagan. Mazkur tartibga "
+         "muvofiq, yordam körsatiş töğrisida qaror \"mahalla yettiligi\"ning kollegial xulosasiga asosan "
+         "qabul qilinadi (Kollegal qaror raqami-{kollegal_qaror}). Şu sababli, uşbu turdagi yordamni "
+         "tayinlaş imkoni bölmagan."),
+        ("mablagh", "Jamğarma mablağlari yetarli emas", FUND_LIMIT.replace(
             "462-sonli qarorning 2-bandiga muvofiq", "Mazkur qarorga muvofiq")),
-        (BOSHQA_KOD, "Boshqa sabab (qo'lda kiritiladi)", None),
+        (BOSHQA_KOD, "Boşqa sabab (qölda kiritiladi)", None),
     ],
 }
 
 KATEGORIYALAR = [
     ("oziq_ovqat", "Oziq-ovqat"),
-    ("kiyim_kechak", "Kiyim-kechak"),
-    ("kommunal_tolovlar", "Kommunal to'lovlar"),
-    ("uy_joy", "Uy-joy ta'mirlash"),
-    ("davolanish", "Davolanish xarajatlari"),
+    ("kiyim_kechak", "Kiyim-keçak"),
+    ("kommunal_tolovlar", "Kommunal tölovlar"),
+    ("uy_joy", "Uy-joy ta'mirlaş"),
+    ("davolanish", "Davolaniş xarajatlari"),
     ("jarrohlik", "Jarrohlik amaliyoti xarajatlari"),
 ]
 
@@ -147,11 +147,11 @@ HOLATLAR = [
 ]
 
 TASHKILOTLAR = [
-    ("Prezident ishonch telefoni", "O'zbekiston Respublikasi Prezidenti ishonch telefoni"),
-    ("Milliy agentlik", "O'zbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi"),
+    ("Prezident işonç telefoni", "Özbekiston Respublikasi Prezidenti işonç telefoni"),
+    ("Milliy agentlik", "Özbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi"),
     ("Viloyat hokimligi", "Andijon viloyat hokimligi"),
     ("Tuman hokimligi", "Andijon tuman hokimligi"),
-    ("Boshqa", "Boshqa tashkilot"),
+    ("Boşqa", "Boşqa taşkilot"),
 ]
 
 TEMPLATE_FAYLLAR = {

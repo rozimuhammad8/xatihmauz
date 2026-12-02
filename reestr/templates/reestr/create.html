@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if is_edit %}Xatni tahrirlash{% else %}Yangi xat{% endif %} — Reestr tizimi</title>
+<title>{% if is_edit %}Xatni tahrirlaş{% else %}Yangi xat{% endif %} — Reestr tizimi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,9 +57,9 @@
   .tpl-opt .name{font-size:13.5px;font-weight:700}
   .tpl-opt .desc{font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.35}
 
-  /* Tanlanmagan shablon bo'limlari CSS orqali yashirilgan (JS ishlamay
-     qolsa ham xavfsiz default holat) — faqat .show qo'shilgan bo'lim
-     ko'rinadi. selectTemplate() shu klassni almashtiradi. */
+  /* Tanlanmagan shablon bölimlari CSS orqali yaşirilgan (JS işlamay
+     qolsa ham xavfsiz default holat) — faqat .show qöşilgan bölim
+     körinadi. selectTemplate() şu klassni almaştiradi. */
   .conditional-fields{display:none;animation:condFade .2s ease}
   .conditional-fields.show{display:block}
   @keyframes condFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -143,17 +143,17 @@
   <div class="topbar">
     <div class="brand">
       <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-      <div class="brand-text"><b>{% if is_edit %}Xatni tahrirlash{% else %}Yangi xat yaratish{% endif %}</b><span>IHMA rasmiy xat shablonlari</span></div>
+      <div class="brand-text"><b>{% if is_edit %}Xatni tahrirlaş{% else %}Yangi xat yaratiş{% endif %}</b><span>IHMA rasmiy xat şablonlari</span></div>
     </div>
     <a href="{% url 'reestr:dashboard' %}" class="btn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      Ro'yxatga qaytish
+      Röyxatga qaytiş
     </a>
   </div>
 
   <div class="card">
-    <h3>Shablon turi</h3>
-    <p class="sub">Yaratmoqchi bo'lgan xat turini tanlang</p>
+    <h3>Şablon turi</h3>
+    <p class="sub">Yaratmoqçi bölgan xat turini tanlang</p>
     <div class="tpl-grid" id="templateSelector">
       {% for kod, nom in template_choices %}
         <div class="tpl-opt" data-template="{{ kod }}"><div class="name">{{ nom }}</div></div>
@@ -163,12 +163,12 @@
 
   <div class="card">
     <h3>Asosiy ma'lumotlar</h3>
-    <p class="sub">Barcha shablon turlari uchun umumiy</p>
+    <p class="sub">Barça şablon turlari uçun umumiy</p>
 
     <div class="docx-upload" id="docxUpload">
       <button type="button" class="btn" id="docxUploadBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        Murojaat docx yuklash
+        Murojaat docx yuklaş
       </button>
       <input type="file" id="docxFileInput" accept=".docx" hidden>
       <span class="docx-status" id="docxStatus"></span>
@@ -176,11 +176,11 @@
 
     <div class="form-grid">
       <div class="field"><label>MFY nomi *</label><input type="text" id="mfyNomi" name="mfyNomi" placeholder="Masalan: Katta Guzar"></div>
-      <div class="field"><label>Ko'cha nomi *</label><input type="text" id="street" name="street" placeholder="Masalan: Anisiy"></div>
-      <div class="field"><label>F.I.O *</label><input type="text" id="fio" name="fio" placeholder="Familiya Ism Sharifi"></div>
+      <div class="field"><label>Köça nomi *</label><input type="text" id="street" name="street" placeholder="Masalan: Anisiy"></div>
+      <div class="field"><label>F.I.O *</label><input type="text" id="fio" name="fio" placeholder="Familiya Ism Şarifi"></div>
       <div class="field">
         <label>Qayerdan murojaat *</label>
-        <input type="text" id="murojaatfrom" name="murojaatfrom" list="murojaatfromList" placeholder="Masalan: O'zbekiston Respublikasi Prezidentiga ishonch telefoni">
+        <input type="text" id="murojaatfrom" name="murojaatfrom" list="murojaatfromList" placeholder="Masalan: Özbekiston Respublikasi Prezidentiga işonç telefoni">
         <datalist id="murojaatfromList">
           {% for label, value in xat_from %}<option value="{{ value }}" label="{{ label }}">{% endfor %}
         </datalist>
@@ -206,39 +206,39 @@
     </div>
   </div>
 
-  <!-- QAYTA O'RGANILDIMI — "rad" va "tasdiqlandi" ikkalasida ham ariza
-       qayta tekshiruv natijasida shu holatga kelishi mumkin, shuning uchun
-       bu ikkalasi uchun umumiy (shablon o'zgarganda ko'rsatish/berkitish
-       selectTemplate() da boshqariladi). -->
+  <!-- QAYTA ÖRGANILDIMI — "rad" va "tasdiqlandi" ikkalasida ham ariza
+       qayta tekshiruv natijasida şu holatga kelişi mumkin, şuning uçun
+       bu ikkalasi uçun umumiy (shablon özgarganda körsatish/berkitish
+       selectTemplate() da boşqariladi). -->
   <div class="card" id="isQaytaBlock">
-    <h3>Qayta o'rganildimi?</h3>
+    <h3>Qayta örganildimi?</h3>
     <div class="isqayta">
-      <label class="radio-opt"><input type="radio" name="isQayta" value="true" id="isQaytaHa">Ha (qayta o'rganilganda)</label>
-      <label class="radio-opt"><input type="radio" name="isQayta" value="false" id="isQaytaYoq" checked>Yo'q (o'rganilganda)</label>
+      <label class="radio-opt"><input type="radio" name="isQayta" value="true" id="isQaytaHa">Ha (qayta örganilganda)</label>
+      <label class="radio-opt"><input type="radio" name="isQayta" value="false" id="isQaytaYoq" checked>Yöq (örganilganda)</label>
     </div>
   </div>
 
   <!-- RAD -->
   <div class="card conditional-fields show" id="radFields">
-    <h3>Rad etish sabablari</h3>
+    <h3>Rad etiş sabablari</h3>
     <p class="sub">Kamida bittasini tanlang</p>
 
     <div class="reason">
       <label class="reason-head"><input type="checkbox" id="tizimSababiToggle" name="tizimSababiToggle">Tizim tomonidan aniqlangan sabab</label>
       <div class="reason-content" id="tizimSababiContent">
-        <textarea id="radTizimSababiMatni" name="radTizimSababiMatni" rows="3" placeholder="Masalan: Sizning tizim orqali yuborgan arizangiz, oilaning har bir a'zosiga to'g'ri keladigan o'rtacha oylik jami daromad belgilangan mezondan ko'pligi sababli rad etildi."></textarea>
+        <textarea id="radTizimSababiMatni" name="radTizimSababiMatni" rows="3" placeholder="Masalan: Sizning tizim orqali yuborgan arizangiz, oilaning har bir a'zosiga töğri keladigan örtaça oylik jami daromad belgilangan mezondan köpligi sababli rad etildi."></textarea>
       </div>
     </div>
 
     <div class="reason">
-      <label class="reason-head"><input type="checkbox" id="uydaEmasRad" name="uydaEmasRad">Uyda bo'lmagan</label>
+      <label class="reason-head"><input type="checkbox" id="uydaEmasRad" name="uydaEmasRad">Uyda bölmagan</label>
     </div>
 
     <div class="reason">
-      <label class="reason-head"><input type="checkbox" id="uyRadToggle" name="uyRadToggle">Ko'chmas mulk mavjud</label>
+      <label class="reason-head"><input type="checkbox" id="uyRadToggle" name="uyRadToggle">Köçmas mulk mavjud</label>
       <div class="reason-content" id="uyRadContent">
         <div id="uyRadContainer"></div>
-        <button type="button" class="add-btn" id="addUyRadBtn">+ Ko'chmas mulk qo'shish</button>
+        <button type="button" class="add-btn" id="addUyRadBtn">+ Köçmas mulk qöşiş</button>
       </div>
     </div>
 
@@ -246,7 +246,7 @@
       <label class="reason-head"><input type="checkbox" id="avtoRadToggle" name="avtoRadToggle">Avtomobil mavjud</label>
       <div class="reason-content" id="avtoRadContent">
         <div id="avtoRadContainer"></div>
-        <button type="button" class="add-btn" id="addAvtoRadBtn">+ Avtomobil qo'shish</button>
+        <button type="button" class="add-btn" id="addAvtoRadBtn">+ Avtomobil qöşiş</button>
       </div>
     </div>
 
@@ -254,7 +254,7 @@
       <label class="reason-head"><input type="checkbox" id="rasmiyRadToggle" name="rasmiyRadToggle">Rasmiy daromad mavjud</label>
       <div class="reason-content" id="rasmiyRadContent">
         <div id="rasmiyRadContainer"></div>
-        <button type="button" class="add-btn" id="addRasmiyRadBtn">+ Daromad qo'shish</button>
+        <button type="button" class="add-btn" id="addRasmiyRadBtn">+ Daromad qöşiş</button>
       </div>
     </div>
 
@@ -263,7 +263,7 @@
       <div class="reason-content" id="norasmiyRadContent">
         <div class="field">
           <label>Norasmiy bandlik turi</label>
-          <input type="text" id="norasmiyTuri" name="norasmiyTuri" list="norasmiyTurlariList" autocomplete="off" placeholder="Ro'yxatdan tanlang yoki o'zingiz yozing">
+          <input type="text" id="norasmiyTuri" name="norasmiyTuri" list="norasmiyTurlariList" autocomplete="off" placeholder="Röyxatdan tanlang yoki özingiz yozing">
           <datalist id="norasmiyTurlariList">
             {% for tur in norasmiy_bandlik_turlari %}<option value="{{ tur }}">{% endfor %}
           </datalist>
@@ -272,63 +272,63 @@
     </div>
   </div>
 
-  <!-- TO'XTATILGAN -->
+  <!-- TÖXTATILGAN -->
   <div class="card conditional-fields" id="toxtatilganFields">
-    <h3>To'lovni to'xtatish sababi</h3>
+    <h3>Tölovni töxtatiş sababi</h3>
     <p class="sub">Tizim tomonidan aniqlangan sabab matnini kiriting</p>
     <div class="field">
       <label>Sabab matni *</label>
-      <textarea id="tizimSababiMatni" name="tizimSababiMatni" rows="4" placeholder="Masalan: Sizning tizim orqali yuborgan arizangiz, oilada 6 oy davomida bandligi ta'minlanmagani sababli to'lovingiz to'xtatildi."></textarea>
+      <textarea id="tizimSababiMatni" name="tizimSababiMatni" rows="4" placeholder="Masalan: Sizning tizim orqali yuborgan arizangiz, oilada 6 oy davomida bandligi ta'minlanmagani sababli tölovingiz töxtatildi."></textarea>
     </div>
   </div>
 
   <!-- TASDIQLANDI -->
   <div class="card conditional-fields" id="tasdiqlandiFields">
-    <h3>Tasdiqlash ma'lumotlari</h3>
+    <h3>Tasdiqlaş ma'lumotlari</h3>
     <div class="form-grid">
-      <div class="field"><label>Tasdiqlash sanasi *</label><input type="text" id="tasdiqSanasi" name="tasdiqSanasi" placeholder="2026, Mart"><span class="hint">Masalan: 2026, Mart</span></div>
-      <div class="field"><label>To'lov sanasi *</label><input type="text" id="tolovSanasi" name="tolovSanasi" placeholder="2026, Aprel"><span class="hint">Masalan: 2026, Aprel</span></div>
+      <div class="field"><label>Tasdiqlaş sanasi *</label><input type="text" id="tasdiqSanasi" name="tasdiqSanasi" placeholder="2026, Mart"><span class="hint">Masalan: 2026, Mart</span></div>
+      <div class="field"><label>Tölov sanasi *</label><input type="text" id="tolovSanasi" name="tolovSanasi" placeholder="2026, Aprel"><span class="hint">Masalan: 2026, Aprel</span></div>
       <div class="field"><label>Karta raqami *</label><input type="text" id="kartaRaqami" name="kartaRaqami" placeholder="446614******9806"></div>
-      <div class="field"><label>To'lov summasi *</label><input type="text" id="tolovSum" name="tolovSum" placeholder="1450543.00"><span class="hint">So'mda kiriting</span></div>
+      <div class="field"><label>Tölov summasi *</label><input type="text" id="tolovSum" name="tolovSum" placeholder="1450543.00"><span class="hint">Sömda kiriting</span></div>
     </div>
   </div>
 
   <!-- TAYINLANDI -->
   <div class="card conditional-fields" id="tayinlandiFields">
-    <h3>Tayinlash ma'lumotlari</h3>
-    <div class="field"><label>Qo'shimcha ma'lumot</label><input type="text" id="tayinlashQoshimcha" name="tayinlashQoshimcha" placeholder="Ixtiyoriy qo'shimcha ma'lumot"></div>
-    <p class="note" style="margin-top:12px">Bu shablon uchun qo'shimcha ma'lumotlar kerak emas. Faqat asosiy ma'lumotlar va Ariza raqami yetarli.</p>
+    <h3>Tayinlaş ma'lumotlari</h3>
+    <div class="field"><label>Qöşimça ma'lumot</label><input type="text" id="tayinlashQoshimcha" name="tayinlashQoshimcha" placeholder="Ixtiyoriy qöşimça ma'lumot"></div>
+    <p class="note" style="margin-top:12px">Bu şablon uçun qöşimça ma'lumotlar kerak emas. Faqat asosiy ma'lumotlar va Ariza raqami yetarli.</p>
   </div>
 
   <!-- MUDDAT -->
   <div class="card conditional-fields" id="muddatFields">
-    <h3>Muddat so'rash ma'lumotlari</h3>
-    <div class="field"><label>Qo'shimcha ma'lumot</label><input type="text" id="qoshimchaMalumot" name="qoshimchaMalumot" placeholder="Ixtiyoriy qo'shimcha ma'lumot"></div>
-    <p class="note" style="margin-top:12px">Bu shablon uchun qo'shimcha ma'lumotlar kerak emas. Faqat asosiy ma'lumotlar va Murojaat raqami yetarli.</p>
+    <h3>Muddat söraş ma'lumotlari</h3>
+    <div class="field"><label>Qöşimça ma'lumot</label><input type="text" id="qoshimchaMalumot" name="qoshimchaMalumot" placeholder="Ixtiyoriy qöşimça ma'lumot"></div>
+    <p class="note" style="margin-top:12px">Bu şablon uçun qöşimça ma'lumotlar kerak emas. Faqat asosiy ma'lumotlar va Murojaat raqami yetarli.</p>
   </div>
 
   <!-- BIR MARTALIK MODDIY YORDAM -->
   <div class="card conditional-fields" id="martalikYordamFields">
     <h3>Bir martalik moddiy yordam</h3>
-    <p class="note">Xat matni tayyor (PF-236-son Farmoni va VM 601-son qarori, 1 000 000 so'm). Faqat yuqoridagi asosiy ma'lumotlar va Murojaat raqami kerak — ariza ma'lumotlari talab qilinmaydi.</p>
+    <p class="note">Xat matni tayyor (PF-236-son Farmoni va VM 601-son qarori, 1 000 000 söm). Faqat yuqoridagi asosiy ma'lumotlar va Murojaat raqami kerak — ariza ma'lumotlari talab qilinmaydi.</p>
   </div>
 
   <!-- ARIZA KIRITILGAN -->
   <div class="card conditional-fields" id="arizaKiritilganFields">
     <h3>Ariza kiritilgan</h3>
-    <p class="note">Yuqoridagi "Asosiy ma'lumotlar" va Ariza maqsadi/ID/sanasi barchasi to'ldirilishi kerak.</p>
+    <p class="note">Yuqoridagi "Asosiy ma'lumotlar" va Ariza maqsadi/ID/sanasi barçasi töldirilişi kerak.</p>
   </div>
 
   <!-- ARIZA KIRITILMAGAN -->
   <div class="card conditional-fields" id="arizaKiritilmaganFields">
     <h3>Ariza kiritilmagan ma'lumotlari</h3>
-    <div class="field"><label>Qo'shimcha ma'lumot</label><input type="text" id="arizaKiritilmaganQoshimcha" name="arizaKiritilmaganQoshimcha" placeholder="Ixtiyoriy qo'shimcha ma'lumot"></div>
+    <div class="field"><label>Qöşimça ma'lumot</label><input type="text" id="arizaKiritilmaganQoshimcha" name="arizaKiritilmaganQoshimcha" placeholder="Ixtiyoriy qöşimça ma'lumot"></div>
     <p class="note" style="margin-top:12px">Ariza maqsadi/ID/sanasi kerak emas — ariza umuman kiritilmagan.</p>
   </div>
 
   <div class="form-actions">
-    <a href="{% url 'reestr:dashboard' %}" class="btn">Bekor qilish</a>
-    <button type="button" class="btn btn-primary" id="generateBtn">{% if is_edit %}Saqlash{% else %}Xat yaratish{% endif %}</button>
+    <a href="{% url 'reestr:dashboard' %}" class="btn">Bekor qiliş</a>
+    <button type="button" class="btn btn-primary" id="generateBtn">{% if is_edit %}Saqlaş{% else %}Xat yaratiş{% endif %}</button>
   </div>
 </div>
 
@@ -336,8 +336,8 @@
 
 <script id="xat-data" type="application/json">{{ xat_json|safe }}</script>
 <script>
-  /* Manzillar shablonda Django'ning url tegi orqali hosil qilinadi — ilova
-     boshqa prefiksga ko'chirilsa ham bu JS o'zgartirilmaydi. */
+  /* Manzillar şablonda Django'ning url tegi orqali hosil qilinadi — ilova
+     boshqa prefiksga köçirilsa ham bu JS özgartirilmaydi. */
   const SAQLASH_URL = "{% if is_edit %}{% url 'reestr:edit' xat_id %}{% else %}{% url 'reestr:create' %}{% endif %}";
   const DASHBOARD_URL = "{% url 'reestr:dashboard' %}";
 </script>
@@ -362,17 +362,37 @@
   const KRIL_MAP = {
     'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'Ye','Ё':'Yo','Ж':'J','З':'Z','И':'I',
     'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T',
-    'У':'U','Ф':'F','Х':'X','Ц':'S','Ч':'Ch','Ш':'Sh','Ъ':"'",'Ы':'I','Ь':'','Э':'E','Ю':'Yu','Я':'Ya',
+    'У':'U','Ф':'F','Х':'X','Ц':'S','Ч':'Ç','Ш':'Ş','Ъ':"'",'Ы':'I','Ь':'','Э':'E','Ю':'Yu','Я':'Ya',
     'а':'a','б':'b','в':'v','г':'g','д':'d','е':'ye','ё':'yo','ж':'j','з':'z','и':'i',
     'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t',
-    'у':'u','ф':'f','х':'x','ц':'s','ч':'ch','ш':'sh','ъ':"'",'ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
-    'Ў':"O'",'ў':"o'",'Қ':'Q','қ':'q','Ғ':"G'",'ғ':"g'",'Ҳ':'H','ҳ':'h',
+    'у':'u','ф':'f','х':'x','ц':'s','ч':'ç','ш':'ş','ъ':"'",'ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
+    'Ў':'Ö','ў':'ö','Қ':'Q','қ':'q','Ғ':'Ğ','ғ':'ğ','Ҳ':'H','ҳ':'h',
   };
-  // "е"/"Е" so'z boshida yoki unlidan keyin "ye"/"Ye", undoshdan keyin esa
-  // "e" bo'ladi (masalan "Республикаси" -> "Respublikasi", "Президентига" ->
-  // "Prezidentiga" — undoshdan keyingi holat; "Ешлик" -> "Yeshlik" — so'z
-  // boshi). Boshqa harflar statik KRIL_MAP orqali bir xilda almashtiriladi.
+  // "е"/"Е" söz boşida yoki unlidan keyin "ye"/"Ye", undoşdan keyin esa
+  // "e" böladi (masalan "Республикаси" -> "Respublikasi", "Президентига" ->
+  // "Prezidentiga" — undoşdan keyingi holat; "Ешлик" -> "Yeşlik" — söz
+  // boşi). Boşqa harflar statik KRIL_MAP orqali bir xilda almaştiriladi.
   const KRIL_UNLILAR = "aeiouAEIOUаеёиоуыэюяАЕЁИОУЫЭЮЯ";
+  /* ---------------- ESKI LOTIN -> YANGI ALIFBO ----------------
+     O' -> Ö, G' -> Ğ, Sh -> Ş, Ch -> Ç (2026-yil qonuni). Server tomonidagi
+     core.text_utils.yangi_alifboga() bilan bir xil qoidalar. Havola, pochta,
+     fayl yo'li va {joy_tutuvchi}larga tegilmaydi. */
+  const YA_SAQLANADIGAN = /^(chrome|cloudflare|chromium|django|shablons|attachment|checkbox|mdash|recheck)/i;
+  const YA_OG = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' };
+  function yangiAlifbo(text){
+    if (!text || !/[A-Za-z]['’‘ʻʼ`]|[sScC][hH]/.test(text)) return text;
+    return text.split(/(\s+)/).map(function(bolak){
+      if (/[@\/\_{}]/.test(bolak) || /\.(docx|xlsx|pdf|py|js|html|json|uz|com|org|net)/i.test(bolak)) return bolak;
+      return bolak.replace(/[A-Za-z'’‘ʻʼ`]+/g, function(w){
+        if (YA_SAQLANADIGAN.test(w.replace(/['’‘ʻʼ`]/g, ''))) return w;
+        return w
+          .replace(/([oOgG])['’‘ʻʼ`]/g, function(m, c){ return YA_OG[c]; })
+          .replace(/[sS][hH]/g, function(m){ return m[0] === 'S' ? 'Ş' : 'ş'; })
+          .replace(/[cC][hH]/g, function(m){ return m[0] === 'C' ? 'Ç' : 'ç'; });
+      });
+    }).join('');
+  }
+
   function krilToLotin(text){
     if (!text) return text;
     let out = '';
@@ -380,24 +400,24 @@
       const ch = text[i];
       if (ch === 'е' || ch === 'Е'){
         const prev = i > 0 ? text[i - 1] : '';
-        const soznBoshi = !prev || !/[a-zA-Zа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ]/.test(prev);
+        const soznBoshi = !prev || !/[a-zA-ZöÖğĞşŞçÇа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ]/.test(prev);
         const ye = soznBoshi || KRIL_UNLILAR.indexOf(prev) !== -1;
         out += ch === 'Е' ? (ye ? 'Ye' : 'E') : (ye ? 'ye' : 'e');
       } else {
         out += KRIL_MAP[ch] !== undefined ? KRIL_MAP[ch] : ch;
       }
     }
-    return out;
+    return yangiAlifbo(out);
   }
   function toTitleCase(str){
     if (!str) return '';
     str = str.trim().replace(/\s+/g, ' ');
-    return str.toLowerCase().replace(/(^|[.\s])([a-zʻʼ])/g, (m, sep, c) => sep + c.toUpperCase());
+    return str.toLowerCase().replace(/(^|[.\s])([a-zöğşçʻʼ])/g, (m, sep, c) => sep + c.toUpperCase());
   }
   function toSentenceCase(str){
     if (!str) return '';
     str = str.toLowerCase();
-    const m = str.match(/[a-zʻʼ]/);
+    const m = str.match(/[a-zöğşçʻʼ]/);
     if (!m) return str;
     const i = m.index;
     return str.slice(0, i) + str[i].toUpperCase() + str.slice(i + 1);
@@ -405,17 +425,17 @@
   function getVal(id){ return krilToLotin((document.getElementById(id).value || '').trim()); }
   function getCheck(id){ return document.getElementById(id).checked || false; }
 
-  /* ---------------- MUROJAAT DOCX YUKLASH ----------------
-     Murojaat qabul qilingan tashkilotning rasmiy intake-hujjati (masalan
-     "Rahbar sayyor qabuli", "Prezidentga ishonch telefoni" orqali kelgan
-     murojaat) — barchasi bir xil jadval-shaklida keladi (raqamlangan
+  /* ---------------- MUROJAAT DOCX YUKLAŞ ----------------
+     Murojaat qabul qilingan taşkilotning rasmiy intake-hujjati (masalan
+     "Rahbar sayyor qabuli", "Prezidentga işonç telefoni" orqali kelgan
+     murojaat) — barçasi bir xil jadval-şaklida keladi (raqamlangan
      qatorlar + doimiy belgilar). Fayl butunlay brauzerda (JSZip bilan)
-     ochiladi — hech narsa serverga yuborilmaydi. */
+     oçiladi — heç narsa serverga yuborilmaydi. */
   const MUROJAAT_LABELS = {
     // Yangi format (2026): jadval qatori, raqam va sana bitta katakda
     // " // " bilan ajratilgan, masalan "6364-rsq/26  //  28.01.2026 17:29:13".
     raqamiSana: 'Мурожаат тартиб рақами ва келиб тушган сана',
-    // Eski, jadvalsiz format uchun zaxira (docxParseFields pastda ishlatadi).
+    // Eski, jadvalsiz format uçun zaxira (docxParseFields pastda işlatadi).
     raqami: 'Мурожаат тартиб рақами',
     operator: 'Оператор рақами',
     sana: 'Мурожаат тушган сана ва вақт',
@@ -433,9 +453,9 @@
     const raw = endIdx === -1 ? text.slice(from) : text.slice(from, endIdx);
     return raw
       .replace(/^[\s:|.\-]+/, '')
-      // Jadvalning keyingi qatori o'z raqami (masalan "2", "3.1") bilan
-      // alohida abzats sifatida keladi — u shu yerga, qiymatning oxiriga
-      // ilashib qoladi, shuning uchun kesib tashlanadi.
+      // Jadvalning keyingi qatori öz raqami (masalan "2", "3.1") bilan
+      // alohida abzats sifatida keladi — u şu yerga, qiymatning oxiriga
+      // ilaşib qoladi, şuning uçun kesib taşlanadi.
       .replace(/\n\s*\d+(\.\d+)?\s*$/, '')
       .trim();
   }
@@ -446,39 +466,39 @@
   }
 
   // "Андижон вилояти / Андижон тумани / Дарё бўйи МФЙ / ДАРЁБЎЙИ МФЙ,
-  // ФИДОИЙ КЎЧАСИ, uy:H/C" kabi ko'p qatorli manzildan MFY nomi va ko'cha
-  // nomini ajratib oladi (uy raqami/MFY takrori tashlab yuboriladi).
-  // Real hujjatlarda "ko'cha" so'zi juda xilma-xil yoziladi — "кўчаси"
+  // ФИДОИЙ КЎЧАСИ, uy:H/C" kabi köp qatorli manzildan MFY nomi va köça
+  // nomini ajratib oladi (uy raqami/MFY takrori taşlab yuboriladi).
+  // Real hujjatlarda "köça" sözi juda xilma-xil yoziladi — "кўчаси"
   // (odatiy), с'siz bare "кўча", rus tilida "УЛИЦА". Avval eng aniq
-  // ("кўчас.../улиц...") shaklni qidiramiz, faqat topilmasa "кўч"/"куч"
-  // ildiziga qaraymiz (kamroq aniq — "кучли" kabi so'zlarga ham mos
-  // kelishi mumkin, shuning uchun ikkinchi navbatda).
+  // ("кўчас.../улиц...") şaklni qidiramiz, faqat topilmasa "кўч"/"куч"
+  // ildiziga qaraymiz (kamroq aniq — "кучли" kabi sözlarga ham mos
+  // kelişi mumkin, şuning uçun ikkinçi navbatda).
   function docxParseAddress(manzilRaw){
     const lines = manzilRaw.split('\n').map(s => s.trim()).filter(Boolean);
     const mfyLine = lines.find(l => /мфй/i.test(l)) || '';
     const mfyNomi = mfyLine.replace(/мфй/gi, '').replace(/[,.\s]+$/, '').trim();
 
-    const STRICT_RE = /кўчас[аи]?|кучас[аи]?|ko['ʻ]?chas[ai]?|kochas[ai]?|улиц/i;
-    const LOOSE_RE = /кўч|куч|ko['ʻ]?ch|koch/i;
+    const STRICT_RE = /кўчас[аи]?|кучас[аи]?|k(?:o['ʻ]?|ö)[cç](?:h)?as[ai]?|улиц/i;
+    const LOOSE_RE = /кўч|куч|k(?:o['ʻ]?|ö)[cç]h?/i;
     const reversed = lines.slice().reverse();
     const streetLine = reversed.find(l => STRICT_RE.test(l)) || reversed.find(l => LOOSE_RE.test(l)) || '';
 
     const parts = streetLine.split(',').map(s => s.trim()).filter(Boolean);
     let streetPart = parts.find(p => STRICT_RE.test(p)) || parts.find(p => LOOSE_RE.test(p)) || parts[0] || '';
     streetPart = streetPart
-      .replace(/кўчас[аи]?|кучас[аи]?|ko['ʻ]?chas[ai]?|kochas[ai]?/gi, '')
-      // \w kirill harflarini tushunmaydi (faqat [A-Za-z0-9_]), shuning
-      // uchun "улица"ning oxirgi "а" harfi qolib ketmasligi uchun aniq
-      // kirill diapazoni ishlatiladi.
+      .replace(/кўчас[аи]?|кучас[аи]?|k(?:o['ʻ]?|ö)[cç](?:h)?as[ai]?/gi, '')
+      // \w kirill harflarini tuşunmaydi (faqat [A-Za-z0-9_]), şuning
+      // uçun "улица"ning oxirgi "а" harfi qolib ketmasligi uçun aniq
+      // kirill diapazoni işlatiladi.
       .replace(/улиц[а-яёА-ЯЁ]*/gi, '')
-      .replace(/кўча|куча|ko['ʻ]?cha|kocha/gi, '')
-      // \b lotin harflari uchun ishlaydi, lekin "уй" kirilcha — shuning uchun
-      // \b ishlatilmaydi, uy raqamidan boshlab qolgan hammasi kesiladi.
+      .replace(/кўча|куча|k(?:o['ʻ]?|ö)[cç]h?a/gi, '')
+      // \b lotin harflari uçun işlaydi, lekin "уй" kirilça — şuning uçun
+      // \b işlatilmaydi, uy raqamidan boşlab qolgan hammasi kesiladi.
       .replace(/\d+[-\s]?(уй|uy).*/i, '')
       .replace(/uy\s*:\s*\S+/i, '')
-      // Uy raqami ko'cha nomidan OLDIN kelgan holatlar uchun ("107-уй,
-      // Истиқбол кўча" ning "107-уй" qismi allaqachon boshqa vergul-bo'lak
-      // sifatida ajratilgan, lekin ehtiyot uchun boshidagi ham tozalanadi).
+      // Uy raqami köça nomidan OLDIN kelgan holatlar uçun ("107-уй,
+      // Истиқбол кўча" ning "107-уй" qismi allaqaçon boshqa vergul-bölak
+      // sifatida ajratilgan, lekin ehtiyot uçun boşidagi ham tozalanadi).
       .replace(/^\d+[-\s:]+/, '')
       .replace(/^[,.\s]+|[,.\s]+$/g, '')
       .trim();
@@ -486,19 +506,19 @@
     return { mfyNomi, street: streetPart };
   }
 
-  // Butun hujjatni o'qiydi: <w:p> (abzats) matnlari (eski, jadvalsiz format
-  // uchun zaxira) VA <w:tbl> jadvallari (yangi format — asosiy manba).
-  // Fayl butunlay brauzerda (JSZip bilan) ochiladi — hech narsa serverga
+  // Butun hujjatni öqiydi: <w:p> (abzats) matnlari (eski, jadvalsiz format
+  // uçun zaxira) VA <w:tbl> jadvallari (yangi format — asosiy manba).
+  // Fayl butunlay brauzerda (JSZip bilan) oçiladi — heç narsa serverga
   // yuborilmaydi.
   async function docxReadDocument(file){
     const buf = await file.arrayBuffer();
     const zip = await JSZip.loadAsync(buf);
     const entry = zip.file('word/document.xml');
-    if (!entry) throw new Error("Fayl ichida word/document.xml topilmadi — bu .docx fayl emasmi?");
+    if (!entry) throw new Error("Fayl içida word/document.xml topilmadi — bu .docx fayl emasmi?");
     const xmlText = await entry.async('text');
     const xmlDoc = new DOMParser().parseFromString(xmlText, 'application/xml');
     if (xmlDoc.getElementsByTagName('parsererror').length) {
-      throw new Error("Fayl XML tuzilishini o'qib bo'lmadi.");
+      throw new Error("Fayl XML tuzilişini öqib bölmadi.");
     }
 
     const pText = (p) => Array.from(p.getElementsByTagName('w:t')).map(t => t.textContent).join('');
@@ -514,8 +534,8 @@
     return { fullText, tables };
   }
 
-  // Jadval qatorlari orasidan nomi (yorliq katagi) `labelSubstring`ni o'z
-  // ichiga olgan qatorni topib, oxirgi katagini (qiymat) qaytaradi.
+  // Jadval qatorlari orasidan nomi (yorliq katagi) `labelSubstrinğni öz
+  // içiga olgan qatorni topib, oxirgi katagini (qiymat) qaytaradi.
   function docxFindRowValue(rows, labelSubstring){
     for (const cells of rows){
       const label = cells.length >= 2 ? cells[cells.length - 2] : cells[0];
@@ -527,7 +547,7 @@
   }
 
   function docxParseHeaderOrg(headerText){
-    // "... <manba> орқали келиб тушган мурожаат [масаласи]" — shu qismidan
+    // "... <manba> орқали келиб тушган мурожаат [масаласи]" — şu qismidan
     // OLDINGI matn tashkilot/manba nomi.
     const orgMatch = (headerText || '').match(/^([\s\S]*?)орқали\s+келиб\s+тушган\s+мурожаат/i);
     return orgMatch ? krilToLotin(orgMatch[1].trim()) : '';
@@ -535,7 +555,7 @@
 
   function docxParseFields(fullText, tables){
     // Yangi format (2026): 1-jadval — sarlavha (manba nomi), "Ф.И.О."
-    // yorlig'i bor jadval — raqamlangan maydonlar (murojaat ma'lumotlari).
+    // yorliği bor jadval — raqamlangan maydonlar (murojaat ma'lumotlari).
     const fieldTable = (tables || []).find((rows) =>
       rows.some((cells) => cells.some((c) => c.indexOf(MUROJAAT_LABELS.fio) !== -1))
     );
@@ -561,7 +581,7 @@
       };
     }
 
-    // Zaxira yo'l: eski, jadvalsiz (erkin matnli) hujjat formati.
+    // Zaxira yöl: eski, jadvalsiz (erkin matnli) hujjat formati.
     const tashkilot = docxParseHeaderOrg(fullText);
     const raqami = docxExtractBetween(fullText, MUROJAAT_LABELS.raqami, MUROJAAT_LABELS.operator);
     const sanaRaw = docxExtractBetween(fullText, MUROJAAT_LABELS.sana, MUROJAAT_LABELS.tashkilotgaSana);
@@ -594,7 +614,7 @@
     this.value = '';
     if (!file) return;
 
-    docxShowStatus("Fayl o'qilmoqda...", '');
+    docxShowStatus("Fayl öqilmoqda...", '');
     try {
       const { fullText, tables } = await docxReadDocument(file);
       const fields = docxParseFields(fullText, tables);
@@ -608,9 +628,9 @@
       if (fields.street){ document.getElementById('street').value = fields.street; filledCount++; }
 
       if (filledCount){
-        docxShowStatus(`✓ ${filledCount} ta maydon to'ldirildi. Tekshirib chiqing.`, 'ok');
+        docxShowStatus(`✓ ${filledCount} ta maydon töldirildi. Tekşirib çiqing.`, 'ok');
       } else {
-        docxShowStatus("Fayldan tanish maydonlar topilmadi — qo'lda to'ldiring.", 'error');
+        docxShowStatus("Fayldan taniş maydonlar topilmadi — qölda töldiring.", 'error');
       }
     } catch (e){
       docxShowStatus('Xatolik: ' + e.message, 'error');
@@ -677,7 +697,7 @@
 
   /* ---------------- DINAMIK GURUHLAR (uyRad / avtoRad / rasmiyRad) ---------------- */
   let uyRadCount = 0, avtoRadCount = 0, rasmiyRadCount = 0;
-  const dynLabels = { uyRad: "Ko'chmas mulk", avtoRad: "Avtomobil", rasmiyRad: "Daromad" };
+  const dynLabels = { uyRad: "Köçmas mulk", avtoRad: "Avtomobil", rasmiyRad: "Daromad" };
 
   function addUyRad(prefill){
     uyRadCount++;
@@ -685,9 +705,9 @@
     div.className = 'dynamic-item';
     div.innerHTML = `
       <button type="button" class="remove-btn" data-remove="uyRad">&times;</button>
-      <div class="item-number">Ko'chmas mulk #${uyRadCount}</div>
+      <div class="item-number">Köçmas mulk #${uyRadCount}</div>
       <div class="dyn-grid">
-        <div class="field"><label>Uy manzili</label><input type="text" class="uyRad-manzil" placeholder="Anisiy ko'chasi, 20-xonadon"></div>
+        <div class="field"><label>Uy manzili</label><input type="text" class="uyRad-manzil" placeholder="Anisiy köçasi, 20-xonadon"></div>
         <div class="field"><label>Kadastr raqami</label><input type="text" class="uyRad-kadastr" placeholder="17:20:325:42-1004:20"></div>
       </div>`;
     document.getElementById('uyRadContainer').appendChild(div);
@@ -717,10 +737,10 @@
       <div class="item-number">Daromad #${rasmiyRadCount}</div>
       <div class="dyn-grid cols-4">
         <div class="field"><label>Egasi</label><input type="text" class="rasmiyRad-egasi" placeholder="Mullajonov Rozivoy"></div>
-        <div class="field"><label>Miqdori (so'm)</label><input type="text" class="rasmiyRad-miqdori" placeholder="2450999"></div>
-        <div class="field"><label>Tashkilot</label><input type="text" class="rasmiyRad-tashkilot" placeholder="Maktabgacha talim muasasi"></div>
+        <div class="field"><label>Miqdori (söm)</label><input type="text" class="rasmiyRad-miqdori" placeholder="2450999"></div>
+        <div class="field"><label>Taşkilot</label><input type="text" class="rasmiyRad-tashkilot" placeholder="Maktabgaça talim muasasi"></div>
         <div class="field"><label>Davri</label><input type="text" class="rasmiyRad-davri" placeholder="Mart, 2026"></div>
-        <div class="field"><label>Daromad turi (ixtiyoriy)</label><input type="text" class="rasmiyRad-turi" placeholder="pensiya to'lovlari"></div>
+        <div class="field"><label>Daromad turi (ixtiyoriy)</label><input type="text" class="rasmiyRad-turi" placeholder="pensiya tölovlari"></div>
       </div>`;
     document.getElementById('rasmiyRadContainer').appendChild(div);
     if (prefill){
@@ -740,7 +760,7 @@
     const btn = e.target.closest('[data-remove]');
     if (!btn) return;
     const type = btn.dataset.remove;
-    if (!confirm("Ushbu ma'lumotni o'chirmoqchimisiz?")) return;
+    if (!confirm("Uşbu ma'lumotni öçirmoqçimisiz?")) return;
     btn.closest('.dynamic-item').remove();
     if (type === 'uyRad') uyRadCount--; else if (type === 'avtoRad') avtoRadCount--; else if (type === 'rasmiyRad') rasmiyRadCount--;
     renumberItems(type);
@@ -749,12 +769,12 @@
   document.getElementById('addAvtoRadBtn').addEventListener('click', () => addAvtoRad());
   document.getElementById('addRasmiyRadBtn').addEventListener('click', () => addRasmiyRad());
 
-  // Bu butun skript IIFE ichiga o'ralgan (yuqoridagi "(function(){"),
-  // shuning uchun addAvtoRad/addUyRad haqiqiy global emas — kengaytma
+  // Bu butun skript IIFE içiga öralgan (yuqoridagi "(function(){"),
+  // şuning uçun addAvtoRad/addUyRad haqiqiy global emas — kengaytma
   // (extension/background.js, MAIN world'ga in'ektsiya qilingan kod)
-  // ularni oddiy global funksiya sifatida chaqira olmaydi. Avtomobil/
-  // ko'chmas mulkni sr.ihma.uz'dan avtomatik to'ldirish uchun ataylab
-  // shu ikkita funksiya window'ga chiqarib qo'yiladi.
+  // ularni oddiy global funksiya sifatida çaqira olmaydi. Avtomobil/
+  // köçmas mulkni sr.ihma.uz'dan avtomatik töldiriş uçun ataylab
+  // şu ikkita funksiya window'ga çiqarib qöyiladi.
   window.__ihmaFillAvtoRad = function(items){
     document.getElementById('avtoRadToggle').checked = true;
     document.getElementById('avtoRadContent').classList.add('show');
@@ -790,7 +810,7 @@
     document.getElementById('norasmiyRadContent').classList.toggle('show', this.checked);
   });
 
-  /* ---------------- MA'LUMOT YIG'ISH ---------------- */
+  /* ---------------- MA'LUMOT YIĞIŞ ---------------- */
   function collectData(){
     const isQaytaEl = document.querySelector('input[name="isQayta"]:checked');
     const data = {
@@ -849,7 +869,7 @@
     const errors = [];
     if (!data.fio) errors.push("F.I.O kiriting!");
     if (!data.mfyNomi) errors.push("MFY nomini kiriting!");
-    if (!data.street) errors.push("Ko'cha nomini kiriting!");
+    if (!data.street) errors.push("Köça nomini kiriting!");
     if (!data.murojaatfrom) errors.push("Murojaat manbasini tanlang!");
     if (!data.murojaatVaqti) errors.push("Murojaat sanasini tanlang!");
     if (!data.murojaatRaqami) errors.push("Murojaat raqamini kiriting!");
@@ -863,11 +883,11 @@
     if (data.template === 'rad'){
       const rad = data.radSabablari;
       const hasReason = rad.tizimSababi || rad.uydaEmasRad || rad.norasmiyRad || rad.uyRad.length>0 || rad.avtoRad.length>0 || rad.rasmiyRad.length>0;
-      if (!hasReason) errors.push("Kamida bitta rad etish sababini tanlang!");
+      if (!hasReason) errors.push("Kamida bitta rad etiş sababini tanlang!");
       if (getCheck('tizimSababiToggle') && !rad.tizimSababi) errors.push('"Tizim tomonidan aniqlangan sabab" tanlangan, lekin matn kiritilmagan!');
-      if (getCheck('uyRadToggle') && rad.uyRad.length===0) errors.push('"Ko\'chmas mulk" tanlangan, lekin hech qanday mulk qo\'shilmagan!');
-      if (getCheck('avtoRadToggle') && rad.avtoRad.length===0) errors.push('"Avtomobil" tanlangan, lekin hech qanday avtomobil qo\'shilmagan!');
-      if (getCheck('rasmiyRadToggle') && rad.rasmiyRad.length===0) errors.push('"Rasmiy daromad" tanlangan, lekin hech qanday daromad qo\'shilmagan!');
+      if (getCheck('uyRadToggle') && rad.uyRad.length===0) errors.push('"Köçmas mulk" tanlangan, lekin heç qanday mulk qöşilmagan!');
+      if (getCheck('avtoRadToggle') && rad.avtoRad.length===0) errors.push('"Avtomobil" tanlangan, lekin heç qanday avtomobil qöşilmagan!');
+      if (getCheck('rasmiyRadToggle') && rad.rasmiyRad.length===0) errors.push('"Rasmiy daromad" tanlangan, lekin heç qanday daromad qöşilmagan!');
       if (rad.norasmiyRad && !rad.norasmiyTuri) errors.push('"Norasmiy daromad" tanlangan, lekin bandlik turi kiritilmagan!');
     }
     if (data.template === 'toxtatilgan'){
@@ -875,10 +895,10 @@
     }
     if (data.template === 'tasdiqlandi'){
       const t = data.tasdiqMalumotlari;
-      if (!t.tasdiqSanasi) errors.push("Tasdiqlash sanasini kiriting!");
-      if (!t.tolovSanasi) errors.push("To'lov sanasini kiriting!");
+      if (!t.tasdiqSanasi) errors.push("Tasdiqlaş sanasini kiriting!");
+      if (!t.tolovSanasi) errors.push("Tölov sanasini kiriting!");
       if (!t.kartaRaqami) errors.push("Karta raqamini kiriting!");
-      if (!t.tolovSum) errors.push("To'lov summasini kiriting!");
+      if (!t.tolovSum) errors.push("Tölov summasini kiriting!");
     }
     return errors;
   }
@@ -920,7 +940,7 @@
     }
   });
 
-  /* ---------------- TAHRIRLASH: MAVJUD MA'LUMOTNI TO'LDIRISH ---------------- */
+  /* ---------------- TAHRIRLAŞ: MAVJUD MA'LUMOTNI TÖLDIRIŞ ---------------- */
   function fillFromExisting(d){
     document.getElementById('fio').value = d.fio || '';
     document.getElementById('mfyNomi').value = d.mfyNomi || '';
@@ -980,7 +1000,7 @@
     }
   }
 
-  /* ---------------- BOSHLANG'ICH HOLAT ---------------- */
+  /* ---------------- BOŞLANĞIÇ HOLAT ---------------- */
   selectTemplate('rad');
   if (IS_EDIT && EXISTING){
     selectTemplate(EXISTING.template || 'rad');

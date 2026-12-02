@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
-"""DEBUG rejimidan qat'i nazar ishlaydigan 404 sahifasi.
+"""DEBUG rejimidan qat'i nazar işlaydigan 404 sahifasi.
 
-Django'ning standart qoidasi: `settings.DEBUG = True` bo'lsa, `handler404`
-(config/urls.py dagi) UMUMAN chaqirilmaydi — Django har doim o'zining
-texnik (manzillar ro'yxati, SQL so'rovi ko'rsatilgan) sahifasini ko'rsatadi.
-Buni handler404 orqali o'chirib bo'lmaydi.
+Django'ning standart qoidasi: `settings.DEBUG = True` bölsa, `handler404`
+(config/urls.py dagi) UMUMAN çaqirilmaydi — Django har doim özining
+texnik (manzillar röyxati, SQL sörovi körsatilgan) sahifasini körsatadi.
+Buni handler404 orqali öçirib bölmaydi.
 
-Yechim — Django'ning ichki oqimidan foydalanish (django/core/handlers/base.py,
-BaseHandler._get_response): view ichida Http404 ko'tarilsa (masalan
-get_object_or_404), Django DEBUG tekshiruvidan OLDIN barcha middleware'larning
-`process_exception` metodini chaqiradi. Shu middleware o'sha bosqichda ishga
-tushib, javobni DEBUG holatiga qaramay qaytarib yuboradi.
+Yeçim — Django'ning içki oqimidan foydalaniş (django/core/handlers/base.py,
+BaseHandler._get_response): view içida Http404 kötarilsa (masalan
+get_object_or_404), Django DEBUG tekşiruvidan OLDIN barça middleware'larning
+`process_exception` metodini çaqiradi. Şu middleware öşa bosqiçda işga
+tuşib, javobni DEBUG holatiga qaramay qaytarib yuboradi.
 
-Bu FAQAT view ICHIDA ko'tarilgan Http404'ni qamrab oladi. "Bunday manzil
-umuman yo'q" holati (hech qanday URL naqshi mos kelmasa) BOSHQACHA ishlaydi —
-u Django ichida middleware'ga yetib kelishdan oldin javobga aylantiriladi.
-Shu sababli config/urls.py oxiriga alohida "hammasini tut" yo'nalishi
-qo'shilgan — ikkalasi birga barcha 404 holatlarini qamrab oladi.
+Bu FAQAT view IÇIDA kötarilgan Http404'ni qamrab oladi. "Bunday manzil
+umuman yöq" holati (heç qanday URL naqşi mos kelmasa) BOŞQAÇA işlaydi —
+u Django içida middleware'ga yetib kelişdan oldin javobga aylantiriladi.
+Şu sababli config/urls.py oxiriga alohida "hammasini tut" yönalişi
+qöşilgan — ikkalasi birga barça 404 holatlarini qamrab oladi.
 """
 from django.http import Http404
 

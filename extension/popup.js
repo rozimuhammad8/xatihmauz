@@ -10,18 +10,18 @@ function showStatus(message, isError = false) {
 }
 
 const TEMPLATE_NOMLARI = {
-  rad: "Rad etish",
-  toxtatilgan: "To'lov to'xtatilgan",
-  tasdiqlandi: "Tasdiqlash",
-  tayinlandi: "Tayinlash",
+  rad: "Rad etiş",
+  toxtatilgan: "Tölov töxtatilgan",
+  tasdiqlandi: "Tasdiqlaş",
+  tayinlandi: "Tayinlaş",
   arizaKiritilgan: "Ariza kiritilgan",
 };
 
 // "Tasdiqlash" uchun avtomatik to'ldiriladigan to'lov maydonlari.
 const TOLOV_MAYDON_NOMLARI = {
-  tasdiqSanasi: "Tasdiqlash sanasi",
-  tolovSanasi: "To'lov sanasi",
-  tolovSum: "To'lov summasi",
+  tasdiqSanasi: "Tasdiqlaş sanasi",
+  tolovSanasi: "Tölov sanasi",
+  tolovSum: "Tölov summasi",
   kartaRaqami: "Karta raqami",
 };
 
@@ -29,7 +29,7 @@ function describeFillResult(message) {
   const nom = TEMPLATE_NOMLARI[message.template];
   if (!nom) {
     return {
-      text: `"${message.template}" shabloni uchun hali qo'llab-quvvatlanmaydi.`,
+      text: `"${message.template}" şabloni uçun hali qöllab-quvvatlanmaydi.`,
       isError: true,
     };
   }
@@ -44,31 +44,31 @@ function describeFillResult(message) {
   if (filled.tizimSababi) parts.push("Sabab matni");
   if (filled.radTizimSababi) parts.push("Tizim sababi");
   if (filled.avtoRad) parts.push(`Avtomobil (${filled.avtoRad} ta)`);
-  if (filled.uyRad) parts.push(`Ko'chmas mulk (${filled.uyRad} ta)`);
+  if (filled.uyRad) parts.push(`Köçmas mulk (${filled.uyRad} ta)`);
   if (filled.rasmiyRad) parts.push(`Rasmiy daromad (${filled.rasmiyRad} ta)`);
-  if (filled.uydaEmasRad) parts.push("Uyda bo'lmagan");
+  if (filled.uydaEmasRad) parts.push("Uyda bölmagan");
   const tolovMaydonlari = Object.keys(TOLOV_MAYDON_NOMLARI).filter((k) => filled[k]);
   tolovMaydonlari.forEach((k) => parts.push(TOLOV_MAYDON_NOMLARI[k]));
 
   if (!parts.length) {
-    return { text: `Reestr tizimi (${nom}) ochildi, lekin hech qanday mos ma'lumot topilmadi.`, isError: true };
+    return { text: `Reestr tizimi (${nom}) oçildi, lekin heç qanday mos ma'lumot topilmadi.`, isError: true };
   }
 
   let ogohlantirish = "";
   if (message.template === "rad" && !filled.radTizimSababi && !filled.avtoRad && !filled.uyRad && !filled.rasmiyRad && !filled.uydaEmasRad) {
-    ogohlantirish = " Avtomatik sabab topilmadi — sababni qo'lda kiriting.";
+    ogohlantirish = " Avtomatik sabab topilmadi — sababni qölda kiriting.";
   } else if (message.template === "rad") {
-    ogohlantirish = " Norasmiy bandlik sababi tizimdan olinmaydi — kerak bo'lsa qo'lda qo'shing.";
+    ogohlantirish = " Norasmiy bandlik sababi tizimdan olinmaydi — kerak bölsa qölda qöşing.";
   }
   if (message.template === "toxtatilgan" && !filled.tizimSababi) {
-    ogohlantirish = " Sabab matni topilmadi — qo'lda kiriting.";
+    ogohlantirish = " Sabab matni topilmadi — qölda kiriting.";
   }
   if (message.template === "tasdiqlandi" && !tolovMaydonlari.length) {
-    ogohlantirish = " To'lov ma'lumotlari topilmadi — qo'lda kiriting.";
+    ogohlantirish = " Tölov ma'lumotlari topilmadi — qölda kiriting.";
   }
 
   return {
-    text: `Reestr tizimi (${nom}) to'ldirildi: ${parts.join(", ")}. Tekshirib chiqing va o'zingiz yuboring.${ogohlantirish}`,
+    text: `Reestr tizimi (${nom}) töldirildi: ${parts.join(", ")}. Tekşirib çiqing va özingiz yuboring.${ogohlantirish}`,
     isError: false,
   };
 }
@@ -94,7 +94,7 @@ async function init() {
 
   if (!id) {
     detectedEl.textContent =
-      "❌ Ariza sahifasi topilmadi. Avval sr.ihma.uz'da kerakli arizani oching (/applications/<id>).";
+      "❌ Ariza sahifasi topilmadi. Avval sr.ihma.uz'da kerakli arizani oçing (/applications/<id>).";
     fillBtn.disabled = true;
   } else {
     detectedEl.innerHTML = `✅ Aniqlangan ID: <span class="id">${id}</span>`;
@@ -126,7 +126,7 @@ fillBtn.addEventListener("click", () => {
 
   fillBtn.disabled = true;
   showStatus(
-    "Ariza holati tekshirilmoqda, mos shablon avtomatik aniqlanmoqda va to'ldirilmoqda... (popup yopilib qolsa ham davom etadi, qayta oching)"
+    "Ariza holati tekşirilmoqda, mos şablon avtomatik aniqlanmoqda va töldirilmoqda... (popup yopilib qolsa ham davom etadi, qayta oçing)"
   );
 
   // The actual work happens in the background service worker so it keeps

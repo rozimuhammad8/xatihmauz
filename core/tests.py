@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Ikkala tizim uchun uchdan-uchiga sinovlar.
+"""Ikkala tizim uçun uçdan-uçiga sinovlar.
 
-Qamrov: rollar va ularning ruxsatlari, "Bosh ijtimoiy" arizalarining .docx
+Qamrov: rollar va ularning ruxsatlari, "Boş ijtimoiy" arizalarining .docx
 eksporti (yangi kategoriyalar bilan), "Reestr tizimi" xatlarining
-Shablons/reeystr/*.docx dan yaratilishi hamda tuzatilgan baza xatoliklari.
+Shablons/reeystr/*.docx dan yaratilişi hamda tuzatilgan baza xatoliklari.
 """
 import io
 import json
@@ -76,7 +76,7 @@ class ArizaEksportTest(TestCase):
     def _ariza_yaratish(self, kategoriya, holat, **qoshimcha):
         data = dict(
             kategoriya=kategoriya, holat=holat, mfy="katta guzar", kucha="anisiy",
-            fio="atamirzayev diyor", tashkilot="Ishonch telefoni", sana="2026-05-01",
+            fio="atamirzayev diyor", tashkilot="Işonç telefoni", sana="2026-05-01",
             murojaat_raqami="1/26", ariza_raqami="55", **qoshimcha
         )
         javob = self.client_.post(reverse("core:ariza_create"), data)
@@ -85,8 +85,8 @@ class ArizaEksportTest(TestCase):
 
     def test_yangi_kategoriyalar_eksport_qilinadi(self):
         holatlar = [
-            ("davolanish", "davolanish xarajatlarini qoplash"),
-            ("jarrohlik", "jarrohlik amaliyoti xarajatlarini qoplash"),
+            ("davolanish", "davolaniş xarajatlarini qoplaş"),
+            ("jarrohlik", "jarrohlik amaliyoti xarajatlarini qoplaş"),
         ]
         for kategoriya, ibora in holatlar:
             with self.subTest(kategoriya=kategoriya):
@@ -100,7 +100,7 @@ class ArizaEksportTest(TestCase):
                 self.assertIn("1 500 000", matn)
                 self.assertIn("Atamirzayev Diyor", matn)
                 self.assertIn(f"{TASHKILOT_NOMI} direktori:", matn)
-                self.assertIn("Ijrochi: D.Atamirzayev", matn)
+                self.assertIn("Ijroçi: D.Atamirzayev", matn)
                 self.assertNotIn("{", matn)
 
     def test_rad_sabablari_alohida_abzatslarga_ajraladi(self):
@@ -112,7 +112,7 @@ class ArizaEksportTest(TestCase):
         buffer, _nom = ariza_docx_yaratish(ariza)
         matn = docx_matni(buffer.read())
         self.assertIn("1) Sizning Ijtimoiy reestrda", matn)
-        self.assertIn("2) Davolanish xarajatlarini tasdiqlovchi hujjatlar", matn)
+        self.assertIn("2) Davolaniş xarajatlarini tasdiqlovçi hujjatlar", matn)
         self.assertNotIn("{Appda belgilangan sabablar}", matn)
 
     def test_favqulodda_kategoriyasi_endi_qabul_qilinmaydi(self):
@@ -130,7 +130,7 @@ class ArizaEksportTest(TestCase):
             ariza_docx_yaratish(ariza)
 
     def test_bosh_sabab_kodlari_yiqilmaydi(self):
-        """Import/fixture orqali kelgan yozuvda qiymat None bo'lib qolishi
+        """Import/fixture orqali kelgan yozuvda qiymat None bölib qolişi
         mumkin — ilgari bu iteratsiyada TypeError berardi."""
         ariza = self._ariza_yaratish("davolanish", "rad")
         ariza.rad_sabab_kodlari = None
@@ -138,9 +138,9 @@ class ArizaEksportTest(TestCase):
 
 
 class ArizaPreviewTest(TestCase):
-    """Bosh ijtimoiy (Ariza) tizimidagi HTML preview — Reestr tizimidagidek,
-    lekin matn to'g'ridan-to'g'ri chiqariladigan .docx dan olinadi, shuning
-    uchun preview va eksport hech qachon farq qilmasligi kerak."""
+    """Boş ijtimoiy (Ariza) tizimidagi HTML preview — Reestr tizimidagidek,
+    lekin matn töğridan-töğri çiqariladigan .docx dan olinadi, şuning
+    uçun preview va eksport heç qaçon farq qilmasligi kerak."""
 
     def setUp(self):
         self.tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -156,7 +156,7 @@ class ArizaPreviewTest(TestCase):
     def _ariza_yaratish(self, kategoriya, holat, **qoshimcha):
         data = dict(
             kategoriya=kategoriya, holat=holat, mfy="katta guzar", kucha="anisiy",
-            fio="atamirzayev diyor", tashkilot="Ishonch telefoni", sana="2026-05-01",
+            fio="atamirzayev diyor", tashkilot="Işonç telefoni", sana="2026-05-01",
             murojaat_raqami="1/26", ariza_raqami="55", **qoshimcha
         )
         javob = self.client_.post(reverse("core:ariza_create"), data)
@@ -171,17 +171,17 @@ class ArizaPreviewTest(TestCase):
         self.assertEqual(javob.status_code, 200)
         self.assertContains(javob, "Atamirzayev Diyor")
         self.assertContains(javob, f"{TASHKILOT_NOMI} direktori:")
-        self.assertContains(javob, "Ijrochi: D.Atamirzayev")
+        self.assertContains(javob, "Ijroçi: D.Atamirzayev")
 
     def test_preview_va_eksport_matni_bir_xil(self):
         """Preview'dagi har bir abzats matni eksport qilingan .docx dagi
-        abzatslar orasida aynan mavjud bo'lishi kerak — aks holda ikkisi
-        orasida farq (divergensiya) paydo bo'lgan bo'ladi."""
+        abzatslar orasida aynan mavjud bölişi kerak — aks holda ikkisi
+        orasida farq (divergensiya) paydo bölgan böladi."""
         ariza = self._ariza_yaratish("davolanish", "rad")
         buffer, _nom = ariza_docx_yaratish(ariza)
-        # \xa0 -> oddiy probel: preview ham xuddi shu almashtirishni qiladi
-        # (Wordda tekislash uchun ishlatilgan \xa0 belgilar bilan solishtirish
-        # ma'nosiz bo'lardi).
+        # \xa0 -> oddiy probel: preview ham xuddi şu almaştirişni qiladi
+        # (Wordda tekislaş uçun işlatilgan \xa0 belgilar bilan soliştiriş
+        # ma'nosiz bölardi).
         docx_paragraflari = [
             p.text.replace("\xa0", " ") for p in Document(buffer).paragraphs
         ]
@@ -223,10 +223,10 @@ class ReestrXatTest(TestCase):
         "fio": "atamirzayev diyor",
         "mfyNomi": "katta guzar",
         "street": "anisiy",
-        "murojaatfrom": "Ishonch telefoni",
+        "murojaatfrom": "Işonç telefoni",
         "murojaatRaqami": "325650/26",
         "murojaatVaqti": "2026-07-16",
-        "arizaMaqsadi": "oziq-ovqat xarajatlarini qoplash",
+        "arizaMaqsadi": "oziq-ovqat xarajatlarini qoplaş",
         "arizaVaqti": "2026-06-03",
         "arizaID": "32065423",
         "isQayta": True,
@@ -263,14 +263,14 @@ class ReestrXatTest(TestCase):
         self.assertTrue(self._saqlash().json()["success"])
         matn = self._eksport_matni()
         self.assertIn(
-            "Andijon tuman, Katta Guzar MFY, Anisiy ko'chasida yashovchi fuqaro "
+            "Andijon tuman, Katta Guzar MFY, Anisiy köçasida yaşovçi fuqaro "
             "Atamirzayev Diyorga",
             matn,
         )
         self.assertIn("2026-yil 16-iyul", matn)
         self.assertIn("2026-yil 3-iyun", matn)
         self.assertIn("32065423-ID", matn)
-        self.assertIn("qayta o'rganilganda", matn)
+        self.assertIn("qayta örganilganda", matn)
         self.assertIn("30 A 123 BC", matn)
         self.assertIn("“Cobalt”", matn)
         self.assertIn(f"{TASHKILOT_NOMI} direktori:", matn)
@@ -279,15 +279,15 @@ class ReestrXatTest(TestCase):
     def test_sharti_bajarilmagan_abzatslar_ochiriladi(self):
         self._saqlash()
         matn = self._eksport_matni()
-        self.assertIn("avtomashina", matn)
-        self.assertNotIn("ko'chmas mulk", matn)
+        self.assertIn("avtomaşina", matn)
+        self.assertNotIn("köçmas mulk", matn)
         self.assertNotIn("mahalla yettiligi", matn)
 
     def test_qayta_organilmagan_holat(self):
         self._saqlash(isQayta=False)
         matn = self._eksport_matni()
-        self.assertIn("dastur tomonidan o'rganilganda", matn)
-        self.assertNotIn("qayta o'rganilganda", matn)
+        self.assertIn("dastur tomonidan örganilganda", matn)
+        self.assertNotIn("qayta örganilganda", matn)
 
     def test_tasdiqlash_xati(self):
         self._saqlash(
@@ -299,7 +299,7 @@ class ReestrXatTest(TestCase):
         )
         matn = self._eksport_matni()
         self.assertIn("2026-yil mart oyidan", matn)
-        self.assertIn("2026-yil aprel oyi uchun", matn)
+        self.assertIn("2026-yil aprel oyi uçun", matn)
         self.assertIn("1 450 543.00", matn)
         self.assertIn("222222223545404", matn)
         self.assertNotIn("{", matn)
@@ -313,21 +313,21 @@ class ReestrXatTest(TestCase):
 
     def test_ariza_kiritilgan_imzo_bloki_bor(self):
         """Avval "Ariza kiritilgan" preview'da imzo bloki (direktor/ijrochi)
-        ko'rsatilmasdi, garchi .docx eksportida allaqachon bor edi — endi
+        körsatilmasdi, garçi .docx eksportida allaqaçon bor edi — endi
         ikkalasida ham bor."""
         self._saqlash(template="arizaKiritilgan", isQayta=False, radSabablari={})
         matn = self._eksport_matni()
         self.assertIn(f"{TASHKILOT_NOMI} direktori:", matn)
-        self.assertIn("Ijrochi: D.Atamirzayev", matn)
+        self.assertIn("Ijroçi: D.Atamirzayev", matn)
 
         xat = Xat.objects.latest("id")
         preview = self.client_.get(reverse("reestr:preview", args=[xat.pk]))
         self.assertEqual(preview.status_code, 200)
         self.assertContains(preview, "direktori:")
-        self.assertContains(preview, "Ijrochi: D.Atamirzayev")
+        self.assertContains(preview, "Ijroçi: D.Atamirzayev")
 
     def test_boshqa_formatdagi_sana_ozi_togirlanadi(self):
-        """16.07.2026 / 16-07-2026 kabi ko'rinishlar ham qabul qilinadi."""
+        """16.07.2026 / 16-07-2026 kabi körinişlar ham qabul qilinadi."""
         for kiritilgan in ("16.07.2026", "16/07/2026", "16-07-2026", "2026-07-16"):
             with self.subTest(sana=kiritilgan):
                 Xat.objects.all().delete()
@@ -338,17 +338,17 @@ class ReestrXatTest(TestCase):
                 )
 
     def test_tushunib_bolmaydigan_sana_400_beradi(self):
-        """Umuman sana bo'lmagan matn 500 emas, oddiy forma xatosi beradi."""
-        javob = self._saqlash(murojaatVaqti="kecha ertalab")
+        """Umuman sana bölmagan matn 500 emas, oddiy forma xatosi beradi."""
+        javob = self._saqlash(murojaatVaqti="keça ertalab")
         self.assertEqual(javob.status_code, 400)
         self.assertIn("Murojaat sanasi", " ".join(javob.json()["errors"]))
         self.assertEqual(Xat.objects.count(), 0)
 
     def test_kirilcha_matn_lotinchaga_ogiriladi(self):
-        """So'rov to'g'ridan-to'g'ri (JS'siz) kelsa ham baza lotincha bo'lsin."""
+        """Sörov töğridan-töğri (JS'siz) kelsa ham baza lotinça bölsin."""
         self._saqlash(fio="мурожаат этувчи", mfyNomi="катта гузар")
         xat = Xat.objects.latest("id")
-        self.assertEqual(xat.fio, "Murojaat Etuvchi")
+        self.assertEqual(xat.fio, "Murojaat Etuvçi")
         self.assertEqual(xat.mfy_nomi, "Katta Guzar")
 
     def test_dashboard_statistikasi(self):
@@ -364,31 +364,31 @@ class ReestrXatTest(TestCase):
 
     @override_settings(REESTR_SHABLONLAR_DIR=Path("/bunday/papka/yoq"))
     def test_shablon_topilmasa_500_emas_xabar_beradi(self):
-        """Kod-asosidagi zaxira generator olib tashlangan — shablon fayli
-        topilmasa endi ShablonTopilmadi ko'tariladi, view uni ushlab
-        foydalanuvchiga tushunarli xabar bilan qaytaradi."""
+        """Kod-asosidagi zaxira generator olib taşlangan — shablon fayli
+        topilmasa endi ShablonTopilmadi kötariladi, view uni uşlab
+        foydalanuvçiga tuşunarli xabar bilan qaytaradi."""
         self._saqlash()
         xat = Xat.objects.latest("id")
         javob = self.client_.get(reverse("reestr:export", args=[xat.pk]), follow=True)
         self.assertEqual(javob.status_code, 200)
         xabarlar = [str(m) for m in javob.context["messages"]]
-        self.assertTrue(any("shablon" in x.lower() for x in xabarlar), xabarlar)
+        self.assertTrue(any("şablon" in x.lower() for x in xabarlar), xabarlar)
 
 
 class XizmatHujjatiTest(TestCase):
-    """Bildirgi / ogohlantirish / talabnoma — yaratish, eksport, ruxsatlar."""
+    """Bildirgi / ogohlantirish / talabnoma — yaratiş, eksport, ruxsatlar."""
 
     UMUMIY = {"mahalla": "mart", "xodim_fio": "yusupova yorqinoy xakimjon qiz"}
     BILDIRGI = dict(UMUMIY, turi="bildirgi", ish_boshlagan_sana="2024-10-03",
                     buzilish_sanasi="2026-yilning 19-20-avgust", ish_vaqti="09:00")
     OGOHLANTIRISH = dict(UMUMIY, turi="ogohlantirish", yigilish_sanasi="30-iyun",
-                         rahbar_lavozimi="direktor o'rinbosari",
-                         rahbar_fio="Abdullayev Sirojiddin Sadullayevich")
+                         rahbar_lavozimi="direktor örinbosari",
+                         rahbar_fio="Abdullayev Sirojiddin Sadullayeviç")
     TALABNOMA = dict(UMUMIY, turi="talabnoma",
-                     qabul_qiluvchi="andijon tuman kambag'allikni qisqartirish va bandlik bo'limi",
+                     qabul_qiluvchi="andijon tuman kambağallikni qisqartiriş va bandlik bölimi",
                      fuqaro_fio="iminova dilnoza mamatkomilovna",
                      fuqaro_tugilgan_sana="2010-06-03",
-                     yordam_turi="Mahalla xokim yordamchisiga yo'naltirish")
+                     yordam_turi="Mahalla xokim yordamçisiga yönaltiriş")
 
     def setUp(self):
         tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -425,21 +425,21 @@ class XizmatHujjatiTest(TestCase):
     def test_ogohlantirish(self):
         hujjat = self._yaratish(self.OGOHLANTIRISH)
         matn = self._eksport_matni(hujjat)
-        self.assertIn("OGOHLANTIRISH XATI", matn)
+        self.assertIn("OGOHLANTIRIŞ XATI", matn)
         self.assertIn("Mart MFY ijtimoiy xodimi", matn)
         self.assertIn("Joriy yilning 30-iyun kuni", matn)
-        self.assertIn("direktor o'rinbosari Abdullayev Sirojiddin Sadullayevich", matn)
+        self.assertIn("direktor örinbosari Abdullayev Sirojiddin Sadullayeviç", matn)
         self.assertNotIn("{", matn)
 
     def test_talabnoma(self):
         hujjat = self._yaratish(self.TALABNOMA)
         matn = self._eksport_matni(hujjat)
         self.assertIn("T A L A B N O M A", matn)
-        self.assertIn("boshlig", matn)
-        self.assertIn("Andijon tuman kambag'allikni qisqartirish va bandlik bo'limi", matn)
+        self.assertIn("boşliğ", matn)
+        self.assertIn("Andijon tuman kambağallikni qisqartiriş va bandlik bölimi", matn)
         self.assertIn("Iminova Dilnoza Mamatkomilovna", matn)
         self.assertIn("2010-yil 3-iyunda", matn)
-        self.assertIn("Mahalla xokim yordamchisiga", matn)
+        self.assertIn("Mahalla xokim yordamçisiga", matn)
         self.assertNotIn("{", matn)
 
     def test_turga_tegishli_maydonlar_majburiy(self):
@@ -449,9 +449,9 @@ class XizmatHujjatiTest(TestCase):
         self.assertTrue(any("majburiy" in x for x in xabarlar))
 
     def test_boshqa_turning_maydonlari_saqlanmaydi(self):
-        """Bildirgi tanlangan bo'lsa, talabnoma maydonlari bazaga tushmasin."""
+        """Bildirgi tanlangan bölsa, talabnoma maydonlari bazaga tuşmasin."""
         hujjat = self._yaratish(dict(self.BILDIRGI, fuqaro_fio="Kerak Emas",
-                                     qabul_qiluvchi="Kerak emas tashkilot"))
+                                     qabul_qiluvchi="Kerak emas taşkilot"))
         self.assertEqual(hujjat.fuqaro_fio, "")
         self.assertEqual(hujjat.qabul_qiluvchi, "")
 
@@ -500,14 +500,14 @@ class MatnFormatlashTest(TestCase):
 
         holatlar = [
             ("yusupova yorqinoy xakimjon qiz", "Yusupova Yorqinoy Xakimjon qiz"),
-            ("ALIYEV VALI VALIJON O'G'LI", "Aliyev Vali Valijon o'g'li"),
+            ("ALIYEV VALI VALIJON ÖĞLI", "Aliyev Vali Valijon öğli"),
             ("iminova dilnoza mamatkomilovna", "Iminova Dilnoza Mamatkomilovna"),
             ("katta guZ'Ar", "Katta Guz'ar"),
         ]
         for kirish, kutilgan in holatlar:
             with self.subTest(kirish=kirish):
                 self.assertEqual(smart_title_case(kirish), kutilgan)
-                # Ikkala tizim ham bir xil natija berishi shart
+                # Ikkala tizim ham bir xil natija berişi şart
                 self.assertEqual(to_title_case(kirish), kutilgan)
 
 
@@ -525,25 +525,25 @@ class TalabnomaTavsiyalariTest(TestCase):
         )
         self.assertTrue(TASHKILOTLAR)
         xom_nomlar = [t["nomi"] for t in TASHKILOTLAR]
-        self.assertEqual(len(xom_nomlar), len(set(xom_nomlar)), "tashkilot nomlari takrorlanmasin")
+        self.assertEqual(len(xom_nomlar), len(set(xom_nomlar)), "taşkilot nomlari takrorlanmasin")
         for t in TASHKILOTLAR:
             with self.subTest(tashkilot=t["kod"]):
                 self.assertTrue(t["nomi"] and t["izoh"] and t["yordamlar"])
 
         # "{tuman}" placeholderi haqiqiy qiymatga (yoki sukut "Andijon tuman"ga)
-        # almashtirilgandan keyingi nomlar bilan solishtiramiz.
-        toldirilgan = [nomi for nomi, _izoh in tashkilot_nomlari("Farg'ona tuman")]
+        # almaştirilgandan keyingi nomlar bilan soliştiramiz.
+        toldirilgan = [nomi for nomi, _izoh in tashkilot_nomlari("Farğona tuman")]
         self.assertEqual(len(toldirilgan), len(TASHKILOTLAR))
-        self.assertEqual(len(toldirilgan), len(set(toldirilgan)), "to'ldirilgan nomlar ham takrorlanmasin")
-        self.assertTrue(any("Farg'ona tuman" in nomi for nomi in toldirilgan))
-        self.assertEqual(set(yordamlar_xaritasi("Farg'ona tuman")), set(toldirilgan))
+        self.assertEqual(len(toldirilgan), len(set(toldirilgan)), "töldirilgan nomlar ham takrorlanmasin")
+        self.assertTrue(any("Farğona tuman" in nomi for nomi in toldirilgan))
+        self.assertEqual(set(yordamlar_xaritasi("Farğona tuman")), set(toldirilgan))
 
         hammasi = barcha_yordamlar()
         self.assertEqual(len(hammasi), len(set(hammasi)), "yordamlar takrorlanmasin")
 
     def test_dashboardda_tavsiyalar_bor(self):
         from core.talabnoma import tashkilot_nomlari
-        # self.user.profil.tuman bo'sh — sukut "Andijon tuman" ishlatiladi (talabnoma.py
+        # self.user.profil.tuman böş — sukut "Andijon tuman" işlatiladi (talabnoma.py
         # dagi _nomi_toldirilgan()).
         birinchi_nomi = tashkilot_nomlari()[0][0]
 
@@ -554,16 +554,16 @@ class TalabnomaTavsiyalariTest(TestCase):
         self.assertContains(javob, birinchi_nomi)
         self.assertContains(javob, "Andijon tuman")
         self.assertNotContains(javob, "{tuman}")
-        # Xarita JSON sifatida sahifada bo'lishi kerak
+        # Xarita JSON sifatida sahifada bölişi kerak
         xarita = json.loads(javob.context["talabnoma_xaritasi_json"])
         self.assertIn(birinchi_nomi, xarita)
 
     def test_tuman_bolsa_shunga_moslashadi(self):
-        """Xodim profilida tuman bo'lsa, tavsiyalar o'sha tumanga moslanadi.
+        """Xodim profilida tuman bölsa, tavsiyalar öşa tumanga moslanadi.
 
-        Sahifaning o'zida ("Murojaat tashkiloti" ro'yxati kabi) boshqa, talabnomaga
-        aloqasi yo'q joylarda ham "Andijon tuman" so'zi uchrashi mumkin — shuning uchun
-        butun sahifa emas, faqat talabnoma XARITASI tekshiriladi."""
+        Sahifaning özida ("Murojaat taşkiloti" röyxati kabi) boshqa, talabnomaga
+        aloqasi yöq joylarda ham "Andijon tuman" sözi uçraşi mumkin — şuning uçun
+        butun sahifa emas, faqat talabnoma XARITASI tekşiriladi."""
         self.user.profil.tuman = "Namangan tuman"
         self.user.profil.save()
         javob = self.client_.get(reverse("core:dashboard"))
@@ -573,21 +573,21 @@ class TalabnomaTavsiyalariTest(TestCase):
         self.assertFalse(any("Andijon tuman" in n_ for n_ in nomlar))
 
     def test_tavsiyadan_tashqari_matn_ham_saqlanadi(self):
-        """Ro'yxat majburiy emas — erkin matn ham qabul qilinishi kerak."""
+        """Röyxat majburiy emas — erkin matn ham qabul qilinişi kerak."""
         javob = self.client_.post(reverse("core:xizmat_create"), dict(
             turi="talabnoma", mahalla="sanoat", xodim_fio="Test Xodim",
-            qabul_qiluvchi="ro'yxatda umuman yo'q tashkilot",
+            qabul_qiluvchi="röyxatda umuman yöq taşkilot",
             fuqaro_fio="Test Fuqaro", fuqaro_tugilgan_sana="2010-06-03",
-            yordam_turi="Ro'yxatda yo'q yordam turi",
+            yordam_turi="Röyxatda yöq yordam turi",
         ))
         self.assertEqual(javob.status_code, 302)
         hujjat = XizmatHujjati.objects.latest("id")
-        self.assertEqual(hujjat.qabul_qiluvchi, "Ro'yxatda umuman yo'q tashkilot")
-        self.assertEqual(hujjat.yordam_turi, "Ro'yxatda yo'q yordam turi")
+        self.assertEqual(hujjat.qabul_qiluvchi, "Röyxatda umuman yöq taşkilot")
+        self.assertEqual(hujjat.yordam_turi, "Röyxatda yöq yordam turi")
 
 
 class XatoliklargaChidamlilikTest(TestCase):
-    """Hujjat yaratishda muammo bo'lsa ham dastur uzilmasligi kerak."""
+    """Hujjat yaratişda muammo bölsa ham dastur uzilmasligi kerak."""
 
     def setUp(self):
         tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -613,7 +613,7 @@ class XatoliklargaChidamlilikTest(TestCase):
         javob = self.client_.get(reverse("core:ariza_export", args=[ariza.pk]), follow=True)
         self.assertEqual(javob.status_code, 200)
         xabarlar = [str(m) for m in javob.context["messages"]]
-        self.assertTrue(any("shablon" in x.lower() for x in xabarlar), xabarlar)
+        self.assertTrue(any("şablon" in x.lower() for x in xabarlar), xabarlar)
 
     @override_settings(XIZMAT_SHABLONLAR_DIR=Path("/bunday/papka/yoq"))
     def test_xizmat_shabloni_yoq_bolsa_500_emas_xabar(self):
@@ -634,18 +634,18 @@ class XatoliklargaChidamlilikTest(TestCase):
         self.assertEqual(javob.status_code, 200)
         sarlavha = javob["Content-Disposition"]
         # Sarlavha endi ikki qism: filename="..." (ASCII zaxira) va
-        # filename*=UTF-8''... (to'liq nom, RFC 6266) — faqat birinchisining
-        # QIYMATI taqiqlangan belgilardan xoli bo'lishi kerak ("*" belgisi
-        # filename*= PARAMETR NOMINING o'zida bor, bu normal va xato emas.
+        # filename*=UTF-8''... (töliq nom, RFC 6266) — faqat birinçisining
+        # QIYMATI taqiqlangan belgilardan xoli bölişi kerak ("*" belgisi
+        # filename*= PARAMETR NOMINING özida bor, bu normal va xato emas.
         m = _re.search(r'filename="([^"]*)"', sarlavha)
         self.assertIsNotNone(m, sarlavha)
         fayl_nomi = m.group(1)
         for belgi in "\\/:*?<>|":
             self.assertNotIn(belgi, fayl_nomi)
         self.assertTrue(fayl_nomi.endswith(".docx"))
-        # Sarlavhaning o'zi Latin-1 bilan kodlana olishi SHART (WSGI talabi) —
-        # aks holda server xato beradi yoki sarlavhani butunlay tashlab
-        # yuboradi (brauzerda "download.docx" bo'lib qolgan haqiqiy xato shu edi).
+        # Sarlavhaning özi Latin-1 bilan kodlana olişi ŞART (WSGI talabi) —
+        # aks holda server xato beradi yoki sarlavhani butunlay taşlab
+        # yuboradi (brauzerda "download.docx" bölib qolgan haqiqiy xato şu edi).
         sarlavha.encode("latin-1")
 
     def test_sana_turli_formatda_qabul_qilinadi(self):
@@ -667,7 +667,7 @@ class XatoliklargaChidamlilikTest(TestCase):
 
     def test_kirilcha_ariza_lotinchaga_ogiriladi(self):
         ariza = self._ariza(fio="мурожаат этувчи", mfy="катта гузар")
-        self.assertEqual(ariza.fio, "Murojaat Etuvchi")
+        self.assertEqual(ariza.fio, "Murojaat Etuvçi")
         self.assertEqual(ariza.mfy, "Katta Guzar")
 
     def test_xato_sahifalari_ozbekcha(self):
@@ -678,17 +678,17 @@ class XatoliklargaChidamlilikTest(TestCase):
             with self.subTest(kod=kod):
                 javob = funksiya(RequestFactory().get("/yoq/"))
                 self.assertEqual(javob.status_code, kod)
-                # render() shablon orqali chiqadi, apostrof "&#x27;" bo'lib
-                # HTML-escape qilinadi — shu ko'rinishda tekshiramiz.
+                # render() shablon orqali çiqadi, apostrof "&#x27;" bölib
+                # HTML-escape qilinadi — şu körinişda tekşiramiz.
                 self.assertIn(escape(MATNLAR[kod][0]), javob.content.decode())
 
 
 class SahifalarOchiladiTest(TestCase):
-    """Har bir sahifa haqiqatan ochilishini tekshiradi.
+    """Har bir sahifa haqiqatan oçilişini tekşiradi.
 
-    Shablon sintaksis xatosi (masalan izoh ichidagi tasodifiy teg) faqat
-    sahifa render qilinganda bilinadi — view mantig'ini sinash buni
-    ushlamaydi. Shuning uchun barcha sahifalar ro'yxati alohida yuriladi.
+    Şablon sintaksis xatosi (masalan izoh içidagi tasodifiy teg) faqat
+    sahifa render qilinganda bilinadi — view mantiğini sinaş buni
+    uşlamaydi. Şuning uçun barça sahifalar röyxati alohida yuriladi.
     """
 
     def setUp(self):
@@ -703,7 +703,7 @@ class SahifalarOchiladiTest(TestCase):
 
         self.ariza = Ariza.objects.create(
             kategoriya="davolanish", holat="rad", tuman="Andijon", mfy="Mart",
-            kucha="Anisiy", fio="Test Fuqaro", tashkilot="Ishonch",
+            kucha="Anisiy", fio="Test Fuqaro", tashkilot="Işonç",
             sana="2026-05-01", murojaat_raqami="1/26", ariza_raqami="55",
             created_by=self.bosh,
         )
@@ -714,7 +714,7 @@ class SahifalarOchiladiTest(TestCase):
         )
         self.xat = Xat.objects.create(
             template="rad", fio="Test Fuqaro", mfy_nomi="Mart", street="Anisiy",
-            murojaatfrom="Ishonch", murojaat_raqami="1/26",
+            murojaatfrom="Işonç", murojaat_raqami="1/26",
             murojaat_vaqti="2026-07-16", ariza_maqsadi="oziq-ovqat",
             ariza_vaqti="2026-06-03", ariza_id="32065423",
             rad_sabablari={"norasmiyRad": True}, created_by=self.reestrchi,
@@ -739,7 +739,7 @@ class SahifalarOchiladiTest(TestCase):
         c.login(username="re", password="p")
         manzillar = [
             ("reestr:dashboard", []),
-            ("reestr:create_page", []),       # shablon sintaksisi shu yerda tekshiriladi
+            ("reestr:create_page", []),       # shablon sintaksisi şu yerda tekşiriladi
             ("reestr:edit_page", [self.xat.pk]),
             ("reestr:preview", [self.xat.pk]),
             ("reestr:export", [self.xat.pk]),
@@ -764,7 +764,7 @@ class SahifalarOchiladiTest(TestCase):
 
 class KollegalQarorTest(TestCase):
     """Mahalla yettiligi qarori raqami — tayinlangan holatda, va rad etilganda
-    sababi "mahalla yettiligi" (yettilik) bo'lsa ham talab qilinadi."""
+    sababi "mahalla yettiligi" (yettilik) bölsa ham talab qilinadi."""
 
     def setUp(self):
         tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -777,7 +777,7 @@ class KollegalQarorTest(TestCase):
     def _post(self, **qoshimcha):
         data = {
             "kategoriya": "oziq_ovqat", "holat": "tayinlangan", "mfy": "mart",
-            "kucha": "anisiy", "fio": "test fuqaro", "tashkilot": "Ishonch",
+            "kucha": "anisiy", "fio": "test fuqaro", "tashkilot": "Işonç",
             "sana": "2026-05-01", "murojaat_raqami": "1/26", "ariza_raqami": "55",
             "ajratilgan_summa": "1500000", "kollegal_qaror": "7845754",
         }
@@ -826,9 +826,9 @@ class KollegalQarorTest(TestCase):
         self.assertTrue(any("kollegal qaror" in x.lower() for x in xabarlar), xabarlar)
 
     def test_rad_yettilik_barcha_kategoriyalarda_chiqadi(self):
-        """Tayinlangan shabloniga o'xshab, rad etilgan (mahalla yettiligi
-        sababi bilan) shablonda ham kollegal qaror raqami chiqishi kerak —
-        barcha 6 kategoriyada."""
+        """Tayinlangan şabloniga öxşab, rad etilgan (mahalla yettiligi
+        sababi bilan) şablonda ham kollegal qaror raqami çiqişi kerak —
+        barça 6 kategoriyada."""
         from core.reasons import KATEGORIYALAR
         for kod, nom in KATEGORIYALAR:
             with self.subTest(kategoriya=nom):
@@ -846,10 +846,10 @@ class KollegalQarorTest(TestCase):
 
 
 class RadXulosaTest(TestCase):
-    """Har bir rad sababi "... sizga <dastur> tayinlash rad etildi." bilan
-    tugashi va shablon/ko'rinish ikkalasi bir xil bo'lishi."""
+    """Har bir rad sababi "... sizga <dastur> tayinlaş rad etildi." bilan
+    tugaşi va shablon/körinish ikkalasi bir xil bölişi."""
 
-    MAQSAD = "oziq-ovqat xarajatlarini qoplash"
+    MAQSAD = "oziq-ovqat xarajatlarini qoplaş"
     SABABLAR = {
         "avtoRad": [{"avtoYil": "2021", "avtoModel": "Cobalt", "avtoRaqam": "30A123BC"}],
         "uyRad": [{"uyManzil": "A 1", "uyKadastr": "K1"}],
@@ -862,7 +862,7 @@ class RadXulosaTest(TestCase):
     def _xat(self, **rad):
         return {
             "template": "rad", "tuman": "Andijon tuman", "fio": "Test Fuqaro", "mfyNomi": "Mart",
-            "street": "Anisiy", "murojaatfrom": "Ishonch", "murojaatRaqami": "1/26",
+            "street": "Anisiy", "murojaatfrom": "Işonç", "murojaatRaqami": "1/26",
             "murojaatVaqti": "2026-07-16", "arizaMaqsadi": self.MAQSAD,
             "arizaVaqti": "2026-06-03", "arizaID": "32065423", "isQayta": True,
             "tashkilotNomi": "Markaz", "tashkilotRahbar": "S.Mutalibov",
@@ -872,7 +872,7 @@ class RadXulosaTest(TestCase):
 
     def test_har_bir_sabab_xulosa_bilan_tugaydi(self):
         from reestr.docx_templates import render_letter
-        xulosa = f"sizga {self.MAQSAD} tayinlash rad etildi."
+        xulosa = f"sizga {self.MAQSAD} tayinlaş rad etildi."
         for sabab, qiymat in self.SABABLAR.items():
             with self.subTest(sabab=sabab):
                 matn = docx_matni(render_letter(self._xat(**{sabab: qiymat})).read())
@@ -883,38 +883,38 @@ class RadXulosaTest(TestCase):
                 self.assertEqual(len(bandlar), 1, f"{sabab}: bitta band kutilgan")
                 self.assertTrue(
                     bandlar[0].rstrip().endswith(xulosa)
-                    or xulosa in bandlar[0],       # oxirida "(Asos: ...)" bo'lishi mumkin
+                    or xulosa in bandlar[0],       # oxirida "(Asos: ...)" bölişi mumkin
                     bandlar[0],
                 )
                 self.assertNotIn("sababli sababli", matn)
 
     def test_daromad_davri_yil_oy_tartibidan_qat_iy_nazar(self):
         """"2026, Mart" ham, "Mart, 2026" ham bir xil ("2026-yil Mart oyi")
-        chiqishi kerak — avval birinchisi "Mart-yil 2026 oyi" bo'lib chiqardi."""
+        çiqişi kerak — avval birinçisi "Mart-yil 2026 oyi" bölib çiqardi."""
         from reestr.docx_generator import income_text
         for davri in ("2026, Mart", "Mart, 2026"):
             matn = income_text([{"egasi": "a diyor", "miqdori": "1450543",
                                  "tashkilot": "Hokimlik", "davri": davri}])
-            self.assertIn("2026-yil Mart oyi uchun 1 450 543 so'm", matn, davri)
+            self.assertIn("2026-yil Mart oyi uçun 1 450 543 söm", matn, davri)
 
     def test_avtomatik_daromad_matni(self):
-        """sr.ihma.uz'dan kelgan daromad: tashkilot yo'q, davr — oraliq, turi bor."""
+        """sr.ihma.uz'dan kelgan daromad: tashkilot yöq, davr — oraliq, turi bor."""
         from reestr.docx_generator import income_text
         matn = income_text([
             {"egasi": "Aliyev Vali", "miqdori": "7025994", "tashkilot": "",
              "davri": "Iyul-Sentyabr, 2026", "turi": ""},
             {"egasi": "Aliyeva Gul", "miqdori": "1500000", "tashkilot": "",
-             "davri": "Iyul-Sentyabr, 2026", "turi": "Pensiya to'lovlari"},
+             "davri": "Iyul-Sentyabr, 2026", "turi": "Pensiya tölovlari"},
         ])
-        self.assertIn("Aliyev Valiga 2026-yil Iyul-Sentyabr oylari uchun o'rtacha oylik "
-                      "7 025 994 so'm miqdorida daromad hisoblangan", matn)
-        self.assertIn("1 500 000 so'm miqdorida pensiya to'lovlari hisoblangan", matn)
+        self.assertIn("Aliyev Valiga 2026-yil Iyul-Sentyabr oylari uçun örtaça oylik "
+                      "7 025 994 söm miqdorida daromad hisoblangan", matn)
+        self.assertIn("1 500 000 söm miqdorida pensiya tölovlari hisoblangan", matn)
         self.assertTrue(matn.endswith("minimal iste'mol xarajatlaridan yuqori ekanligi"))
         self.assertNotIn("tomonidan", matn)
 
     def test_shablon_va_korinish_bir_xil(self):
         """Brauzerdagi preview (letter_text.py) .docx bilan bir xil matn
-        ko'rsatishi shart — ikkalasi ham bitta manba (docx_generator.py
+        körsatişi şart — ikkalasi ham bitta manba (docx_generator.py
         dagi konstanta/segmentlar) dan foydalanadi."""
         import re as _re
         from reestr.docx_templates import render_letter
@@ -928,31 +928,31 @@ class RadXulosaTest(TestCase):
             toza = (_re.sub(r"<[^>]+>", "", p).replace("&#x27;", "'")
                     .replace("&quot;", '"').replace("&amp;", "&"))
             self.assertIn(toza, shablon.replace("\n", " ") + shablon,
-                          f"ko'rinishdagi abzats .docx da yo'q: {toza[:80]}")
+                          f"körinişdagi abzats .docx da yöq: {toza[:80]}")
 
     def test_tuman_userdan_olinadi(self):
-        """Hujjat boshidagi qabul qiluvchi bloki endi qattiq yozilgan
-        "Andijon" emas, xodimning tuman qiymatidan olinadi. Qiymatning o'zi
-        allaqachon "...tuman" so'zini o'z ichiga oladi (masalan "Farg'ona tuman"),
-        shuning uchun ustiga yana " tuman"/" tumani" QO'SHILMASLIGI kerak."""
+        """Hujjat boşidagi qabul qiluvçi bloki endi qattiq yozilgan
+        "Andijon" emas, xodimning tuman qiymatidan olinadi. Qiymatning özi
+        allaqaçon "...tuman" sözini öz içiga oladi (masalan "Farğona tuman"),
+        şuning uçun ustiga yana " tuman"/" tumani" QÖŞILMASLIGI kerak."""
         from reestr.docx_templates import render_letter
         from reestr.letter_text import build_preview
 
         data = self._xat(**self.SABABLAR)
-        data["tuman"] = "Farg'ona tuman"
+        data["tuman"] = "Farğona tuman"
         matn = docx_matni(render_letter(data).read())
         birinchi_qator = matn.split("\n")[0]
         self.assertEqual(
             birinchi_qator,
-            "Farg'ona tuman, Mart MFY, Anisiy ko'chasida yashovchi fuqaro Test Fuqaroga",
+            "Farğona tuman, Mart MFY, Anisiy köçasida yaşovçi fuqaro Test Fuqaroga",
         )
         self.assertNotIn("Andijon tuman,", matn)
 
         pochta_html, _murojaat, _paras, _ = build_preview(data)
-        # _p() Django escape() orqali HTML-ga o'giradi, apostrof "&#x27;" bo'lib
-        # chiqadi — bu haqiqiy brauzer chiqishi, shuning uchun aynan shu ko'rinishda
-        # tekshiramiz.
-        self.assertIn("Farg&#x27;ona tuman", pochta_html)
+        # _p() Django escape() orqali HTML-ga ögiradi, apostrof "&#x27;" bölib
+        # çiqadi — bu haqiqiy brauzer çiqişi, şuning uçun aynan şu körinişda
+        # tekşiramiz.
+        self.assertIn("Farğona tuman", pochta_html)
 
     def test_daromad_jumlasi_ikki_nuqtasiz(self):
         """income_text() nuqtasiz tugaydi — ortidan xulosa ulanadi."""
@@ -963,14 +963,14 @@ class RadXulosaTest(TestCase):
 
 
 class FaylNomiSarlavhasiTest(TestCase):
-    """Content-Disposition — fuqaro ismida o'zbekcha maxsus harf (o', g', ʻ)
-    yoki kirilcha bo'lsa ham brauzer to'g'ri nom bilan saqlashi kerak
-    ("download.docx" bo'lib qolmasligi kerak — real xato shu edi)."""
+    """Content-Disposition — fuqaro ismida özbekça maxsus harf (ö, ğ, ʻ)
+    yoki kirilça bölsa ham brauzer töğri nom bilan saqlaşi kerak
+    ("download.docx" bölib qolmasligi kerak — real xato şu edi)."""
 
     def test_maxsus_apostrof_bilan_ham_ishlaydi(self):
         from core.docx_utils import content_disposition_header, xavfsiz_fayl_nomi
         variantlar = [
-            "Ataboyeva Go'zaloy Adxamjon qizi.docx",
+            "Ataboyeva Gözaloy Adxamjon qizi.docx",
             "Ataboyeva Go\u02bbzaloy Adxamjon qizi.docx",
             "Ataboyeva Go\u2019zaloy Adxamjon qizi.docx",
             "Файзуллаева Гулнора.docx",
@@ -979,10 +979,10 @@ class FaylNomiSarlavhasiTest(TestCase):
             with self.subTest(nom=nom):
                 xavfsiz = xavfsiz_fayl_nomi(nom, sukut="hujjat.docx")
                 sarlavha = content_disposition_header(xavfsiz)
-                # HTTP sarlavhasi har doim Latin-1 bilan kodlana olishi shart
+                # HTTP sarlavhasi har doim Latin-1 bilan kodlana olişi şart
                 # (aks holda Django/WSGI xato beradi yoki server sarlavhani
-                # butunlay tashlab yuboradi — "download.docx" bilan tugagan
-                # haqiqiy xato shu edi).
+                # butunlay taşlab yuboradi — "download.docx" bilan tugagan
+                # haqiqiy xato şu edi).
                 sarlavha.encode("latin-1")
                 self.assertIn('filename="', sarlavha)
                 self.assertIn("filename*=UTF-8''", sarlavha)
@@ -997,7 +997,7 @@ class FaylNomiSarlavhasiTest(TestCase):
         client_.login(username="bosh", password="p")
         client_.post(reverse("core:ariza_create"), dict(
             kategoriya="oziq_ovqat", holat="rad", mfy="a", kucha="b",
-            fio="Ataboyeva Go'zaloy Adxamjon qizi", tashkilot="d",
+            fio="Ataboyeva Gözaloy Adxamjon qizi", tashkilot="d",
             sana="2026-05-01", murojaat_raqami="1", ariza_raqami="2",
             rad_sabablari=["reestr"],
         ))
@@ -1010,12 +1010,12 @@ class FaylNomiSarlavhasiTest(TestCase):
 
 
 class Maxsus404Test(TestCase):
-    """404 sahifasi DEBUG=True bo'lganda ham ko'rsatilishi kerak — Django
-    sukut bo'yicha handler404'ni DEBUG=True da chaqirmaydi, shuning uchun
-    bu ikki YO'LDAN alohida ta'minlanadi (qarang: config/middleware.py):
-      1) view ichida ko'tarilgan Http404 -> Maxsus404Middleware
-      2) hech qanday manzil mos kelmagan holat -> urls.py dagi "hammasini tut"
-    Ikkalasi ham settings.DEBUG qiymatidan mustaqil ishlashi shart."""
+    """404 sahifasi DEBUG=True bölganda ham körsatilişi kerak — Django
+    sukut böyiça handler404'ni DEBUG=True da çaqirmaydi, şuning uçun
+    bu ikki YÖLDAN alohida ta'minlanadi (qarang: config/middleware.py):
+      1) view içida kötarilgan Http404 -> Maxsus404Middleware
+      2) heç qanday manzil mos kelmagan holat -> urls.py dagi "hammasini tut"
+    Ikkalasi ham settings.DEBUG qiymatidan mustaqil işlaşi şart."""
 
     def setUp(self):
         tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -1030,14 +1030,14 @@ class Maxsus404Test(TestCase):
             with self.subTest(debug=debug), override_settings(DEBUG=debug):
                 javob = self.client_.get("/bunday-manzil-yoq/")
                 self.assertEqual(javob.status_code, 404)
-                self.assertIn("Adashib qoldingiz", javob.content.decode())
+                self.assertIn("Adaşib qoldingiz", javob.content.decode())
 
     def test_view_ichida_http404_kotarilsa(self):
         for debug in (True, False):
             with self.subTest(debug=debug), override_settings(DEBUG=debug):
                 javob = self.client_.get("/ariza/999999/")
                 self.assertEqual(javob.status_code, 404)
-                self.assertIn("Adashib qoldingiz", javob.content.decode())
+                self.assertIn("Adaşib qoldingiz", javob.content.decode())
 
     def test_oddiy_sahifalar_tegilmagan(self):
         javob = self.client_.get(reverse("core:dashboard"))
@@ -1047,8 +1047,8 @@ class Maxsus404Test(TestCase):
 class ArizaKiritilmaganTest(TestCase):
     """'Ariza kiritilmagan' — reestr tizimiga qaytarilgan shablon. Ariza
     maqsadi/ID/sanasi talab qilinmaydi (muddat bilan bir xil qoida),
-    ixtiyoriy qo'shimcha ma'lumot maydoni bor, imzo bloki ham bor
-    (barcha reestr shablonlarida bo'lgani kabi)."""
+    ixtiyoriy qöşimça ma'lumot maydoni bor, imzo bloki ham bor
+    (barça reestr şablonlarida bölgani kabi)."""
 
     def setUp(self):
         tashkilot = Tashkilot.objects.create(nomi=TASHKILOT_NOMI, rahbar="S.Mutalibov")
@@ -1056,7 +1056,7 @@ class ArizaKiritilmaganTest(TestCase):
             "r", password="p", first_name="Diyor", last_name="Atamirzayev"
         )
         self.user.profil.rol = XodimProfil.ROL_REESTR
-        self.user.profil.tuman = "Farg'ona tuman"
+        self.user.profil.tuman = "Farğona tuman"
         self.user.profil.tashkilot = tashkilot
         self.user.profil.save()
         self.client_ = Client()
@@ -1067,7 +1067,7 @@ class ArizaKiritilmaganTest(TestCase):
         "fio": "test fuqaro",
         "mfyNomi": "katta guzar",
         "street": "anisiy",
-        "murojaatfrom": "Ishonch telefoni",
+        "murojaatfrom": "Işonç telefoni",
         "murojaatRaqami": "1/26",
         "murojaatVaqti": "2026-07-16",
     }
@@ -1084,19 +1084,19 @@ class ArizaKiritilmaganTest(TestCase):
         self.assertTrue(javob.json()["success"], javob.content)
 
     def test_eksportda_placeholder_qolmaydi(self):
-        self._saqlash(qoshimchaMalumot="Qo'shimcha izoh.")
+        self._saqlash(qoshimchaMalumot="Qöşimça izoh.")
         xat = Xat.objects.latest("id")
         javob = self.client_.get(reverse("reestr:export", args=[xat.pk]))
         self.assertEqual(javob.status_code, 200)
         matn = docx_matni(javob.content)
         self.assertNotIn("{", matn)
-        self.assertIn("Reyestrga kiritish", matn)
-        self.assertIn("Farg'ona tuman", matn)
-        self.assertIn("Qo'shimcha izoh.", matn)
+        self.assertIn("Reyestrga kiritiş", matn)
+        self.assertIn("Farğona tuman", matn)
+        self.assertIn("Qöşimça izoh.", matn)
         self.assertIn(f"{TASHKILOT_NOMI} direktori:", matn)  # imzo bloki BOR
 
     def test_qoshimcha_malumotsiz_ham_ishlaydi(self):
-        """Qo'shimcha ma'lumot ixtiyoriy — bo'sh bo'lsa ham eksport ishlashi kerak."""
+        """Qöşimça ma'lumot ixtiyoriy — böş bölsa ham eksport işlaşi kerak."""
         self._saqlash()
         xat = Xat.objects.latest("id")
         javob = self.client_.get(reverse("reestr:export", args=[xat.pk]))
@@ -1108,7 +1108,7 @@ class ArizaKiritilmaganTest(TestCase):
         xat = Xat.objects.latest("id")
         javob = self.client_.get(reverse("reestr:preview", args=[xat.pk]))
         self.assertEqual(javob.status_code, 200)
-        self.assertContains(javob, "Reyestrga kiritish")
+        self.assertContains(javob, "Reyestrga kiritiş")
         self.assertContains(javob, "Izoh matni.")
 
     def test_dashboardda_shablon_tanlovida_bor(self):
@@ -1118,12 +1118,12 @@ class ArizaKiritilmaganTest(TestCase):
         self.assertContains(javob, "Ariza kiritilmagan")
 
     def test_docx_va_preview_sozma_soz_bir_xil(self):
-        """.docx shabloni va brauzer ko'rinishi bir xil matn ko'rsatishi
-        shart — ikkalasi ham docx_generator.py dagi bitta manbadan oladi."""
+        """.docx şabloni va brauzer körinişi bir xil matn körsatişi
+        şart — ikkalasi ham docx_generator.py dagi bitta manbadan oladi."""
         import re as _re
         from reestr.letter_text import build_preview
 
-        self._saqlash(qoshimchaMalumot="Qo'shimcha izoh matni.")
+        self._saqlash(qoshimchaMalumot="Qöşimça izoh matni.")
         xat = Xat.objects.latest("id")
         matn = docx_matni(self.client_.get(reverse("reestr:export", args=[xat.pk])).content)
 
@@ -1132,7 +1132,7 @@ class ArizaKiritilmaganTest(TestCase):
         for html in paragraphs:
             toza = (_re.sub(r"<[^>]+>", "", html)
                     .replace("&#x27;", "'").replace("&quot;", '"').replace("&amp;", "&"))
-            self.assertIn(toza.strip(), matn, f"preview'da bor, .docx'da yo'q: {toza[:80]}")
+            self.assertIn(toza.strip(), matn, f"preview'da bor, .docx'da yöq: {toza[:80]}")
 
 
 class MartalikYordamTest(TestCase):
@@ -1153,7 +1153,7 @@ class MartalikYordamTest(TestCase):
         self.client_.login(username="r", password="p")
         self.payload = {
             "template": "martalikYordam", "fio": "test fuqaro", "mfyNomi": "katta guzar",
-            "street": "anisiy", "murojaatfrom": "Ishonch telefoni",
+            "street": "anisiy", "murojaatfrom": "Işonç telefoni",
             "murojaatRaqami": "1/26", "murojaatVaqti": "2026-11-10",
         }
 
@@ -1175,7 +1175,7 @@ class MartalikYordamTest(TestCase):
         self.assertIn("1 000 000 (bir million)", matn)
         self.assertIn("Test Fuqaroga", matn)
         self.assertIn("S.Mutalibov", matn)
-        # Har bir manba abzatsi shablonda bor
+        # Har bir manba abzatsi şablonda bor
         from reestr.docx_generator import MARTALIK_YORDAM_PARAGRAFLARI
         for _tur, abzats in MARTALIK_YORDAM_PARAGRAFLARI:
             self.assertIn(abzats, matn)
@@ -1188,3 +1188,77 @@ class MartalikYordamTest(TestCase):
         self.assertTrue(imzo)
         self.assertEqual(len(abzatslar), len(MARTALIK_YORDAM_PARAGRAFLARI))
         self.assertTrue(abzatslar[3].startswith("• "))
+
+
+class YangiAlifboTest(TestCase):
+    """2026-yil qonuni: O' -> Ö, G' -> Ğ, Sh -> Ş, Ch -> Ç. "Ng" o'zgarmaydi."""
+
+    def test_eski_yozuv_yangi_alifboga_otadi(self):
+        from core.text_utils import yangi_alifboga
+        holatlar = {
+            "Özbekiston Respublikasi": "Özbekiston Respublikasi",
+            "TÖĞRI ŞAHAR ÇIQIŞ": "TÖĞRI ŞAHAR ÇIQIŞ",
+            "qönğiroq, poçta, işonç": "qönğiroq, poçta, işonç",
+            "Özbekiston Ğarb": "Özbekiston Ğarb",          # ʻ belgisi bilan yozilgan
+            "bölim, tölov": "bölim, tölov",       # ‘ va ’ bilan yozilgan
+            "singan, tong": "singan, tong",                     # "ng" özgarmaydi
+            "ma'lumot, sa'y": "ma'lumot, sa'y",                 # tutuq belgisi saqlanadi
+        }
+        for eski, yangi in holatlar.items():
+            self.assertEqual(yangi_alifboga(eski), yangi, eski)
+
+    def test_havola_fayl_nomi_va_joy_tutuvchiga_tegilmaydi(self):
+        from core.text_utils import yangi_alifboga
+        for matn in ("{shablon}", "ariza.docx", "sr.ihma.uz", "Shablons/reeystr",
+                     "a.b@ihma.uz", "Chrome kengaytmasi", "Cloudflare"):
+            self.assertEqual(yangi_alifboga(matn), matn)
+
+    def test_ikki_marta_otkazilsa_ozgarmaydi(self):
+        from core.text_utils import yangi_alifboga
+        bir = yangi_alifboga("Çölpon köçasi, Şahrixon")
+        self.assertEqual(bir, "Çölpon köçasi, Şahrixon")
+        self.assertEqual(yangi_alifboga(bir), bir)
+
+    def test_kirilcha_yangi_alifboga_ogiriladi(self):
+        from core.text_utils import tozalangan_matn
+        self.assertEqual(
+            tozalangan_matn("Мўминов Шоҳруҳ Ғуломович Чоршанба"),
+            "Möminov Şohruh Ğulomoviç Çorşanba",
+        )
+        self.assertEqual(tozalangan_matn("кўчаси ЎЗБЕК"), "köçasi ÖZBEK")
+
+    def test_qoshimcha_ogli_yangi_alifboda_kichik_harfda(self):
+        from core.text_utils import smart_title_case
+        self.assertEqual(smart_title_case("ALIYEV vali valijon öğli"), "Aliyev Vali Valijon öğli")
+        self.assertEqual(smart_title_case("şahzod ömar"), "Şahzod Ömar")
+
+    def test_tanlov_maydoni_kodiga_tegilmaydi(self):
+        # kategoriya kodi ("davolanish") içida "ş" bor — u özgarmasligi şart
+        from core.text_utils import tozalangan_matn
+        self.assertEqual(tozalangan_matn("davolanish", yangi_alifbo=False), "davolanish")
+
+    def test_baza_buyrugi_eski_yozuvlarni_yangilaydi(self):
+        from io import StringIO
+        from django.core.management import call_command
+        from reestr.models import Xat
+        egasi = User.objects.create_user("alifbo_test", password="p")
+        xat = Xat.objects.create(
+            created_by=egasi, template="rad", fio="Töxtayev Ş.", mfy_nomi="Döstlik", street="Çilonzor",
+            ariza_maqsadi="oziq-ovqat xarajatlarini qoplaş", ariza_id="1",
+            murojaat_vaqti="2026-07-16",
+            rad_sabablari={"tizimSababi": "örtaça daromad oşgan", "uydaEmasRad": True},
+        )
+        # Sukut böyiça faqat hisobot: baza özgarmaydi
+        call_command("yangi_alifbo_baza", stdout=StringIO())
+        xat.refresh_from_db()
+        self.assertEqual(xat.fio, "Töxtayev Ş.")
+        # --apply: yoziladi, kod maydonlari (template, ariza_id) özgarmaydi
+        call_command("yangi_alifbo_baza", "--apply", stdout=StringIO())
+        xat.refresh_from_db()
+        self.assertEqual(xat.fio, "Töxtayev Ş.")
+        self.assertEqual(xat.mfy_nomi, "Döstlik")
+        self.assertEqual(xat.street, "Çilonzor")
+        self.assertEqual(xat.ariza_maqsadi, "oziq-ovqat xarajatlarini qoplaş")
+        self.assertEqual(xat.template, "rad")
+        self.assertEqual(xat.rad_sabablari["tizimSababi"], "örtaça daromad oşgan")
+        self.assertIs(xat.rad_sabablari["uydaEmasRad"], True)

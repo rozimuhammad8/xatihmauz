@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Mavjud bazani "xat" ilovasidan "reestr" ilovasiga ko'chiradi.
+"""Mavjud bazani "xat" ilovasidan "reestr" ilovasiga köçiradi.
 
-"xat" ilovasi "reestr" deb qayta nomlanganda Django uchun bu BUTUNLAY YANGI
-ilova bo'lib ko'rinadi: u `reestr_xat` jadvalini yaratmoqchi bo'ladi, lekin
+"xat" ilovasi "reestr" deb qayta nomlanganda Django uçun bu BUTUNLAY YANGI
+ilova bölib körinadi: u `reestr_xat` jadvalini yaratmoqçi böladi, lekin
 bazada `xat_xat` turibdi. Natijada `migrate` "table already exists" xatosi
-bilan to'xtaydi.
+bilan töxtaydi.
 
-Bu buyruq uchta yozuvni to'g'rilaydi:
+Bu buyruq uçta yozuvni töğrilaydi:
   1. jadval nomi:            xat_xat -> reestr_xat
-  2. qo'llanilgan migratsiya: django_migrations.app     'xat' -> 'reestr'
+  2. qöllanilgan migratsiya: django_migrations.app     'xat' -> 'reestr'
   3. kontent turi:           django_content_type.app_label 'xat' -> 'reestr'
 
-YANGI (bo'sh) bazada bu buyruq KERAK EMAS — oddiy `migrate` yetarli.
-Buyruq o'zini tekshiradi: ko'chirish kerak bo'lmasa hech narsa qilmaydi,
-shuning uchun ikki marta ishga tushirish xavfsiz.
+YANGI (böş) bazada bu buyruq KERAK EMAS — oddiy `migrate` yetarli.
+Buyruq özini tekşiradi: köçiriş kerak bölmasa heç narsa qilmaydi,
+şuning uçun ikki marta işga tuşiriş xavfsiz.
 
 Tartib:
     python manage.py xat_reestrga_kochir
@@ -31,12 +31,12 @@ def _jadval_bormi(cursor, nomi):
 
 
 class Command(BaseCommand):
-    help = "Eski 'xat' ilovasidagi bazani 'reestr' nomiga ko'chiradi"
+    help = "Eski 'xat' ilovasidagi bazani 'reestr' nomiga köçiradi"
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--dry-run", action="store_true",
-            help="Hech narsani o'zgartirmasdan, nima qilinishini ko'rsatadi",
+            help="Heç narsani özgartirmasdan, nima qilinişini körsatadi",
         )
 
     def handle(self, *args, **options):
@@ -51,7 +51,7 @@ class Command(BaseCommand):
                 if _jadval_bormi(cursor, yangi_jadval):
                     self.stderr.write(self.style.ERROR(
                         f"Ikkala jadval ham mavjud ({eski_jadval} va {yangi_jadval}). "
-                        "Qaysi biri kerakligini qo'lda hal qiling — buyruq to'xtatildi."
+                        "Qaysi biri kerakligini qölda hal qiling — buyruq töxtatildi."
                     ))
                     return
                 qadamlar.append((
@@ -80,7 +80,7 @@ class Command(BaseCommand):
 
             if not qadamlar:
                 self.stdout.write(self.style.SUCCESS(
-                    "Ko'chirish kerak emas — baza allaqachon 'reestr' nomida."
+                    "Köçiriş kerak emas — baza allaqaçon 'reestr' nomida."
                 ))
                 return
 
@@ -92,8 +92,8 @@ class Command(BaseCommand):
                 self.stdout.write(self.style.SUCCESS(f"  bajarildi: {izoh}"))
 
         if quruq:
-            self.stdout.write("\nHech narsa o'zgartirilmadi (--dry-run).")
+            self.stdout.write("\nHeç narsa özgartirilmadi (--dry-run).")
         else:
             self.stdout.write(self.style.SUCCESS(
-                "\nKo'chirish tugadi. Endi: python manage.py migrate"
+                "\nKöçiriş tugadi. Endi: python manage.py migrate"
             ))

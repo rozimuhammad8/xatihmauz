@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Shablons/reeystr/*.docx — boshlang'ich shablonlarni yasaydi.
+"""Shablons/reeystr/*.docx — boşlanğiç şablonlarni yasaydi.
 
-Bu fayl xat yaratmaydi, faqat SHABLON yasaydi: haqiqiy qiymatlar o'rniga
+Bu fayl xat yaratmaydi, faqat ŞABLON yasaydi: haqiqiy qiymatlar örniga
 {fio}, {ariza_sanasi} kabi placeholder'lar yoziladi. Yasalgan .docx'ni keyin
-Wordda xohlagancha tahrirlash mumkin — jumlani o'zgartirish, yangi abzats
-qo'shish, qonun bandini yangilash. Ilova ishlaganda aynan shu fayl o'qiladi
+Wordda xohlagança tahrirlaş mumkin — jumlani özgartiriş, yangi abzats
+qöşiş, qonun bandini yangilaş. Ilova işlaganda aynan şu fayl öqiladi
 (qarang: xat/docx_templates.py).
 
-Ishga tushirish:
+Işga tuşiriş:
     python manage.py reestr_shablon
 
-Sahifa o'lchami, shrift va abzats formatlari docx_generator.py dagi bir xil
-yordamchilardan olinadi, huquqiy matnlar esa o'sha moduldagi konstantalardan
-— ya'ni matn bitta joyda saqlanadi, bu yerda faqat qayta ishlatiladi.
+Sahifa ölçami, şrift va abzats formatlari docx_generator.py dagi bir xil
+yordamçilardan olinadi, huquqiy matnlar esa öşa moduldagi konstantalardan
+— ya'ni matn bitta joyda saqlanadi, bu yerda faqat qayta işlatiladi.
 """
 from . import docx_generator as dg
 from .docx_generator import (
@@ -25,7 +25,7 @@ from .docx_generator import (
 
 # ------------------------------------------------------------
 # PLACEHOLDER'LAR
-# Shablonda shu belgilar turadi, ilova ularni haqiqiy qiymatga almashtiradi.
+# Şablonda şu belgilar turadi, ilova ularni haqiqiy qiymatga almaştiradi.
 # ------------------------------------------------------------
 P_TUMAN = "{tuman}"
 P_MFY = "{mfy}"
@@ -47,16 +47,16 @@ P_QOSHIMCHA_MALUMOT = "{qoshimcha_malumot}"
 P_TIZIM_SABABI_MATNI = "{tizim_sababi_matni}"
 P_NORASMIY_TURI = "{norasmiy_turi}"
 
-# Dinamik ro'yxatlar — ichida qalin qismlar bo'ladi, shuning uchun oddiy matn
-# bilan emas, formatlangan segmentlar bilan almashtiriladi.
+# Dinamik röyxatlar — içida qalin qismlar böladi, şuning uçun oddiy matn
+# bilan emas, formatlangan segmentlar bilan almaştiriladi.
 P_AVTO_ROYXATI = "{avto_royxati}"
 P_UY_SONI = "{uy_soni}"
 P_UY_ROYXATI = "{uy_royxati}"
 P_RASMIY_MATNI = "{rasmiy_matni}"
 
-# Shartli abzatslar. Abzats shu belgi bilan BOSHLANSA, sharti bajarilmagan
-# taqdirda butun abzats hujjatdan o'chiriladi; bajarilsa belgi olib
-# tashlanadi va abzats qoladi.
+# Şartli abzatslar. Abzats şu belgi bilan BOŞLANSA, şarti bajarilmagan
+# taqdirda butun abzats hujjatdan öçiriladi; bajarilsa belgi olib
+# taşlanadi va abzats qoladi.
 SHART_AVTO = "{?avtoRad}"
 SHART_UY = "{?uyRad}"
 SHART_RASMIY = "{?rasmiyRad}"
@@ -69,7 +69,7 @@ SHART_QOSHIMCHA_MALUMOT = "{?qoshimchaMalumot}"
 
 
 def _sarlavha(doc):
-    """Barcha xatlarda bir xil: qabul qiluvchi bloki + murojaat qatori."""
+    """Barça xatlarda bir xil: qabul qiluvçi bloki + murojaat qatori."""
     add_recipient_block(doc, P_TUMAN, P_MFY, P_KUCHA, P_FIO)
     add_murojaat_line(
         doc,
@@ -86,10 +86,10 @@ def qur_rad(doc):
         ("Sizga ", {}),
         (P_MFY, {'bold': True}),
         (
-            " MFY mahallada kompleks xizmat ko'rsatuvchi xodim, O‘zbekiston Respublikasi "
-            "Prezidenti huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyati boshqarmasi "
+            " MFY mahallada kompleks xizmat körsatuvçi xodim, Özbekiston Respublikasi "
+            "Prezidenti huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyati boşqarmasi "
             "{tuman} “Inson” ijtimoiy xizmatlar markazi faoliyati, hamda xizmat "
-            "turlarini yaqindan tanishtirildi.",
+            "turlarini yaqindan taniştirildi.",
             {},
         ),
     ])
@@ -97,13 +97,13 @@ def qur_rad(doc):
     body_paragraph(doc, [
         ("Nizom talabalariga asosan sizning ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" uchun berilgan ", {}),
+        (" uçun berilgan ", {}),
         (P_ARIZA_SANASI, {'bold': True}),
         (" kungi arizangiz va unga ilova qilingan ma’lumotlari «Ijtimoiy himoya yagona reyestri» axborot tizimiga ", {}),
         (f"{P_ARIZA_ID}-ID", {'bold': True}),
         (" raqam bilan kiritilgan va dastur tomonidan ", {}),
         (P_QAYTA, {}),
-        ("o'rganilganda quydagilar sababli rad etildi:", {}),
+        ("örganilganda quydagilar sababli rad etildi:", {}),
     ])
 
     body_paragraph(doc, [
@@ -113,24 +113,24 @@ def qur_rad(doc):
     ])
     body_paragraph(doc, [
         (SHART_AVTO, {}),
-        ("Sizning oilangiz foydalanuvida bo'lgan ", {}),
+        ("Sizning oilangiz foydalanuvida bölgan ", {}),
         (P_AVTO_ROYXATI, {}),
         (" mavjudligi sababli", {}),
         (" sizga ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash rad etildi.", {}),
+        (" tayinlaş rad etildi.", {}),
         dg.asos_segment("(Asos: VM 35-son qarori 4-bob v-band.)"),
     ])
     body_paragraph(doc, [
         (SHART_UY, {}),
-        ("Sizning oilangiz nomiga rasmiylashtirilgan ", {}),
+        ("Sizning oilangiz nomiga rasmiylaştirilgan ", {}),
         (P_UY_SONI, {}),
-        (" ta ko'chmas mulk (", {}),
+        (" ta köçmas mulk (", {}),
         (P_UY_ROYXATI, {}),
         (") mavjudligi sababli", {}),
         (" sizga ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash rad etildi.", {}),
+        (" tayinlaş rad etildi.", {}),
         dg.asos_segment("(Asos: VM 35-son qarori 4-bob b-band.)"),
     ])
     body_paragraph(doc, [
@@ -139,38 +139,38 @@ def qur_rad(doc):
         (" sababli", {}),
         (" sizga ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash rad etildi.", {}),
+        (" tayinlaş rad etildi.", {}),
         dg.asos_segment("(Asos: VM 35-son qarori 4-bob a-band.)"),
     ])
     body_paragraph(doc, [
         (SHART_NORASMIY, {}),
-        ("O'rganish natijasida ", {}),
+        ("Örganiş natijasida ", {}),
         ("“mahalla yettiligi”", {'bold': True}),
-        (" tomonidan o'tkazilgan so'rovnoma xulosasida ", {}),
+        (" tomonidan ötkazilgan sörovnoma xulosasida ", {}),
         (P_NORASMIY_TURI, {'bold': True}),
         (
-            " bilan shug'ullanib norasmiy daromad manbaiyga ega "
+            " bilan şuğullanib norasmiy daromad manbaiyga ega "
             "ekanligingiz “Ijtimoiy himoya yagona reyestri” axborot tizimiga kiritilganda "
             "minimal iste'mol xarajatlaridan yuqori daromadingiz mavjudligi sababli",
             {},
         ),
         (" sizga ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash rad etildi.", {}),
+        (" tayinlaş rad etildi.", {}),
         dg.asos_segment("(Asos: VM 35-son qarori 4-bob a-band.)"),
     ])
     body_paragraph(doc, [
         (SHART_UYDA_EMAS, {}),
         (
-            "Ijtimoiy xodim tomonidan yashash sharoitini o'rganish maqsadida amalga oshirilgan "
-            "tashrif davomida sizni yashash manzilida mavjud bo'lmaganligi sababli ijtimoiy "
-            "holatini o'rganish imkoni bo'lmadi. Natijada murojaat bo'yicha zarur o'rganish "
+            "Ijtimoiy xodim tomonidan yaşaş şaroitini örganiş maqsadida amalga oşirilgan "
+            "taşrif davomida sizni yaşaş manzilida mavjud bölmaganligi sababli ijtimoiy "
+            "holatini örganiş imkoni bölmadi. Natijada murojaat böyiça zarur örganiş "
             "yakunlanmaganligi sababli",
             {},
         ),
         (" sizga ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash rad etildi.", {}),
+        (" tayinlaş rad etildi.", {}),
     ])
 
     body_paragraph(doc, [(dg.APPEAL_PARAGRAPH, {})])
@@ -178,10 +178,10 @@ def qur_rad(doc):
 
 
 def qur_toxtatilgan(doc):
-    """"To'lov to'xtatilgan" xati — "rad" bilan bir xil holatga tegishli
-    (oila avval Ijtimoiy reestrga/nafaqaga tayinlangan, keyin qayta tekshiruvda
-    to'xtatilgan), shuning uchun sarlavha/Nizom abzatslari bir xil, faqat
-    xulosa jumlasi "rad etildi" emas "to'xtatildi" deyiladi. Sabab matni
+    """"Tölov töxtatilgan" xati — "rad" bilan bir xil holatga tegişli
+    (oila avval Ijtimoiy reestrga/nafaqaga tayinlangan, keyin qayta tekşiruvda
+    töxtatilgan), şuning uçun sarlavha/Nizom abzatslari bir xil, faqat
+    xulosa jumlasi "rad etildi" emas "töxtatildi" deyiladi. Sabab matni
     (tizimSababi) tizimdan tayyor jumla sifatida keladi — qarang: qur_rad.
     """
     _sarlavha(doc)
@@ -191,11 +191,11 @@ def qur_toxtatilgan(doc):
     body_paragraph(doc, [
         ("Nizom talabalariga asosan sizning ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" uchun berilgan ", {}),
+        (" uçun berilgan ", {}),
         (P_ARIZA_SANASI, {'bold': True}),
         (" kungi arizangiz va unga ilova qilingan ma’lumotlari «Ijtimoiy himoya yagona reyestri» axborot tizimiga ", {}),
         (f"{P_ARIZA_ID}-ID", {'bold': True}),
-        (" raqam bilan kiritilgan va dastur tomonidan qayta tekshirilganda quydagilar sababli to'lovingiz to'xtatildi:", {}),
+        (" raqam bilan kiritilgan va dastur tomonidan qayta tekşirilganda quydagilar sababli tölovingiz töxtatildi:", {}),
     ])
     body_paragraph(doc, [
         (SHART_TIZIM_SABABI, {}),
@@ -221,25 +221,25 @@ def qur_tasdiqlandi(doc):
         (P_ARIZA_SANASI, {'bold': True}),
         (" kunidan ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash bo'yicha yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
+        (" tayinlaş böyiça yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
         (f"{P_ARIZA_ID}-ID", {'bold': True}),
         (" raqam bilan kiritilgan va dastur tomonidan ", {}),
         (P_QAYTA, {}),
-        ("o'rganilganda ", {}),
+        ("örganilganda ", {}),
         (P_TASDIQ_DAVRI, {'bold': True}),
         (" oyidan ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlangan hamda Kambag'al oila toifasiga kiritilgan.", {}),
+        (" tayinlangan hamda Kambağal oila toifasiga kiritilgan.", {}),
     ])
     body_paragraph(doc, [
         (SHART_TOLOV, {}),
         ("Sizga ", {}),
         (P_TOLOV_DAVRI, {}),
-        (" uchun ", {}),
+        (" uçun ", {}),
         (P_KARTA_RAQAMI, {}),
         (" karta raqamiga ", {}),
         (P_TOLOV_SUMMASI, {}),
-        (" so'm to'lab berilganligini ma’lum qilamiz.", {}),
+        (" söm tölab berilganligini ma’lum qilamiz.", {}),
     ])
     body_paragraph(doc, dg.BANK_PARAGRAPH_SEGMENTS)
     body_paragraph(doc, [(dg.APPEAL_PARAGRAPH, {})])
@@ -260,11 +260,11 @@ def qur_tayinlandi(doc):
         (P_ARIZA_SANASI, {'bold': True}),
         (" kuni yuborgan ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlash bo'yicha yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
+        (" tayinlaş böyiça yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
         (f"{P_ARIZA_ID}-ID", {'bold': True}),
         (" raqam bilan kiritilgan va ", {}),
         (P_ARIZA_MAQSADI, {'bold': True}),
-        (" tayinlangan hamda Kambag'al oila toifasiga kiritilgan.", {}),
+        (" tayinlangan hamda Kambağal oila toifasiga kiritilgan.", {}),
     ])
     body_paragraph(doc, [(SHART_TAYINLASH_QOSHIMCHA, {}), (P_TAYINLASH_QOSHIMCHA, {})])
     body_paragraph(doc, dg.BANK_PARAGRAPH_SEGMENTS)
@@ -287,7 +287,7 @@ def qur_muddat(doc):
 
     body_paragraph(doc, [
         (
-            "O‘zbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi "
+            "Özbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi "
             "Andijon viloyati {tuman} “Inson” ijtimoiy xizmatlar markazi ",
             {},
         ),
@@ -299,10 +299,10 @@ def qur_muddat(doc):
         ),
     ])
     body_paragraph(doc, [(
-        "Mazkur murojaatingiz bo‘yicha qo‘shimcha o‘rganish talab etilayotganligi "
-        "sababli, O‘zbekiston Respublikasi “Jismoniy va yuridik shaxslarning murojaatlari "
-        "to‘g‘risida”gi O‘RQ-445-son Qonunning 28-moddasiga muvofiq murojaatni "
-        "ko‘rib chiqish muddati uzaytirilganligini bildiramiz.",
+        "Mazkur murojaatingiz böyiça qöşimça örganiş talab etilayotganligi "
+        "sababli, Özbekiston Respublikasi “Jismoniy va yuridik şaxslarning murojaatlari "
+        "töğrisida”gi ÖRQ-445-son Qonunning 28-moddasiga muvofiq murojaatni "
+        "körib çiqiş muddati uzaytirilganligini bildiramiz.",
         {},
     )])
     body_paragraph(doc, [(SHART_QOSHIMCHA_MALUMOT, {}), (P_QOSHIMCHA_MALUMOT, {})])
@@ -318,11 +318,11 @@ def qur_ariza_kiritilgan(doc):
         ("Yuqoridagi qaror talablariga asosan, Sizning ", {}),
         (f"{P_ARIZA_SANASI} kuni", {'bold': True}),
         (" ", {}),
-        (f"{P_ARIZA_MAQSADI} olish uchun topshirgan arizangiz belgilangan tartibda ", {}),
+        (f"{P_ARIZA_MAQSADI} oliş uçun topşirgan arizangiz belgilangan tartibda ", {}),
         ("“Ijtimoiy himoya yagona reyestri” ", {'bold': True}),
         ("AT dasturida ", {}),
         (f"ID-{P_ARIZA_ID}", {'bold': True}),
-        (" bilan ro‘yxatga olinganligini ma’lum qilamiz.", {}),
+        (" bilan röyxatga olinganligini ma’lum qilamiz.", {}),
     ])
     body_paragraph(doc, [(dg.SHIKOYAT_APPEAL_PARAGRAPH, {})])
     add_signature_block(doc, _imzo_placeholderlari())
@@ -350,7 +350,7 @@ def _imzo_placeholderlari():
     }
 
 
-# Shablon kodi -> (fayl nomi, quruvchi funksiya)
+# Şablon kodi -> (fayl nomi, quruvchi funksiya)
 SHABLONLAR = {
     "rad": ("rad.docx", qur_rad),
     "toxtatilgan": ("toxtatilgan.docx", qur_toxtatilgan),
@@ -364,7 +364,7 @@ SHABLONLAR = {
 
 
 def shablon_yasash(kod, yol):
-    """Bitta shablonni yasab, `yol` ga saqlaydi."""
+    """Bitta şablonni yasab, `yol` ga saqlaydi."""
     _fayl, quruvchi = SHABLONLAR[kod]
     doc = new_document()
     quruvchi(doc)

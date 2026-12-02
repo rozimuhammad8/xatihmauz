@@ -21,106 +21,106 @@ from .models import TEMPLATE_CHOICES, TEMPLATES_WITHOUT_ARIZA_INFO, Xat
 logger = logging.getLogger(__name__)
 
 XAT_FROM = [
-    ("Prezidentga ishonch telefoni", "O‘zbekiston Respublikasi Prezidentiga ishonch telefoni"),
-    ("Prezidentga veb-sayt", "O‘zbekiston Respublikasi Prezidentiga veb-sayt"),
-    ("Prezidentga Xalq qabulxonasi", "O‘zbekiston Respublikasi Prezidentiga Xalq qabulxonasi"),
-    ("Prokuraturaga murojaat.gov.uz", "O‘zbekiston Respublikasi Andijon tuman prokuraturasiga murojaat.gov.uz"),
-    ("Prokuraturaga yozma", "O‘zbekiston Respublikasi Andijon tuman prokuraturasiga yozma murojaat"),
-    ("Adliya Vazirligi murojaat.gov.uz", "O‘zbekiston Respublikasi Adliya vazirligiga murojaat.gov.uz yozma murojaat"),
-    ("Adliya Vazirligi yozma", "O‘zbekiston Respublikasi Adliya vazirligiga yozma murojaat"),
-    ("Davlat xavfsizlik murojaat.gov.uz", "O‘zbekiston Respublikasi Davlat xavfsizlik xizmatiga murojaat.gov.uz yozma murojaat"),
-    ("Davlat xavfsizlik yozma", "O‘zbekiston Respublikasi Davlat xavfsizlik xizmatiga yozma murojaat"),
-    ("Tuman hokimi shaxsiy qabuli", "Andijon viloyati, Andijon tumani hokimining shaxsiy qabul"),
-    ("Tuman hokimi sayyor qabuli", "O‘zbekiston Respublikasi Andijon viloyati, Andijon tuman hokimining sayyor qabuli"),
-    ("Agentlik Direktori Sayyor Qabuli", "O‘zbekiston Respublikasi Prezident huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyat boshqarmasi Andijon tuman \"Inson\" Ijtimoiy xizmatlar markazi Direktorining sayyor qabuli"),
-    ("Agentlik Ishonch telefoni", "O‘zbekiston Respublikasi Prezident huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyat boshqarmasi Andijon tuman \"Inson\" Ijtimoiy xizmatlar markazi ishonch telefoni"),
+    ("Prezidentga işonç telefoni", "Özbekiston Respublikasi Prezidentiga işonç telefoni"),
+    ("Prezidentga veb-sayt", "Özbekiston Respublikasi Prezidentiga veb-sayt"),
+    ("Prezidentga Xalq qabulxonasi", "Özbekiston Respublikasi Prezidentiga Xalq qabulxonasi"),
+    ("Prokuraturaga murojaat.gov.uz", "Özbekiston Respublikasi Andijon tuman prokuraturasiga murojaat.gov.uz"),
+    ("Prokuraturaga yozma", "Özbekiston Respublikasi Andijon tuman prokuraturasiga yozma murojaat"),
+    ("Adliya Vazirligi murojaat.gov.uz", "Özbekiston Respublikasi Adliya vazirligiga murojaat.gov.uz yozma murojaat"),
+    ("Adliya Vazirligi yozma", "Özbekiston Respublikasi Adliya vazirligiga yozma murojaat"),
+    ("Davlat xavfsizlik murojaat.gov.uz", "Özbekiston Respublikasi Davlat xavfsizlik xizmatiga murojaat.gov.uz yozma murojaat"),
+    ("Davlat xavfsizlik yozma", "Özbekiston Respublikasi Davlat xavfsizlik xizmatiga yozma murojaat"),
+    ("Tuman hokimi şaxsiy qabuli", "Andijon viloyati, Andijon tumani hokimining şaxsiy qabul"),
+    ("Tuman hokimi sayyor qabuli", "Özbekiston Respublikasi Andijon viloyati, Andijon tuman hokimining sayyor qabuli"),
+    ("Agentlik Direktori Sayyor Qabuli", "Özbekiston Respublikasi Prezident huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyat boşqarmasi Andijon tuman \"Inson\" Ijtimoiy xizmatlar markazi Direktorining sayyor qabuli"),
+    ("Agentlik Işonç telefoni", "Özbekiston Respublikasi Prezident huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyat boşqarmasi Andijon tuman \"Inson\" Ijtimoiy xizmatlar markazi işonç telefoni"),
 ]
 
 # "Norasmiy daromad mavjud" tanlanganda qaysi turdagi norasmiy bandlik
-# ekanligini tanlash/yozish uchun. Ro'yxat O'zbekiston Respublikasi
+# ekanligini tanlash/yozish uçun. Röyxat Özbekiston Respublikasi
 # Prezidentining 2025-yil 19-martdagi PF-50-son Farmoni bilan tasdiqlangan
-# "o'zini o'zi band qilgan shaxslar" shug'ullanishi mumkin bo'lgan faoliyat
-# turlari ro'yxatidan olingan — xodim ro'yxatdan tanlashi yoki erkin matn
-# yozishi mumkin (forma erkin matnni ham qabul qiladi).
+# "özini özi band qilgan şaxslar" şuğullanişi mumkin bölgan faoliyat
+# turlari röyxatidan olingan — xodim röyxatdan tanlaşi yoki erkin matn
+# yozişi mumkin (forma erkin matnni ham qabul qiladi).
 NORASMIY_BANDLIK_TURLARI = [
-    "Bolalarga qarab turish va ularni parvarish qilish bo'yicha jismoniy shaxslarga ko'rsatiladigan xizmatlar",
-    "Oilaviy bolalar uyini tashkil etish va faoliyatini yuritish",
-    "Bemorlar hamda doimiy ravishda o'zgalar parvarishiga muhtoj keksa kishilarga qarab turish va ularni parvarish qilish",
-    "Uy xo'jaligini yuritish va uy ishlarini bajarish, shu jumladan, turar joylarni tozalash",
-    "Jismoniy shaxslarning santexnika uskunalarini mayda ta'mirlash va o'rnatish",
-    "Jismoniy shaxslarga kvartira ichida (shaxsiy qurilish ishlarida — uy ichida) elektr montaj xizmatlari ko'rsatish",
-    "Dehqon xo'jaliklari va fuqarolarning tomorqa yer uchastkalarida yer chopish va rekultivatsiya ishlari",
-    "Fermer xo'jaliklari egalari, pilla yetishtirish va ipak qurti urug'chiligi tashkilotlari buyurtmasi bo'yicha qishloq xo'jaligi ishlari",
-    "Fuqarolarning dalahovli va tomorqa uchastkalari landshaftini barpo etish ishlari",
-    "Qishloq xo'jaligi o'simliklarini ekish va parvarish qilishda, qishloq xo'jaligi ekinlari hosilini yig'ib olishda dehqon xo'jaliklari va tomorqa yer uchastkalari egalariga yordam berish",
-    "Chorva mollarini o'tlatish, ularni parvarish qilish, shu jumladan, urug'lantirish, qo'zilatish, qirqish va dag'al xashak jamg'arish ishlari",
-    "Jismoniy shaxslarga kompyuterlarni ta'mirlash va sozlash xizmatlarini ko'rsatish, litsenziyalangan dasturiy ta'minot o'rnatish ishlari",
-    "Buyurtmachining uyida bajariladigan maishiy texnikani o'rnatish va ta'mirlash",
-    "Jismoniy shaxslarning avtomobillarini yuvish, avtomobillar kuzovlarini silliqlash",
-    "Mexanizatsiya vositalarini qo'llamay, uyda bajariladigan yuk ortish-yuk tushirish ishlari",
-    "Xalq tabobati (litsenziyasi bo'lganda)",
-    "Xususiy shaxslarga bosh xizmatkor va kons'yerj xizmatlarini ko'rsatish",
-    "Buyurtma asosida tovarlarni yetkazib berish (yuk tashish bundan mustasno)",
-    "Bozorlar va savdo komplekslarida mayda yuklarni aravalarda tashish",
-    "Ilgari foydalanilgan tovarlarni sotib olish va sotish",
-    "Velosipedlarni ta'mirlash",
+    "Bolalarga qarab turiş va ularni parvariş qiliş böyiça jismoniy şaxslarga körsatiladigan xizmatlar",
+    "Oilaviy bolalar uyini taşkil etiş va faoliyatini yuritiş",
+    "Bemorlar hamda doimiy ravişda özgalar parvarişiga muhtoj keksa kişilarga qarab turiş va ularni parvariş qiliş",
+    "Uy xöjaligini yuritiş va uy işlarini bajariş, şu jumladan, turar joylarni tozalaş",
+    "Jismoniy şaxslarning santexnika uskunalarini mayda ta'mirlaş va örnatiş",
+    "Jismoniy şaxslarga kvartira içida (şaxsiy quriliş işlarida — uy içida) elektr montaj xizmatlari körsatiş",
+    "Dehqon xöjaliklari va fuqarolarning tomorqa yer uçastkalarida yer çopiş va rekultivatsiya işlari",
+    "Fermer xöjaliklari egalari, pilla yetiştiriş va ipak qurti uruğçiligi taşkilotlari buyurtmasi böyiça qişloq xöjaligi işlari",
+    "Fuqarolarning dalahovli va tomorqa uçastkalari landşaftini barpo etiş işlari",
+    "Qişloq xöjaligi ösimliklarini ekiş va parvariş qilişda, qişloq xöjaligi ekinlari hosilini yiğib olişda dehqon xöjaliklari va tomorqa yer uçastkalari egalariga yordam beriş",
+    "Çorva mollarini ötlatiş, ularni parvariş qiliş, şu jumladan, uruğlantiriş, qözilatiş, qirqiş va dağal xaşak jamğariş işlari",
+    "Jismoniy şaxslarga kompyuterlarni ta'mirlaş va sozlaş xizmatlarini körsatiş, litsenziyalangan dasturiy ta'minot örnatiş işlari",
+    "Buyurtmaçining uyida bajariladigan maişiy texnikani örnatiş va ta'mirlaş",
+    "Jismoniy şaxslarning avtomobillarini yuviş, avtomobillar kuzovlarini silliqlaş",
+    "Mexanizatsiya vositalarini qöllamay, uyda bajariladigan yuk ortiş-yuk tuşiriş işlari",
+    "Xalq tabobati (litsenziyasi bölganda)",
+    "Xususiy şaxslarga boş xizmatkor va kons'yerj xizmatlarini körsatiş",
+    "Buyurtma asosida tovarlarni yetkazib beriş (yuk taşiş bundan mustasno)",
+    "Bozorlar va savdo komplekslarida mayda yuklarni aravalarda taşiş",
+    "Ilgari foydalanilgan tovarlarni sotib oliş va sotiş",
+    "Velosipedlarni ta'mirlaş",
     "Rassomlik",
-    "Aholining yakka tartibdagi buyurtmalari bo'yicha poyabzal tikish, poyabzalni ta'mirlash, bo'yash va tozalash",
-    "Kalitlar tayyorlash",
-    "O'lchov vositalari tayyorlash va ijaraga berish",
-    "Kesuvchi buyumlar va asboblarni charxlash",
-    "Musiqiy asboblarni ta'mirlash va sozlash",
-    "Milliy non va patirlarni tayyorlash va sotish",
-    "Tulumni shishirish xizmatlari (taksidermik ishlar)",
-    "Namoyishlarda kiyimlar modelini namoyish qilish, rasmli jurnallarda, reklama filmlari va videokliplarda suratga tushish",
-    "Multimedia, dizayn va san'at materiallarini yaratish va ishlov berish",
-    "Dasturiy ta'minot, axborot tizimlari, mobil ilovalar va veb-saytlarni ishlab chiqish va texnik qo'llab-quvvatlash",
-    "Elektron savdo maydonchasida tovarlarni (ishlarni, xizmatlarni) chakana sotish bo'yicha faoliyatni amalga oshirish",
+    "Aholining yakka tartibdagi buyurtmalari böyiça poyabzal tikiş, poyabzalni ta'mirlaş, böyaş va tozalaş",
+    "Kalitlar tayyorlaş",
+    "Ölçov vositalari tayyorlaş va ijaraga beriş",
+    "Kesuvçi buyumlar va asboblarni çarxlaş",
+    "Musiqiy asboblarni ta'mirlaş va sozlaş",
+    "Milliy non va patirlarni tayyorlaş va sotiş",
+    "Tulumni şişiriş xizmatlari (taksidermik işlar)",
+    "Namoyişlarda kiyimlar modelini namoyiş qiliş, rasmli jurnallarda, reklama filmlari va videokliplarda suratga tuşiş",
+    "Multimedia, dizayn va san'at materiallarini yaratiş va işlov beriş",
+    "Dasturiy ta'minot, axborot tizimlari, mobil ilovalar va veb-saytlarni işlab çiqiş va texnik qöllab-quvvatlaş",
+    "Elektron savdo maydonçasida tovarlarni (işlarni, xizmatlarni) çakana sotiş böyiça faoliyatni amalga oşiriş",
     "Ijtimoiy tarmoqlardagi faoliyat",
-    "Kadrlar tanlash sohasidagi faoliyat",
-    "Onlayn konsultatsiya berish (onlayn-konsultant, onlayn-trener, moliyaviy maslahatchi, vebinar olib boruvchi)",
-    "Nomoddiy madaniy meros obektlarini (dorboz, askiya va lapar) asrash va ulardan foydalanish",
-    "Uy sharoitida xonaki tovuqlarni yetishtirish va ko'paytirish",
-    "Hamshiralik ishi",
-    "Uy hayvonlari (qoramol, qo'y, echki, ot va boshqalar) bozorlarida vositachilik xizmati",
-    "Avtomobil bozorlarida vositachilik xizmati",
-    "Uyda sut va sut mahsulotlarini qayta ishlash va sotish xizmati",
-    "Gips va ganchdan buyumlar yasash (uy jihozlari, ertak qahramonlari haykallarini yasash)",
-    "Tosh va tosh maxsulotlaridan yodgorlik, suvenir va dekorativ buyumlar tayyorlash",
-    "Yog'och mahsulotlaridan savat, non mahsulotlari uchun maxsus idish va boshqa buyumlarni to'qish",
-    "Uy sharoitida pilla yetishtirish, shaxsiy tomorqa yer uchastkasida tut mevasi, niholi va ko'chatini yetishtirish",
-    "Kulolchilik",
+    "Kadrlar tanlaş sohasidagi faoliyat",
+    "Onlayn konsultatsiya beriş (onlayn-konsultant, onlayn-trener, moliyaviy maslahatçi, vebinar olib boruvçi)",
+    "Nomoddiy madaniy meros obektlarini (dorboz, askiya va lapar) asraş va ulardan foydalaniş",
+    "Uy şaroitida xonaki tovuqlarni yetiştiriş va köpaytiriş",
+    "Hamşiralik işi",
+    "Uy hayvonlari (qoramol, qöy, eçki, ot va boşqalar) bozorlarida vositaçilik xizmati",
+    "Avtomobil bozorlarida vositaçilik xizmati",
+    "Uyda sut va sut mahsulotlarini qayta işlaş va sotiş xizmati",
+    "Gips va gançdan buyumlar yasaş (uy jihozlari, ertak qahramonlari haykallarini yasaş)",
+    "Toş va toş maxsulotlaridan yodgorlik, suvenir va dekorativ buyumlar tayyorlaş",
+    "Yoğoç mahsulotlaridan savat, non mahsulotlari uçun maxsus idiş va boşqa buyumlarni töqiş",
+    "Uy şaroitida pilla yetiştiriş, şaxsiy tomorqa yer uçastkasida tut mevasi, niholi va köçatini yetiştiriş",
+    "Kulolçilik",
     "Kibersport faoliyati",
-    "\"O'zbekiston Respublikasi Sport vazirligining stipendiyasi\" tayinlangan sportchilar faoliyati",
-    "Teri xomashyosini yig'ish va tayyorlash",
-    "Junni yig'ish va tayyorlash",
-    "Qayta ishlangan jundan kiyim va boshqa mahsulotlarni tikish",
-    "Uyda loydan tandir yasash",
-    "Atlas va adras to'qish",
-    "Mayda munchoq (biser) tikish",
-    "Do'ppido'zlik mahsulotlarini uy sharoitida tayyorlash",
-    "Temirchilik mahsulotlarini uy sharoitida tayyorlash",
-    "Asalarichilik, shuningdek, asalari uyasi va ramkalarini yasash",
-    "Quroqchilik usulida ko'ylak, ko'rpa va yopinchiqlar tikish",
-    "Qo'ziqorinlarni terish, uy sharoitlarida yetishtirish va sotish",
-    "Pichoq tayyorlash, charxlash va sotish",
-    "Qog'ozdan qutilar, banderollar tayyorlash",
-    "Uy sharoitida issiqxona mahsulotlarini yetishtirish",
-    "Tayyor mahsulotga etiketka biriktirish",
-    "Uy sharoitida bolalar o'yinchog'i ishlab chiqarish",
-    "Uy sharoitida supurgi yetishtirish va tayyorlash",
-    "Yassi oyoqli bolalar oyoq kiyimlarini tayyorlash",
-    "Milliy taqinchoqlar yasash",
-    "Kandakorlik, miskarlik buyumlarini uy sharoitida tayyorlash",
-    "Dag'al jundan gilam, ko'rpa va yostiq tayyorlash",
-    "Artemiya tsistalarini yig'ish va topshirish",
-    "Yengil avtotransport vositasida yo'lovchilarni shahar, shahar atrofi va shaharlararo tashish (litsenziya varaqasi bo'lganda)",
+    "\"Özbekiston Respublikasi Sport vazirligining stipendiyasi\" tayinlangan sportçilar faoliyati",
+    "Teri xomaşyosini yiğiş va tayyorlaş",
+    "Junni yiğiş va tayyorlaş",
+    "Qayta işlangan jundan kiyim va boşqa mahsulotlarni tikiş",
+    "Uyda loydan tandir yasaş",
+    "Atlas va adras töqiş",
+    "Mayda munçoq (biser) tikiş",
+    "Döppidözlik mahsulotlarini uy şaroitida tayyorlaş",
+    "Temirçilik mahsulotlarini uy şaroitida tayyorlaş",
+    "Asalariçilik, şuningdek, asalari uyasi va ramkalarini yasaş",
+    "Quroqçilik usulida köylak, körpa va yopinçiqlar tikiş",
+    "Qöziqorinlarni teriş, uy şaroitlarida yetiştiriş va sotiş",
+    "Piçoq tayyorlaş, çarxlaş va sotiş",
+    "Qoğozdan qutilar, banderollar tayyorlaş",
+    "Uy şaroitida issiqxona mahsulotlarini yetiştiriş",
+    "Tayyor mahsulotga etiketka biriktiriş",
+    "Uy şaroitida bolalar öyinçoği işlab çiqariş",
+    "Uy şaroitida supurgi yetiştiriş va tayyorlaş",
+    "Yassi oyoqli bolalar oyoq kiyimlarini tayyorlaş",
+    "Milliy taqinçoqlar yasaş",
+    "Kandakorlik, miskarlik buyumlarini uy şaroitida tayyorlaş",
+    "Dağal jundan gilam, körpa va yostiq tayyorlaş",
+    "Artemiya tsistalarini yiğiş va topşiriş",
+    "Yengil avtotransport vositasida yölovçilarni şahar, şahar atrofi va şaharlararo taşiş (litsenziya varaqasi bölganda)",
 ]
 
 
 def _parse_date(value):
     """Sanani turli formatda qabul qiladi (2026-07-16, 16.07.2026, ...).
-    Tushunib bo'lmasa None."""
+    Tuşunib bölmasa None."""
     return sanani_oqish(value)
 
 
@@ -131,7 +131,7 @@ def _validate_payload(payload):
     for key, msg in [
         ("fio", "F.I.O kiriting!"),
         ("mfyNomi", "MFY nomini kiriting!"),
-        ("street", "Ko'cha nomini kiriting!"),
+        ("street", "Köça nomini kiriting!"),
         ("murojaatfrom", "Murojaat manbasini tanlang!"),
         ("murojaatVaqti", "Murojaat sanasini tanlang!"),
         ("murojaatRaqami", "Murojaat raqamini kiriting!"),
@@ -139,17 +139,17 @@ def _validate_payload(payload):
         if not payload.get(key):
             errors.append(msg)
 
-    # murojaat_vaqti bazada NOT NULL. Sana turli formatda kelishi mumkin
-    # (_parse_date ularni o'zi tushunadi); umuman tushunib bo'lmasa, saqlashda
-    # IntegrityError bilan 500-xatolik chiqmasligi uchun shu yerda ushlanadi.
+    # murojaat_vaqti bazada NOT NULL. Sana turli formatda kelişi mumkin
+    # (_parse_date ularni özi tuşunadi); umuman tuşunib bölmasa, saqlaşda
+    # IntegrityError bilan 500-xatolik çiqmasligi uçun şu yerda uşlanadi.
     if payload.get("murojaatVaqti") and _parse_date(payload["murojaatVaqti"]) is None:
-        errors.append("Murojaat sanasini tushunib bo'lmadi (masalan: 16.07.2026)!")
+        errors.append("Murojaat sanasini tuşunib bölmadi (masalan: 16.07.2026)!")
 
     if template not in TEMPLATES_WITHOUT_ARIZA_INFO:
         if not payload.get("arizaVaqti"):
             errors.append("Ariza sanasini tanlang!")
         elif _parse_date(payload["arizaVaqti"]) is None:
-            errors.append("Ariza sanasini tushunib bo'lmadi (masalan: 03.06.2026)!")
+            errors.append("Ariza sanasini tuşunib bölmadi (masalan: 03.06.2026)!")
         if not payload.get("arizaID"):
             errors.append("Ariza raqamini (ID) kiriting!")
         if not payload.get("arizaMaqsadi"):
@@ -166,17 +166,17 @@ def _validate_payload(payload):
             or (rad.get("rasmiyRad") and len(rad["rasmiyRad"]) > 0)
         )
         if not has_reason:
-            errors.append("Kamida bitta rad etish sababini tanlang!")
+            errors.append("Kamida bitta rad etiş sababini tanlang!")
         if rad.get("norasmiyRad") and not rad.get("norasmiyTuri"):
             errors.append("Norasmiy bandlik turini kiriting!")
 
     if template == "tasdiqlandi":
         tasdiq = payload.get("tasdiqMalumotlari") or {}
         for key, msg in [
-            ("tasdiqSanasi", "Tasdiqlash sanasini kiriting!"),
-            ("tolovSanasi", "To'lov sanasini kiriting!"),
+            ("tasdiqSanasi", "Tasdiqlaş sanasini kiriting!"),
+            ("tolovSanasi", "Tölov sanasini kiriting!"),
             ("kartaRaqami", "Karta raqamini kiriting!"),
-            ("tolovSum", "To'lov summasini kiriting!"),
+            ("tolovSum", "Tölov summasini kiriting!"),
         ]:
             if not tasdiq.get(key):
                 errors.append(msg)
@@ -186,19 +186,19 @@ def _validate_payload(payload):
 
 def _clean_name(value):
     """Erkin matnli maydonlarni (fio/mfy_nomi/street/uyManzil/avtoModel)
-    bir xil ko'rinishga keltiradi: kirilcha -> lotincha, ortiqcha probellar
-    olib tashlanadi, so'z boshlari katta harf.
+    bir xil körinişga keltiradi: kirilça -> lotinça, ortiqça probellar
+    olib taşlanadi, söz boşlari katta harf.
 
-    Kirilchani brauzerdagi JS ham o'giradi, lekin server unga ishonmaydi —
-    so'rov to'g'ridan-to'g'ri (kengaytma yoki skript orqali) kelishi mumkin.
+    Kirilçani brauzerdagi JS ham ögiradi, lekin server unga işonmaydi —
+    sörov töğridan-töğri (kengaytma yoki skript orqali) kelişi mumkin.
     """
     return to_title_case(tozalangan_matn(value))
 
 
 def _normalize_rad_sabablari(rad):
-    """uyManzil/avtoModel kabi erkin matnli maydonlarni bir xil, to'g'ri
-    ko'rinishga keltiradi (docx_generator bu qiymatlarni o'zgarishsiz ishlatadi,
-    shuning uchun saqlashdan oldin shu yerda tozalanadi)."""
+    """uyManzil/avtoModel kabi erkin matnli maydonlarni bir xil, töğri
+    körinişga keltiradi (docx_generator bu qiymatlarni özgarişsiz işlatadi,
+    şuning uçun saqlaşdan oldin şu yerda tozalanadi)."""
     if not rad:
         return rad
     if rad.get("tizimSababi"):
@@ -245,8 +245,8 @@ def _apply_payload(xat, payload):
     xat.tolov_sum = format_money(tasdiq.get("tolovSum", "")) if template == "tasdiqlandi" else ""
     xat.karta_raqami = raqamli_matn(tasdiq.get("kartaRaqami")) if template == "tasdiqlandi" else ""
     xat.tayinlash_qoshimcha = tozalangan_matn(payload.get("tayinlashQoshimcha")) if template == "tayinlandi" else ""
-    # "muddat" va "arizaKiritilmagan" ikkalasi ham xuddi shu ixtiyoriy
-    # "qo'shimcha ma'lumot" maydonidan foydalanadi (bir xil model maydoni).
+    # "muddat" va "arizaKiritilmagan" ikkalasi ham xuddi şu ixtiyoriy
+    # "qöşimça ma'lumot" maydonidan foydalanadi (bir xil model maydoni).
     xat.qoshimcha_malumot = (
         tozalangan_matn(payload.get("qoshimchaMalumot"))
         if template in ("muddat", "arizaKiritilmagan") else ""
@@ -291,8 +291,8 @@ def dashboard(request):
     paginator = Paginator(xatlar, 20)
     page_obj = paginator.get_page(request.GET.get("page"))
 
-    # Bitta GROUP BY so'rovi — ilgari har bir shablon turi uchun alohida
-    # COUNT so'rovi ketardi.
+    # Bitta GROUP BY sörovi — ilgari har bir shablon turi uçun alohida
+    # COUNT sörovi ketardi.
     sanoq = dict(
         base_qs.values_list("template").annotate(soni=Count("id")).values_list("template", "soni")
     )
@@ -329,7 +329,7 @@ def xat_create(request):
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
-        return JsonResponse({"success": False, "error": "Noto'g'ri so'rov formati"}, status=400)
+        return JsonResponse({"success": False, "error": "Notöğri sörov formati"}, status=400)
 
     errors = _validate_payload(payload)
     if errors:
@@ -338,8 +338,8 @@ def xat_create(request):
     xat = Xat(created_by=request.user)
     _apply_payload(xat, payload)
     # Ariza (core) tizimidagi Ariza.tuman bilan bir xil: xodim kiritmaydi,
-    # o'z profilidagi tuman avtomatik yoziladi (docx hujjatning boshidagi
-    # qabul qiluvchi blokida ishlatiladi).
+    # öz profilidagi tuman avtomatik yoziladi (docx hujjatning boşidagi
+    # qabul qiluvçi blokida işlatiladi).
     profil = getattr(request.user, "profil", None)
     xat.tuman = profil.tuman if profil else ""
     xat.save()
@@ -355,7 +355,7 @@ def _xat_uchun_ruxsat(request, xat):
 def xat_edit_page(request, pk):
     xat = get_object_or_404(Xat, pk=pk)
     if not _xat_uchun_ruxsat(request, xat):
-        return HttpResponseForbidden("Sizga bu xatni ko'rishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu xatni körişga ruxsat yöq.")
     ctx = _form_context(request)
     ctx["is_edit"] = True
     ctx["xat_id"] = xat.id
@@ -368,20 +368,20 @@ def xat_edit_page(request, pk):
 def xat_edit(request, pk):
     xat = get_object_or_404(Xat, pk=pk)
     if not _xat_uchun_ruxsat(request, xat):
-        return HttpResponseForbidden("Sizga bu xatni tahrirlashga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu xatni tahrirlaşga ruxsat yöq.")
 
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
-        return JsonResponse({"success": False, "error": "Noto'g'ri so'rov formati"}, status=400)
+        return JsonResponse({"success": False, "error": "Notöğri sörov formati"}, status=400)
 
     errors = _validate_payload(payload)
     if errors:
         return JsonResponse({"success": False, "errors": errors}, status=400)
 
     # tuman qayta yozilmaydi (Ariza tizimidagi ariza_edit bilan bir xil) —
-    # tahrirlovchi boshqa xodim yoki superuser bo'lishi mumkin, letter yaratgan
-    # xodimning tumani saqlanib qolishi kerak.
+    # tahrirlovçi boshqa xodim yoki superuser bölişi mumkin, letter yaratgan
+    # xodimning tumani saqlanib qolişi kerak.
     _apply_payload(xat, payload)
     xat.save()
 
@@ -393,7 +393,7 @@ def xat_edit(request, pk):
 def xat_delete(request, pk):
     xat = get_object_or_404(Xat, pk=pk)
     if not _xat_uchun_ruxsat(request, xat):
-        return HttpResponseForbidden("Sizga bu xatni o'chirishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu xatni öçirişga ruxsat yöq.")
     xat.delete()
     return JsonResponse({"success": True})
 
@@ -402,11 +402,11 @@ def xat_delete(request, pk):
 def xat_export(request, pk):
     xat = get_object_or_404(Xat, pk=pk)
     if not _xat_uchun_ruxsat(request, xat):
-        return HttpResponseForbidden("Sizga bu xatni yuklab olishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu xatni yuklab olişga ruxsat yöq.")
     letter = xat.to_letter_dict()
-    # Shablons/reeystr/*.docx dan o'qiladi (qarang: docx_templates.render_letter).
-    # Shablon topilmasa yoki hujjat yasashda kutilmagan xatolik chiqsa,
-    # foydalanuvchi oq sahifa emas, tushunarli xabar ko'rishi kerak.
+    # Shablons/reeystr/*.docx dan öqiladi (qarang: docx_templates.render_letter).
+    # Şablon topilmasa yoki hujjat yasaşda kutilmagan xatolik çiqsa,
+    # foydalanuvçi oq sahifa emas, tuşunarli xabar körişi kerak.
     try:
         buffer = render_letter(letter)
     except ShablonTopilmadi as xato:
@@ -416,7 +416,7 @@ def xat_export(request, pk):
         logger.exception("Xat eksportida xatolik (xat id=%s)", xat.pk)
         messages.error(
             request,
-            "Hujjatni yaratib bo'lmadi. Shablon fayli buzilgan bo'lishi mumkin — "
+            "Hujjatni yaratib bölmadi. Şablon fayli buzilgan bölişi mumkin — "
             "administratorga xabar bering.",
         )
         return redirect("reestr:dashboard")
@@ -424,9 +424,9 @@ def xat_export(request, pk):
         buffer.read(),
         content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     )
-    # RFC 6266 kodlash — fuqaro ismida o'zbekcha maxsus harf (o', g', ʻ, ʼ)
-    # bo'lsa ham brauzer to'g'ri nom bilan saqlaydi (aks holda "download.docx"
-    # deb qo'yib yuboradi, aynan shu xato kuzatilgan edi).
+    # RFC 6266 kodlaş — fuqaro ismida özbekça maxsus harf (ö, ğ, ʻ, ʼ)
+    # bölsa ham brauzer töğri nom bilan saqlaydi (aks holda "download.docx"
+    # deb qöyib yuboradi, aynan şu xato kuzatilgan edi).
     response["Content-Disposition"] = content_disposition_header(safe_filename(letter))
     return response
 
@@ -435,7 +435,7 @@ def xat_export(request, pk):
 def xat_preview(request, pk):
     xat = get_object_or_404(Xat, pk=pk)
     if not _xat_uchun_ruxsat(request, xat):
-        return HttpResponseForbidden("Sizga bu xatni ko'rishga ruxsat yo'q.")
+        return HttpResponseForbidden("Sizga bu xatni körişga ruxsat yöq.")
     letter = xat.to_letter_dict()
     pochta_html, murojaat_html, paragraphs, has_signature = build_preview(letter)
     ctx = {

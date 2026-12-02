@@ -35,7 +35,7 @@ function waitForTabComplete(tabId, timeoutMs = 20000) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       chrome.tabs.onUpdated.removeListener(listener);
-      reject(new Error("Sahifa yuklanishi kutilgan vaqtda tugamadi"));
+      reject(new Error("Sahifa yuklanişi kutilgan vaqtda tugamadi"));
     }, timeoutMs);
 
     function listener(tabId_, changeInfo) {
@@ -219,7 +219,7 @@ async function getAuthTokenFromCookie() {
 
   if (!cookie || !cookie.value) {
     throw new Error(
-      "sr.ihma.uz sessiyasi topilmadi. O'sha saytda avval tizimga kiring."
+      "sr.ihma.uz sessiyasi topilmadi. Öşa saytda avval tizimga kiring."
     );
   }
   const cookieDomeni = cookie.domain.replace(/^\./, "");
@@ -229,9 +229,9 @@ async function getAuthTokenFromCookie() {
     // tegishli bo'lishi mumkin, token noto'g'ri bo'lib chiqishi mumkin.
     throw new Error(
       `Faqat sr.ihma.uz'ga xos sessiya topilmadi (mavjud cookie domeni: ` +
-      `${cookie.domain}) — token ihma.uz'ning boshqa sahifasi (masalan ` +
-      "boshqa subdomen) bilan aralashib qolgan bo'lishi mumkin. Boshqa " +
-      "ihma.uz sahifalaridan chiqib, faqat sr.ihma.uz'da qaytadan tizimga " +
+      `${cookie.domain}) — token ihma.uz'ning boşqa sahifasi (masalan ` +
+      "boşqa subdomen) bilan aralaşib qolgan bölişi mumkin. Boşqa " +
+      "ihma.uz sahifalaridan çiqib, faqat sr.ihma.uz'da qaytadan tizimga " +
       "kiring."
     );
   }
@@ -292,13 +292,13 @@ async function ensureLetterPageReady(tabId) {
   }
   if (path.startsWith(LETTER_LOGIN_PATH)) {
     throw new Error(
-      "Reestr tizimiga kirilmagan. Ochilgan sahifada login qiling va qaytadan urinib ko'ring."
+      "Reestr tizimiga kirilmagan. Oçilgan sahifada login qiling va qaytadan urinib köring."
     );
   }
   if (path !== LETTER_CREATE_PATH) {
     throw new Error(
-      `Xat yaratish sahifasi ochilmadi (${tab.url || "manzil noma'lum"}). ` +
-      "Popup'dagi server manzili to'g'riligini tekshiring."
+      `Xat yaratiş sahifasi oçilmadi (${tab.url || "manzil noma'lum"}). ` +
+      "Popup'dagi server manzili töğriligini tekşiring."
     );
   }
 }
@@ -450,10 +450,10 @@ async function apiFetch(url, token, { method = "GET", body } = {}) {
     if (err.name === "AbortError") {
       throw new Error(
         `Server ${API_TIMEOUT_MS / 1000} soniyada javob bermadi. ` +
-        "Internet aloqasini yoki sr.ihma.uz ishlayotganini tekshiring."
+        "Internet aloqasini yoki sr.ihma.uz işlayotganini tekşiring."
       );
     }
-    throw new Error(`Serverga ulanib bo'lmadi: ${err.message}`);
+    throw new Error(`Serverga ulanib bölmadi: ${err.message}`);
   } finally {
     clearTimeout(timer);
   }
@@ -467,14 +467,14 @@ async function apiFetch(url, token, { method = "GET", body } = {}) {
   // bo'lsa ham shu xabarni ko'rib chalkashib qolgan holat aynan shu edi.
   if (res.status === 401) {
     throw new Error(
-      "sr.ihma.uz sessiyasi tugagan. O'sha sahifada qaytadan tizimga kiring."
+      "sr.ihma.uz sessiyasi tugagan. Öşa sahifada qaytadan tizimga kiring."
     );
   }
   if (res.status === 403) {
     throw new Error(
-      `sr.ihma.uz sizning hisobingizga bu amal uchun ruxsat bermadi ` +
-      `(${new URL(url).pathname}). Bu sessiya tugashi emas — hisobingizda ` +
-      `kerakli bo'limga (masalan "Moslik baholash") kirish huquqi yo'qligi ` +
+      `sr.ihma.uz sizning hisobingizga bu amal uçun ruxsat bermadi ` +
+      `(${new URL(url).pathname}). Bu sessiya tugaşi emas — hisobingizda ` +
+      `kerakli bölimga (masalan "Moslik baholaş") kiriş huquqi yöqligi ` +
       `mumkin. sr.ihma.uz administratoriga murojaat qiling.`
     );
   }
@@ -485,7 +485,7 @@ async function apiFetch(url, token, { method = "GET", body } = {}) {
   try {
     return await res.json();
   } catch {
-    throw new Error(`Server tushunarsiz javob qaytardi: ${new URL(url).pathname}`);
+    throw new Error(`Server tuşunarsiz javob qaytardi: ${new URL(url).pathname}`);
   }
 }
 
@@ -818,8 +818,8 @@ async function runSmartFill(id) {
   const cardFound = cardInjection && cardInjection[0] && cardInjection[0].result;
   if (!cardFound) {
     throw new Error(
-      `Shablon kartasi topilmadi (data-template="${template}"). ` +
-      "Sahifani yangilab, qaytadan urinib ko'ring."
+      `Şablon kartasi topilmadi (data-template="${template}"). ` +
+      "Sahifani yangilab, qaytadan urinib köring."
     );
   }
 

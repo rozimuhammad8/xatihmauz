@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arizalar — Bosh ijtimoiy</title>
+<title>Arizalar — Boş ijtimoiy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
 
   .shell{max-width:1360px;margin:0 auto;padding:18px 18px 60px;display:flex;flex-direction:column;gap:18px}
 
-  /* Topbar (navigation, sidebar o'rnida) */
+  /* Topbar (navigation, sidebar örnida) */
   .topbar{
     background:var(--card-bg);
     border-radius:var(--radius-lg);
@@ -172,10 +172,10 @@
   .modal{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:700px;max-height:92vh;overflow-y:auto;transition:max-width .25s cubic-bezier(.4,0,.2,1)}
   .modal.wide{max-width:980px}
   .modal-columns{display:block}
-  /* .modal-columns'ning to'g'ridan-to'g'ri 2 ta bolasi bo'lishi kerak:
-     .modal-col-left (yuklash tugmasi + forma maydonlari) va #sabablarBlock.
-     Aks holda grid ularni navbat bilan katakka joylashtirib, sabablarBlock
-     ikkinchi qatorga (forma pastiga) tushib qolardi. */
+  /* .modal-columns'ning töğridan-töğri 2 ta bolasi bölişi kerak:
+     .modal-col-left (yuklaş tugmasi + forma maydonlari) va #sabablarBlock.
+     Aks holda grid ularni navbat bilan katakka joylaştirib, sabablarBlock
+     ikkinçi qatorga (forma pastiga) tuşib qolardi. */
   .modal.wide .modal-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
   .modal.wide .modal-columns #sabablarBlock{
     border-left:1px solid var(--border);padding-left:24px;
@@ -276,7 +276,7 @@
   <div class="topbar">
     <div class="brand">
       <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
-      <div class="brand-text"><b>Bosh ijtimoiy</b><span>"Saxovat va ko'mak" jamg'armasi arizalari</span></div>
+      <div class="brand-text"><b>Boş ijtimoiy</b><span>"Saxovat va kömak" jamğarmasi arizalari</span></div>
     </div>
     <div class="topbar-right">
       {% if request.user.is_superuser %}
@@ -296,7 +296,7 @@
         {% csrf_token %}
         <button type="submit" class="btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Chiqish
+          Çiqiş
         </button>
       </form>
     </div>
@@ -312,7 +312,7 @@
 
   <div class="page-head">
     <div>
-      <h2>Arizalar ro'yxati</h2>
+      <h2>Arizalar röyxati</h2>
       <p>Jami {{ arizalar|length }} ta ariza kiritilgan</p>
     </div>
     <div class="head-actions">
@@ -360,8 +360,8 @@
   <div class="card">
     <div class="card-head">
       <div>
-        <h3>Barcha arizalar</h3>
-        <p>Kategoriya, holat va xodim bo'yicha</p>
+        <h3>Barça arizalar</h3>
+        <p>Kategoriya, holat va xodim böyiça</p>
       </div>
     </div>
     <div class="table-wrap">
@@ -371,11 +371,11 @@
             <th>F.I.O</th>
             <th>Turi</th>
             <th>Holat</th>
-            <th>Tuman / MFY / Ko'cha</th>
-            <th>Tashkilot</th>
+            <th>Tuman / MFY / Köça</th>
+            <th>Taşkilot</th>
             <th>Sana</th>
             <th>Murojaat / Ariza №</th>
-            <th>Qo'shimcha</th>
+            <th>Qöşimça</th>
             <th>Kiritdi</th>
             <th>Amallar</th>
           </tr>
@@ -398,7 +398,7 @@
             <td>{{ ariza.murojaat_raqami }}<br><span class="muted">Ariza: {{ ariza.ariza_raqami }}</span></td>
             <td>
               {% if ariza.holat == 'tayinlangan' %}
-                <span class="summa-chip">{{ ariza.ajratilgan_summa }} so'm</span>
+                <span class="summa-chip">{{ ariza.ajratilgan_summa }} söm</span>
                 {% if ariza.kollegal_qaror %}<br><span class="muted">Qaror: {{ ariza.kollegal_qaror }}</span>{% endif %}
               {% else %}
                 <div class="reason-list">
@@ -409,18 +409,18 @@
             <td class="muted">{{ ariza.created_by.username }}</td>
             <td>
               <div class="actions">
-                <a class="icon-btn view" href="{% url 'core:ariza_preview' ariza.id %}" target="_blank" title="Ko'rish">
+                <a class="icon-btn view" href="{% url 'core:ariza_preview' ariza.id %}" target="_blank" title="Köriş">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </a>
-                <a class="icon-btn export" href="{% url 'core:ariza_export' ariza.id %}" title="DOCX yuklab olish">
+                <a class="icon-btn export" href="{% url 'core:ariza_export' ariza.id %}" title="DOCX yuklab oliş">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </a>
-                <button class="icon-btn edit" title="Tahrirlash" onclick="openEditModal({{ ariza.id }})">
+                <button class="icon-btn edit" title="Tahrirlaş" onclick="openEditModal({{ ariza.id }})">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 </button>
                 <form method="post" action="{% url 'core:ariza_delete' ariza.id %}" style="display:inline" onsubmit="return confirm('«{{ ariza.fio }}» arizasini o\'chirishni tasdiqlaysizmi?')">
                   {% csrf_token %}
-                  <button type="submit" class="icon-btn delete" title="O'chirish">
+                  <button type="submit" class="icon-btn delete" title="Öçiriş">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                   </button>
                 </form>
@@ -431,7 +431,7 @@
           <tr><td colspan="10">
             <div class="empty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <div>Hozircha arizalar yo'q. "Yangi ariza" tugmasi orqali qo'shing.</div>
+              <div>Hozirça arizalar yöq. "Yangi ariza" tugmasi orqali qöşing.</div>
             </div>
           </td></tr>
           {% endfor %}
@@ -444,7 +444,7 @@
     <div class="card-head">
       <div>
         <h3>Xizmat hujjatlari</h3>
-        <p>Bildirgi, ogohlantirish va talabnomalar &mdash; jami {{ xizmat_hujjatlari|length }} ta</p>
+        <p>Bildirgi, ogohlantiriş va talabnomalar &mdash; jami {{ xizmat_hujjatlari|length }} ta</p>
       </div>
     </div>
     <div class="table-wrap">
@@ -454,7 +454,7 @@
             <th>Turi</th>
             <th>Ijtimoiy xodim</th>
             <th>Mahalla / MFY</th>
-            <th>Qo'shimcha</th>
+            <th>Qöşimça</th>
             <th>Sana</th>
             <th>Kiritdi</th>
             <th>Amallar</th>
@@ -470,7 +470,7 @@
               {% if hujjat.turi == 'bildirgi' %}
                 <span class="muted">Qoidabuzarlik: {{ hujjat.buzilish_sanasi }}</span>
               {% elif hujjat.turi == 'ogohlantirish' %}
-                <span class="muted">Yig'ilish: {{ hujjat.yigilish_sanasi }}</span>
+                <span class="muted">Yiğiliş: {{ hujjat.yigilish_sanasi }}</span>
               {% else %}
                 {{ hujjat.fuqaro_fio }}<br><span class="muted">{{ hujjat.qabul_qiluvchi }}</span>
               {% endif %}
@@ -479,15 +479,15 @@
             <td class="muted">{{ hujjat.created_by.username }}</td>
             <td>
               <div class="actions">
-                <a class="icon-btn export" href="{% url 'core:xizmat_export' hujjat.id %}" title="DOCX yuklab olish">
+                <a class="icon-btn export" href="{% url 'core:xizmat_export' hujjat.id %}" title="DOCX yuklab oliş">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </a>
-                <button class="icon-btn edit" title="Tahrirlash" onclick="openXizmatEditModal({{ hujjat.id }})">
+                <button class="icon-btn edit" title="Tahrirlaş" onclick="openXizmatEditModal({{ hujjat.id }})">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 </button>
                 <form method="post" action="{% url 'core:xizmat_delete' hujjat.id %}" style="display:inline" onsubmit="return confirm('Ushbu hujjatni o'chirishni tasdiqlaysizmi?')">
                   {% csrf_token %}
-                  <button type="submit" class="icon-btn delete" title="O'chirish">
+                  <button type="submit" class="icon-btn delete" title="Öçiriş">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                   </button>
                 </form>
@@ -498,7 +498,7 @@
           <tr><td colspan="7">
             <div class="empty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <div>Hozircha xizmat hujjatlari yo'q. "Yangi xizmat hujjati" tugmasi orqali qo'shing.</div>
+              <div>Hozirça xizmat hujjatlari yöq. "Yangi xizmat hujjati" tugmasi orqali qöşing.</div>
             </div>
           </td></tr>
           {% endfor %}
@@ -512,7 +512,7 @@
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-head">
-      <h3 id="modalTitle">Yangi ariza qo'shish</h3>
+      <h3 id="modalTitle">Yangi ariza qöşiş</h3>
       <button class="modal-close" type="button" onclick="closeModal()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -525,7 +525,7 @@
         <div class="docx-upload" id="docxUpload">
           <button type="button" class="btn" id="docxUploadBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Murojaat docx yuklash
+            Murojaat docx yuklaş
           </button>
           <input type="file" id="docxFileInput" accept=".docx" hidden>
           <span class="docx-status" id="docxStatus"></span>
@@ -569,13 +569,13 @@
           </div>
 
           <div class="field">
-            <label>Ko'cha</label>
+            <label>Köça</label>
             <input type="text" name="kucha" id="id_kucha" required>
           </div>
 
           <div class="field">
-            <label>Murojaat tashkiloti</label>
-            <input type="text" name="tashkilot" id="id_tashkilot" list="tashkilotList" placeholder="Masalan: O'zbekiston Respublikasi Prezidenti ishonch telefoni" required>
+            <label>Murojaat taşkiloti</label>
+            <input type="text" name="tashkilot" id="id_tashkilot" list="tashkilotList" placeholder="Masalan: Özbekiston Respublikasi Prezidenti işonç telefoni" required>
             <datalist id="tashkilotList">
               {% for label, value in tashkilotlar %}<option value="{{ value }}" label="{{ label }}">{% endfor %}
             </datalist>
@@ -595,7 +595,7 @@
             <input type="text" name="ariza_raqami" id="id_ariza_raqami" required>
           </div>
           <div class="field" id="summaField">
-            <label>Ajratilgan summa (so'm)</label>
+            <label>Ajratilgan summa (söm)</label>
             <input type="text" name="ajratilgan_summa" id="id_ajratilgan_summa" placeholder="masalan: 1 500 000">
           </div>
           <div class="field" id="kollegalField">
@@ -607,19 +607,19 @@
         </div>
 
         <div id="sabablarBlock" hidden>
-          <div class="section-title">Rad etish sabablari (bir nechtasini tanlashingiz mumkin)</div>
+          <div class="section-title">Rad etiş sabablari (bir neçtasini tanlaşingiz mumkin)</div>
           <div class="checkbox-list" id="sabablarList"></div>
         </div>
         </div>
 
         <div class="field full" id="boshqaSababField" hidden>
-          <label>Boshqa sabab matni</label>
+          <label>Boşqa sabab matni</label>
           <textarea name="boshqa_sabab_matni" id="id_boshqa_sabab_matni" placeholder="Aniq sababni kiriting..." rows="3"></textarea>
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" onclick="closeModal()">Bekor qilish</button>
-        <button type="submit" class="btn btn-primary">Saqlash</button>
+        <button type="button" class="btn btn-ghost" onclick="closeModal()">Bekor qiliş</button>
+        <button type="submit" class="btn btn-primary">Saqlaş</button>
       </div>
     </form>
   </div>
@@ -673,7 +673,7 @@
             
           </div>
           <div class="field">
-            <label>Ish boshlanish vaqti</label>
+            <label>Iş boşlaniş vaqti</label>
             <input type="text" name="ish_vaqti" id="xz_ish_vaqti" placeholder="09:00">
             
           </div>
@@ -681,32 +681,32 @@
 
           <div class="xizmat-section" data-tur="ogohlantirish" id="xzOgohlantirish">
           <div class="field">
-            <label>Yig'ilish sanasi</label>
+            <label>Yiğiliş sanasi</label>
             <input type="text" name="yigilish_sanasi" id="xz_yigilish_sanasi" placeholder="30-iyun">
-            <span class="hint">"Joriy yilning ... kuni" ichiga qo'yiladi</span>
+            <span class="hint">"Joriy yilning ... kuni" içiga qöyiladi</span>
           </div>
           <div class="field">
-            <label>Yig'ilishni o'tkazgan rahbar lavozimi</label>
-            <input type="text" name="rahbar_lavozimi" id="xz_rahbar_lavozimi" placeholder="direktor o'rinbosari">
+            <label>Yiğilişni ötkazgan rahbar lavozimi</label>
+            <input type="text" name="rahbar_lavozimi" id="xz_rahbar_lavozimi" placeholder="direktor örinbosari">
             
           </div>
           <div class="field">
             <label>Rahbar F.I.O</label>
-            <input type="text" name="rahbar_fio" id="xz_rahbar_fio" placeholder="Abdullayev Sirojiddin Sadullayevich">
+            <input type="text" name="rahbar_fio" id="xz_rahbar_fio" placeholder="Abdullayev Sirojiddin Sadullayeviç">
             
           </div>
           </div>
 
           <div class="xizmat-section" data-tur="talabnoma" id="xzTalabnoma">
           <div class="field full">
-            <label>Qaysi tashkilotga</label>
+            <label>Qaysi taşkilotga</label>
             <input type="text" name="qabul_qiluvchi" id="xz_qabul_qiluvchi"
                    list="talabnomaTashkilotlari" autocomplete="off"
-                   placeholder="Ro'yxatdan tanlang yoki o'zingiz yozing">
+                   placeholder="Röyxatdan tanlang yoki özingiz yozing">
             <datalist id="talabnomaTashkilotlari">
               {% for nomi, izoh in talabnoma_tashkilotlari %}<option value="{{ nomi }}" label="{{ izoh }}">{% endfor %}
             </datalist>
-            <span class="hint">VM 539-son qarori bo'yicha tavsiya. "...boshlig'iga" so'zisiz yozing</span>
+            <span class="hint">VM 539-son qarori böyiça tavsiya. "...boşliğiga" sözisiz yozing</span>
           </div>
           <div class="field">
             <label>Fuqaro F.I.O</label>
@@ -714,24 +714,24 @@
             
           </div>
           <div class="field">
-            <label>Fuqaro tug'ilgan sana</label>
+            <label>Fuqaro tuğilgan sana</label>
             <input type="date" name="fuqaro_tugilgan_sana" id="xz_fuqaro_tugilgan_sana">
           </div>
           <div class="field full">
-            <label>So'ralayotgan yordam turi</label>
+            <label>Söralayotgan yordam turi</label>
             <input type="text" name="yordam_turi" id="xz_yordam_turi"
                    list="talabnomaYordamlari" autocomplete="off"
-                   placeholder="Ro'yxatdan tanlang yoki o'zingiz yozing">
+                   placeholder="Röyxatdan tanlang yoki özingiz yozing">
             <datalist id="talabnomaYordamlari"></datalist>
-            <span class="hint" id="xzYordamHint">Tashkilotni tanlasangiz, ro'yxat o'sha tashkilot vakolatiga moslanadi</span>
+            <span class="hint" id="xzYordamHint">Taşkilotni tanlasangiz, röyxat öşa taşkilot vakolatiga moslanadi</span>
           </div>
           </div>
 
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" onclick="closeXizmatModal()">Bekor qilish</button>
-        <button type="submit" class="btn btn-primary">Saqlash</button>
+        <button type="button" class="btn btn-ghost" onclick="closeXizmatModal()">Bekor qiliş</button>
+        <button type="submit" class="btn btn-primary">Saqlaş</button>
       </div>
     </form>
   </div>
@@ -756,13 +756,33 @@
   const KRIL_MAP = {
     'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'Ye','Ё':'Yo','Ж':'J','З':'Z','И':'I',
     'Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T',
-    'У':'U','Ф':'F','Х':'X','Ц':'S','Ч':'Ch','Ш':'Sh','Ъ':"'",'Ы':'I','Ь':'','Э':'E','Ю':'Yu','Я':'Ya',
+    'У':'U','Ф':'F','Х':'X','Ц':'S','Ч':'Ç','Ш':'Ş','Ъ':"'",'Ы':'I','Ь':'','Э':'E','Ю':'Yu','Я':'Ya',
     'а':'a','б':'b','в':'v','г':'g','д':'d','е':'ye','ё':'yo','ж':'j','з':'z','и':'i',
     'й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t',
-    'у':'u','ф':'f','х':'x','ц':'s','ч':'ch','ш':'sh','ъ':"'",'ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
-    'Ў':"O'",'ў':"o'",'Қ':'Q','қ':'q','Ғ':"G'",'ғ':"g'",'Ҳ':'H','ҳ':'h',
+    'у':'u','ф':'f','х':'x','ц':'s','ч':'ç','ш':'ş','ъ':"'",'ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
+    'Ў':'Ö','ў':'ö','Қ':'Q','қ':'q','Ғ':'Ğ','ғ':'ğ','Ҳ':'H','ҳ':'h',
   };
   const KRIL_UNLILAR = "aeiouAEIOUаеёиоуыэюяАЕЁИОУЫЭЮЯ";
+  /* ---------------- ESKI LOTIN -> YANGI ALIFBO ----------------
+     O' -> Ö, G' -> Ğ, Sh -> Ş, Ch -> Ç (2026-yil qonuni). Server tomonidagi
+     core.text_utils.yangi_alifboga() bilan bir xil qoidalar. Havola, pochta,
+     fayl yo'li va {joy_tutuvchi}larga tegilmaydi. */
+  const YA_SAQLANADIGAN = /^(chrome|cloudflare|chromium|django|shablons|attachment|checkbox|mdash|recheck)/i;
+  const YA_OG = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' };
+  function yangiAlifbo(text){
+    if (!text || !/[A-Za-z]['’‘ʻʼ`]|[sScC][hH]/.test(text)) return text;
+    return text.split(/(\s+)/).map(function(bolak){
+      if (/[@\/\_{}]/.test(bolak) || /\.(docx|xlsx|pdf|py|js|html|json|uz|com|org|net)/i.test(bolak)) return bolak;
+      return bolak.replace(/[A-Za-z'’‘ʻʼ`]+/g, function(w){
+        if (YA_SAQLANADIGAN.test(w.replace(/['’‘ʻʼ`]/g, ''))) return w;
+        return w
+          .replace(/([oOgG])['’‘ʻʼ`]/g, function(m, c){ return YA_OG[c]; })
+          .replace(/[sS][hH]/g, function(m){ return m[0] === 'S' ? 'Ş' : 'ş'; })
+          .replace(/[cC][hH]/g, function(m){ return m[0] === 'C' ? 'Ç' : 'ç'; });
+      });
+    }).join('');
+  }
+
   function krilToLotin(text){
     if (!text) return text;
     let out = '';
@@ -770,27 +790,27 @@
       const ch = text[i];
       if (ch === 'е' || ch === 'Е'){
         const prev = i > 0 ? text[i - 1] : '';
-        const soznBoshi = !prev || !/[a-zA-Zа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ]/.test(prev);
+        const soznBoshi = !prev || !/[a-zA-ZöÖğĞşŞçÇа-яА-ЯёЁўЎқҚғҒҳҲ'ʻʼ]/.test(prev);
         const ye = soznBoshi || KRIL_UNLILAR.indexOf(prev) !== -1;
         out += ch === 'Е' ? (ye ? 'Ye' : 'E') : (ye ? 'ye' : 'e');
       } else {
         out += KRIL_MAP[ch] !== undefined ? KRIL_MAP[ch] : ch;
       }
     }
-    return out;
+    return yangiAlifbo(out);
   }
   function toTitleCase(str){
     if (!str) return '';
     str = str.trim().replace(/\s+/g, ' ');
-    return str.toLowerCase().replace(/(^|[.\s])([a-zʻʼ])/g, (m, sep, c) => sep + c.toUpperCase());
+    return str.toLowerCase().replace(/(^|[.\s])([a-zöğşçʻʼ])/g, (m, sep, c) => sep + c.toUpperCase());
   }
 
-  /* ---------------- MUROJAAT DOCX YUKLASH ---------------- */
+  /* ---------------- MUROJAAT DOCX YUKLAŞ ---------------- */
   const MUROJAAT_LABELS = {
     // Yangi format (2026): jadval qatori, raqam va sana bitta katakda
     // " // " bilan ajratilgan, masalan "6364-rsq/26  //  28.01.2026 17:29:13".
     raqamiSana: 'Мурожаат тартиб рақами ва келиб тушган сана',
-    // Eski, jadvalsiz format uchun zaxira (docxParseFields pastda ishlatadi).
+    // Eski, jadvalsiz format uçun zaxira (docxParseFields pastda işlatadi).
     raqami: 'Мурожаат тартиб рақами',
     operator: 'Оператор рақами',
     sana: 'Мурожаат тушган сана ва вақт',
@@ -817,30 +837,30 @@
     return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
   }
 
-  // Real hujjatlarda "ko'cha" so'zi juda xilma-xil yoziladi — "кўчаси"
+  // Real hujjatlarda "köça" sözi juda xilma-xil yoziladi — "кўчаси"
   // (odatiy), с'siz bare "кўча", rus tilida "УЛИЦА". Avval eng aniq
-  // ("кўчас.../улиц...") shaklni qidiramiz, faqat topilmasa "кўч"/"куч"
-  // ildiziga qaraymiz (kamroq aniq — "кучли" kabi so'zlarga ham mos
-  // kelishi mumkin, shuning uchun ikkinchi navbatda).
+  // ("кўчас.../улиц...") şaklni qidiramiz, faqat topilmasa "кўч"/"куч"
+  // ildiziga qaraymiz (kamroq aniq — "кучли" kabi sözlarga ham mos
+  // kelişi mumkin, şuning uçun ikkinçi navbatda).
   function docxParseAddress(manzilRaw){
     const lines = manzilRaw.split('\n').map(s => s.trim()).filter(Boolean);
     const mfyLine = lines.find(l => /мфй/i.test(l)) || '';
     const mfyNomi = mfyLine.replace(/мфй/gi, '').replace(/[,.\s]+$/, '').trim();
 
-    const STRICT_RE = /кўчас[аи]?|кучас[аи]?|ko['ʻ]?chas[ai]?|kochas[ai]?|улиц/i;
-    const LOOSE_RE = /кўч|куч|ko['ʻ]?ch|koch/i;
+    const STRICT_RE = /кўчас[аи]?|кучас[аи]?|k(?:o['ʻ]?|ö)[cç](?:h)?as[ai]?|улиц/i;
+    const LOOSE_RE = /кўч|куч|k(?:o['ʻ]?|ö)[cç]h?/i;
     const reversed = lines.slice().reverse();
     const streetLine = reversed.find(l => STRICT_RE.test(l)) || reversed.find(l => LOOSE_RE.test(l)) || '';
 
     const parts = streetLine.split(',').map(s => s.trim()).filter(Boolean);
     let streetPart = parts.find(p => STRICT_RE.test(p)) || parts.find(p => LOOSE_RE.test(p)) || parts[0] || '';
     streetPart = streetPart
-      .replace(/кўчас[аи]?|кучас[аи]?|ko['ʻ]?chas[ai]?|kochas[ai]?/gi, '')
-      // \w kirill harflarini tushunmaydi (faqat [A-Za-z0-9_]), shuning
-      // uchun "улица"ning oxirgi "а" harfi qolib ketmasligi uchun aniq
-      // kirill diapazoni ishlatiladi.
+      .replace(/кўчас[аи]?|кучас[аи]?|k(?:o['ʻ]?|ö)[cç](?:h)?as[ai]?/gi, '')
+      // \w kirill harflarini tuşunmaydi (faqat [A-Za-z0-9_]), şuning
+      // uçun "улица"ning oxirgi "а" harfi qolib ketmasligi uçun aniq
+      // kirill diapazoni işlatiladi.
       .replace(/улиц[а-яёА-ЯЁ]*/gi, '')
-      .replace(/кўча|куча|ko['ʻ]?cha|kocha/gi, '')
+      .replace(/кўча|куча|k(?:o['ʻ]?|ö)[cç]h?a/gi, '')
       .replace(/\d+[-\s]?(уй|uy).*/i, '')
       .replace(/uy\s*:\s*\S+/i, '')
       .replace(/^\d+[-\s:]+/, '')
@@ -854,11 +874,11 @@
     const buf = await file.arrayBuffer();
     const zip = await JSZip.loadAsync(buf);
     const entry = zip.file('word/document.xml');
-    if (!entry) throw new Error("Fayl ichida word/document.xml topilmadi — bu .docx fayl emasmi?");
+    if (!entry) throw new Error("Fayl içida word/document.xml topilmadi — bu .docx fayl emasmi?");
     const xmlText = await entry.async('text');
     const xmlDoc = new DOMParser().parseFromString(xmlText, 'application/xml');
     if (xmlDoc.getElementsByTagName('parsererror').length) {
-      throw new Error("Fayl XML tuzilishini o'qib bo'lmadi.");
+      throw new Error("Fayl XML tuzilişini öqib bölmadi.");
     }
 
     const pText = (p) => Array.from(p.getElementsByTagName('w:t')).map(t => t.textContent).join('');
@@ -891,7 +911,7 @@
 
   function docxParseFields(fullText, tables){
     // Yangi format (2026): 1-jadval — sarlavha (manba nomi), "Ф.И.О."
-    // yorlig'i bor jadval — raqamlangan maydonlar (murojaat ma'lumotlari).
+    // yorliği bor jadval — raqamlangan maydonlar (murojaat ma'lumotlari).
     const fieldTable = (tables || []).find((rows) =>
       rows.some((cells) => cells.some((c) => c.indexOf(MUROJAAT_LABELS.fio) !== -1))
     );
@@ -917,7 +937,7 @@
       };
     }
 
-    // Zaxira yo'l: eski, jadvalsiz (erkin matnli) hujjat formati.
+    // Zaxira yöl: eski, jadvalsiz (erkin matnli) hujjat formati.
     const tashkilot = docxParseHeaderOrg(fullText);
     const raqami = docxExtractBetween(fullText, MUROJAAT_LABELS.raqami, MUROJAAT_LABELS.operator);
     const sanaRaw = docxExtractBetween(fullText, MUROJAAT_LABELS.sana, MUROJAAT_LABELS.tashkilotgaSana);
@@ -950,7 +970,7 @@
     this.value = '';
     if (!file) return;
 
-    docxShowStatus("Fayl o'qilmoqda...", '');
+    docxShowStatus("Fayl öqilmoqda...", '');
     try {
       const { fullText, tables } = await docxReadDocument(file);
       const fields = docxParseFields(fullText, tables);
@@ -964,9 +984,9 @@
       if (fields.street){ document.getElementById('id_kucha').value = fields.street; filledCount++; }
 
       if (filledCount){
-        docxShowStatus(`✓ ${filledCount} ta maydon to'ldirildi. Tekshirib chiqing.`, 'ok');
+        docxShowStatus(`✓ ${filledCount} ta maydon töldirildi. Tekşirib çiqing.`, 'ok');
       } else {
-        docxShowStatus("Fayldan tanish maydonlar topilmadi — qo'lda to'ldiring.", 'error');
+        docxShowStatus("Fayldan taniş maydonlar topilmadi — qölda töldiring.", 'error');
       }
     } catch (e){
       docxShowStatus('Xatolik: ' + e.message, 'error');
@@ -989,14 +1009,14 @@
     });
   }
 
-  /* Panellar hidden atributi bilan (display:none) boshlanadi — yopiq holatda
-     modal balandligiga umuman ta'sir qilmaydi. Ochilganda hidden olib tashlanadi,
-     joylashuvi hisoblanadi, so'ng bir freym kutib .open klassi qo'shiladi
-     (shu orqali fade-in animatsiyasi ham ishlayveradi). Panellar .modal ning
-     overflow:auto qirqib tashlashidan qochish uchun position:fixed qilingan —
-     position:fixed qilib qo'yilgan — shuning uchun ochilganda trigger tugmaning
-     ekrandagi joyiga qarab qo'lda joylashtiramiz (viewport bo'ylab, hech narsa
-     uni kesib tashlamaydi). */
+  /* Panellar hidden atributi bilan (display:none) boşlanadi — yopiq holatda
+     modal balandligiga umuman ta'sir qilmaydi. Oçilganda hidden olib taşlanadi,
+     joylaşuvi hisoblanadi, söng bir freym kutib .open klassi qöşiladi
+     (şu orqali fade-in animatsiyasi ham işlayveradi). Panellar .modal ning
+     overflow:auto qirqib taşlaşidan qoçiş uçun position:fixed qilingan —
+     position:fixed qilib qöyilgan — şuning uçun oçilganda trigger tugmaning
+     ekrandagi joyiga qarab qölda joylaştiramiz (viewport böylab, heç narsa
+     uni kesib taşlamaydi). */
   function positionPanel(trigger, panel, matchWidth){
     const rect = trigger.getBoundingClientRect();
     const panelHeight = panel.offsetHeight || 260;
@@ -1018,9 +1038,9 @@
   const xizmatOverlay = document.getElementById('xizmatOverlay');
   const xizmatForm = document.getElementById('xizmatForm');
 
-  // Tanlangan turga tegishli bo'lim ko'rsatiladi, qolganlari yashiriladi va
+  // Tanlangan turga tegişli bölim körsatiladi, qolganlari yaşiriladi va
   // ularning maydonlari tozalanadi — serverga boshqa turning qiymatlari
-  // ketib qolmasligi uchun (forma clean() da ham shu tozalash bor).
+  // ketib qolmasligi uçun (forma clean() da ham şu tozalaş bor).
   function onXizmatTurChange(){
     const tur = document.getElementById('xz_turi').value;
     document.querySelectorAll('.xizmat-section').forEach(sec => {
@@ -1033,16 +1053,16 @@
     });
   }
 
-  // Xizmat hujjati tahrirlashda sana maydonlarini model maydon nomi bo'yicha
-  // to'ldirish uchun (qarang: openXizmatEditModal).
+  // Xizmat hujjati tahrirlaşda sana maydonlarini model maydon nomi böyiça
+  // töldiriş uçun (qarang: openXizmatEditModal).
   const XIZMAT_SANA_INPUT_IDS = {
     ish_boshlagan_sana: 'xz_ish_boshlagan_sana',
     fuqaro_tugilgan_sana: 'xz_fuqaro_tugilgan_sana',
   };
 
-  // Tashkilot tanlangach, yordam turlari ro'yxati o'sha tashkilot
+  // Tashkilot tanlangaç, yordam turlari röyxati öşa tashkilot
   // vakolatiga qisqaradi. Mos tashkilot topilmasa (erkin matn yozilgan
-  // bo'lsa) barcha variantlar ko'rsatiladi — maydon baribir erkin matnli.
+  // bölsa) barça variantlar körsatiladi — maydon baribir erkin matnli.
   function yordamRoyxatiniYangilash(){
     const tashkilot = document.getElementById('xz_qabul_qiluvchi').value.trim();
     const datalist = document.getElementById('talabnomaYordamlari');
@@ -1063,8 +1083,8 @@
     });
 
     hint.textContent = mosKeldi
-      ? `Ushbu tashkilot uchun ${royxat.length} ta tavsiya (VM 539-son qarori)`
-      : "Tashkilotni ro'yxatdan tanlasangiz, tavsiyalar qisqaradi";
+      ? `Uşbu taşkilot uçun ${royxat.length} ta tavsiya (VM 539-son qarori)`
+      : "Taşkilotni röyxatdan tanlasangiz, tavsiyalar qisqaradi";
   }
 
   document.getElementById('xz_qabul_qiluvchi')
@@ -1091,7 +1111,7 @@
     const h = XIZMAT.find(x => x.id === id);
     if (!h) return;
     xizmatForm.action = h.edit_url;
-    document.getElementById('xizmatModalTitle').textContent = 'Xizmat hujjatini tahrirlash';
+    document.getElementById('xizmatModalTitle').textContent = 'Xizmat hujjatini tahrirlaş';
     resetXizmatForm();
     setSelectValue('xz_turi', h.turi);
     ['mahalla','xodim_fio','buzilish_sanasi','ish_vaqti',
@@ -1171,7 +1191,7 @@
     const checked = Array.from(document.querySelectorAll('input[name="rad_sabablari"]:checked')).map(el => el.value);
     document.getElementById('boshqaSababField').hidden = checked.indexOf(BOSHQA_KOD) === -1;
     // Rad holatida "mahalla yettiligi" tanlansa, xuddi tayinlangandagidek
-    // kollegal qaror raqami kerak bo'ladi (docx'da shu raqam bilan chiqadi).
+    // kollegal qaror raqami kerak böladi (docx'da şu raqam bilan çiqadi).
     if (document.getElementById('id_holat').value === 'rad') {
       document.getElementById('kollegalField').hidden = checked.indexOf(YETTILIK_KOD) === -1;
     }
@@ -1210,7 +1230,7 @@
 
   function openCreateModal(){
     resetForm();
-    document.getElementById('modalTitle').textContent = "Yangi ariza qo'shish";
+    document.getElementById('modalTitle').textContent = "Yangi ariza qöşiş";
     form.action = "{% url 'core:ariza_create' %}";
     openModal();
   }
@@ -1219,7 +1239,7 @@
     const ariza = ARIZALAR.find(a => a.id === id);
     if (!ariza) return;
     resetForm();
-    document.getElementById('modalTitle').textContent = "Arizani tahrirlash";
+    document.getElementById('modalTitle').textContent = "Arizani tahrirlaş";
     form.action = "/ariza/" + id + "/edit/";
 
     setSelectValue('id_kategoriya', ariza.kategoriya);

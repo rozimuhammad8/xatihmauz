@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Xatni brauzerda ko'rish (preview) uchun HTML abzatslar generatori.
-docx_generator.py dagi AYNAN o'sha matn yasovchi funksiyalar va konstantalar
-qayta ishlatiladi (car_segments, uy_segments, income_text, NIZOM/APPEAL/INTRO
-paragraflari, split_date va h.k.) — shu orqali .docx va sahifadagi ko'rinish
-har doim bir xil matnni ko'rsatishi kafolatlanadi.
+Xatni brauzerda köriş (preview) uçun HTML abzatslar generatori.
+docx_generator.py dagi AYNAN öşa matn yasovçi funksiyalar va konstantalar
+qayta işlatiladi (car_segments, uy_segments, income_text, NIZOM/APPEAL/INTRO
+paragraflari, split_date va h.k.) — şu orqali .docx va sahifadagi köriniş
+har doim bir xil matnni körsatişi kafolatlanadi.
 """
 from django.utils.html import escape
 
@@ -35,10 +35,10 @@ def rad_paragraphs(data):
         _p([(dg.INTRO_PARAGRAPH.replace("{tuman}", tuman), {})]),
         _p([
             ("Sizga ", {}), (data.get("mfyNomi", ""), {"bold": True}),
-            (" MFY mahallada kompleks xizmat ko'rsatuvchi xodim, O‘zbekiston Respublikasi "
-             "Prezidenti huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyati boshqarmasi "
+            (" MFY mahallada kompleks xizmat körsatuvçi xodim, Özbekiston Respublikasi "
+             "Prezidenti huzuridagi Ijtimoiy himoya milliy Agentligi Andijon viloyati boşqarmasi "
              f"{tuman} “Inson” ijtimoiy xizmatlar markazi faoliyati, hamda xizmat "
-             "turlarini yaqindan tanishtirildi.", {}),
+             "turlarini yaqindan taniştirildi.", {}),
         ]),
         _p(dg.NIZOM_FAMILY_REGISTRY_PARAGRAPH),
     ]
@@ -48,13 +48,13 @@ def rad_paragraphs(data):
     paras.append(_p([
         ("Nizom talabalariga asosan sizning ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" uchun berilgan ", {}),
+        (" uçun berilgan ", {}),
         (f"{ariza_year}-yil {ariza_day}-{ariza_month}", {"bold": True}),
         (" kungi arizangiz va unga ilova qilingan ma’lumotlari «Ijtimoiy himoya yagona reyestri» axborot tizimiga ", {}),
         (f"{data.get('arizaID', '')}-ID", {"bold": True}),
         (" raqam bilan kiritilgan va dastur tomonidan ", {}),
         (qayta, {}),
-        ("o'rganilganda quydagilar sababli rad etildi:", {}),
+        ("örganilganda quydagilar sababli rad etildi:", {}),
     ]))
 
     if rad.get("tizimSababi"):
@@ -64,13 +64,13 @@ def rad_paragraphs(data):
         ]))
     if rad.get("avtoRad"):
         paras.append(_p(
-            [("Sizning oilangiz foydalanuvida bo'lgan ", {})] + dg.car_segments(rad["avtoRad"]) +
+            [("Sizning oilangiz foydalanuvida bölgan ", {})] + dg.car_segments(rad["avtoRad"]) +
             [(" mavjudligi sababli", {})] + dg.rad_xulosa_segments(data) +
             [dg.asos_segment("(Asos: VM 35-son qarori 4-bob v-band.)")]
         ))
     if rad.get("uyRad"):
         paras.append(_p(
-            [(f"Sizning oilangiz nomiga rasmiylashtirilgan {len(rad['uyRad'])} ta ko'chmas mulk (", {})] +
+            [(f"Sizning oilangiz nomiga rasmiylaştirilgan {len(rad['uyRad'])} ta köçmas mulk (", {})] +
             dg.uy_segments(rad["uyRad"]) + [(") mavjudligi sababli", {})] +
             dg.rad_xulosa_segments(data) +
             [dg.asos_segment("(Asos: VM 35-son qarori 4-bob b-band.)")]
@@ -84,10 +84,10 @@ def rad_paragraphs(data):
         ]))
     if rad.get("norasmiyRad"):
         paras.append(_p([
-            ("O'rganish natijasida ", {}), ("“mahalla yettiligi”", {"bold": True}),
-            (" tomonidan o'tkazilgan so'rovnoma xulosasida ", {}),
+            ("Örganiş natijasida ", {}), ("“mahalla yettiligi”", {"bold": True}),
+            (" tomonidan ötkazilgan sörovnoma xulosasida ", {}),
             (rad.get("norasmiyTuri") or "", {"bold": True}),
-            (" bilan shug'ullanib norasmiy daromad manbaiyga ega "
+            (" bilan şuğullanib norasmiy daromad manbaiyga ega "
              "ekanligingiz “Ijtimoiy himoya yagona reyestri” axborot tizimiga kiritilganda "
              "minimal iste'mol xarajatlaridan yuqori daromadingiz mavjudligi sababli", {}),
         ] + dg.rad_xulosa_segments(data) + [
@@ -95,9 +95,9 @@ def rad_paragraphs(data):
         ]))
     if rad.get("uydaEmasRad"):
         paras.append(_p([(
-            "Ijtimoiy xodim tomonidan yashash sharoitini o'rganish maqsadida amalga oshirilgan "
-            "tashrif davomida sizni yashash manzilida mavjud bo'lmaganligi sababli ijtimoiy "
-            "holatini o'rganish imkoni bo'lmadi. Natijada murojaat bo'yicha zarur o'rganish "
+            "Ijtimoiy xodim tomonidan yaşaş şaroitini örganiş maqsadida amalga oşirilgan "
+            "taşrif davomida sizni yaşaş manzilida mavjud bölmaganligi sababli ijtimoiy "
+            "holatini örganiş imkoni bölmadi. Natijada murojaat böyiça zarur örganiş "
             "yakunlanmaganligi sababli", {})] + dg.rad_xulosa_segments(data)))
 
     paras.append(_p([(dg.APPEAL_PARAGRAPH, {})]))
@@ -105,7 +105,7 @@ def rad_paragraphs(data):
 
 
 def toxtatilgan_paragraphs(data):
-    """"To'lov to'xtatilgan" xati brauzer ko'rinishi — qarang:
+    """"Tölov töxtatilgan" xati brauzer körinişi — qarang:
     shablon_qurish.qur_toxtatilgan (docx bilan bir xil matn)."""
     rad = data.get("radSabablari") or {}
     tuman = data.get("tuman") or ""
@@ -117,11 +117,11 @@ def toxtatilgan_paragraphs(data):
     paras.append(_p([
         ("Nizom talabalariga asosan sizning ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" uchun berilgan ", {}),
+        (" uçun berilgan ", {}),
         (f"{ariza_year}-yil {ariza_day}-{ariza_month}", {"bold": True}),
         (" kungi arizangiz va unga ilova qilingan ma’lumotlari «Ijtimoiy himoya yagona reyestri» axborot tizimiga ", {}),
         (f"{data.get('arizaID', '')}-ID", {"bold": True}),
-        (" raqam bilan kiritilgan va dastur tomonidan qayta tekshirilganda quydagilar sababli to'lovingiz to'xtatildi:", {}),
+        (" raqam bilan kiritilgan va dastur tomonidan qayta tekşirilganda quydagilar sababli tölovingiz töxtatildi:", {}),
     ]))
     if rad.get("tizimSababi"):
         paras.append(_p([
@@ -149,20 +149,20 @@ def tasdiqlandi_paragraphs(data):
         (data.get("fio", ""), {"bold": True}), (" sizning ", {}),
         (f"{ariza_year}-yil {ariza_day}-{ariza_month}", {"bold": True}), (" kunidan ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" tayinlash bo'yicha yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
+        (" tayinlaş böyiça yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
         (f"{data.get('arizaID', '')}-ID", {"bold": True}), (" raqam bilan kiritilgan va dastur tomonidan ", {}),
-        (qayta, {}), ("o'rganilganda ", {}),
+        (qayta, {}), ("örganilganda ", {}),
         (f"{davr_oy}", {"bold": True}), (" oyidan ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" tayinlangan hamda Kambag'al oila toifasiga kiritilgan.", {}),
+        (" tayinlangan hamda Kambağal oila toifasiga kiritilgan.", {}),
     ]))
 
     if tasdiq.get("tolovSum") or tasdiq.get("kartaRaqami"):
-        davr_tolov = f"{tolov_year}-yil {tolov_month} oyi" if tolov_month else (f"{davr_oy} oyi" if davr_oy else "tegishli davr")
+        davr_tolov = f"{tolov_year}-yil {tolov_month} oyi" if tolov_month else (f"{davr_oy} oyi" if davr_oy else "tegişli davr")
         paras.append(_p([
-            ("Sizga ", {}), (davr_tolov, {}), (" uchun ", {}),
+            ("Sizga ", {}), (davr_tolov, {}), (" uçun ", {}),
             (tasdiq.get("kartaRaqami", ""), {}), (" karta raqamiga ", {}),
-            (f"{dg.format_money(tasdiq.get('tolovSum'))}", {}), (" so'm to'lab berilganligini ma’lum qilamiz.", {}),
+            (f"{dg.format_money(tasdiq.get('tolovSum'))}", {}), (" söm tölab berilganligini ma’lum qilamiz.", {}),
         ]))
 
     paras.append(_p(dg.BANK_PARAGRAPH_SEGMENTS))
@@ -181,10 +181,10 @@ def tayinlandi_paragraphs(data):
         (data.get("fio", ""), {"bold": True}), (" sizning ", {}),
         (f"{ariza_year}-yil {ariza_day}-{ariza_month}", {"bold": True}), (" kuni yuborgan ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" tayinlash bo'yicha yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
+        (" tayinlaş böyiça yuborgan arizangiz «Ijtimoiy himoya yagona reestri» axborot tizimiga ", {}),
         (f"{data.get('arizaID', '')}-ID", {"bold": True}), (" raqam bilan kiritilgan va ", {}),
         (data.get("arizaMaqsadi", ""), {"bold": True}),
-        (" tayinlangan hamda Kambag'al oila toifasiga kiritilgan.", {}),
+        (" tayinlangan hamda Kambağal oila toifasiga kiritilgan.", {}),
     ]))
     if data.get("tayinlashQoshimcha"):
         paras.append(_p([(data.get("tayinlashQoshimcha"), {})]))
@@ -197,17 +197,17 @@ def muddat_paragraphs(data):
     tuman = data.get("tuman") or ""
     paras = [
         _p([
-            ("O‘zbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi "
+            ("Özbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi "
              f"Andijon viloyati {tuman} “Inson” ijtimoiy xizmatlar markazi ", {}),
             (data.get("murojaatRaqami", ""), {"bold": True}),
             (f"-raqamli murojaatingiz yuzasidan {tuman} “Inson” ijtimoiy xizmatlar "
              "markazi quyidagilar ma’lum qilinadi.", {}),
         ]),
         _p([(
-            "Mazkur murojaatingiz bo‘yicha qo‘shimcha o‘rganish talab etilayotganligi "
-            "sababli, O‘zbekiston Respublikasi “Jismoniy va yuridik shaxslarning murojaatlari "
-            "to‘g‘risida”gi O‘RQ-445-son Qonunning 28-moddasiga muvofiq murojaatni "
-            "ko‘rib chiqish muddati uzaytirilganligini bildiramiz.", {})]),
+            "Mazkur murojaatingiz böyiça qöşimça örganiş talab etilayotganligi "
+            "sababli, Özbekiston Respublikasi “Jismoniy va yuridik şaxslarning murojaatlari "
+            "töğrisida”gi ÖRQ-445-son Qonunning 28-moddasiga muvofiq murojaatni "
+            "körib çiqiş muddati uzaytirilganligini bildiramiz.", {})]),
     ]
     if data.get("qoshimchaMalumot"):
         paras.append(_p([(data.get("qoshimchaMalumot"), {})]))
@@ -223,9 +223,9 @@ def ariza_kiritilgan_paragraphs(data):
     paras.append(_p([
         ("Yuqoridagi qaror talablariga asosan, Sizning ", {}),
         (f"{ariza_year}-yil {ariza_day}-{ariza_month} kuni", {"bold": True}), (" ", {}),
-        (f"{data.get('arizaMaqsadi', '')} olish uchun topshirgan arizangiz belgilangan tartibda ", {}),
+        (f"{data.get('arizaMaqsadi', '')} oliş uçun topşirgan arizangiz belgilangan tartibda ", {}),
         ("“Ijtimoiy himoya yagona reyestri” ", {"bold": True}), ("AT dasturida ", {}),
-        (f"ID-{data.get('arizaID', '')}", {"bold": True}), (" bilan ro‘yxatga olinganligini ma’lum qilamiz.", {}),
+        (f"ID-{data.get('arizaID', '')}", {"bold": True}), (" bilan röyxatga olinganligini ma’lum qilamiz.", {}),
     ]))
     paras.append(_p([(dg.SHIKOYAT_APPEAL_PARAGRAPH, {})]))
     return paras
@@ -264,10 +264,10 @@ PARAGRAPH_BUILDERS = {
     "arizaKiritilmagan": ariza_kiritilmagan_paragraphs,
 }
 
-# Barcha shablonlarda imzo bloki bor (Shablons/reeystr/*.docx dagi
+# Barça şablonlarda imzo bloki bor (Shablons/reeystr/*.docx dagi
 # {tashkilot_nomi}/{rahbar}/{ijrochi} placeholderlari — .docx eksportida bu
-# har doim to'ldiriladi, shuning uchun preview ham hech qaysi shablonda
-# uni yashirmasligi kerak).
+# har doim töldiriladi, şuning uçun preview ham heç qaysi şablonda
+# uni yaşirmasligi kerak).
 TEMPLATES_WITH_SIGNATURE = {
     "rad", "toxtatilgan", "tasdiqlandi", "tayinlandi", "muddat", "martalikYordam", "arizaKiritilmagan", "arizaKiritilgan",
 }
@@ -281,16 +281,16 @@ def build_preview(data):
     fio = data.get("fio") or ""
     pochta_html = _p([
         (tuman, {"bold": True}), (", ", {"bold": True}), (mfy, {"bold": True}), (" MFY, ", {"bold": True}),
-        (street, {"bold": True}), (" ko'chasida yashovchi fuqaro ", {"bold": True}),
+        (street, {"bold": True}), (" köçasida yaşovçi fuqaro ", {"bold": True}),
         (fio, {"bold": True}), ("ga", {"bold": True}),
     ])
 
     year, day, month = dg.split_date(data.get("murojaatVaqti"))
     murojaat_html = _p([
         ("Sizning ", {"italic": True}), (data.get("murojaatfrom", ""), {"italic": True}),
-        (" orqali yo'llagan ", {"italic": True}), (f"{year}-yil {day}-{month}", {"italic": True}),
+        (" orqali yöllagan ", {"italic": True}), (f"{year}-yil {day}-{month}", {"italic": True}),
         ("dagi ", {"italic": True}), (data.get("murojaatRaqami", ""), {"italic": True}),
-        (" raqamli murojaatingiz bo'yicha", {"italic": True}),
+        (" raqamli murojaatingiz böyiça", {"italic": True}),
     ])
 
     template = data.get("template", "rad")
