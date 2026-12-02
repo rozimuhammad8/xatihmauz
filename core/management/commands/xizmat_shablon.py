@@ -115,7 +115,7 @@ class Command(BaseCommand):
                     raise CommandError(
                         f"{manba_nomi}: \"{eski[:45]}...\" {topildi} marta topildi, "
                         f"{kutilgan} kutilgan edi. Namuna özgarganmi? "
-                        "KOÇIRIŞLAR röyxatini yangilang."
+                        "KOCHIRISHLAR röyxatini yangilang."
                     )
 
             shutil.copyfile(manba, natija)
