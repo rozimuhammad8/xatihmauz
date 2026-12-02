@@ -1,19 +1,19 @@
-// REG_HOST/API_BASE — haqiqiy tizim (sr.ihma.uz), faqat o'qish uchun.
-// Reestr tizimi (o'zimizning Django ilovamiz) manzili har doim shu — endi
-// sozlanmaydi (avval popup orqali o'zgartirish mumkin edi, lekin bu ikki
+// REG_HOST/API_BASE — haqiqiy tizim (sr.ihma.uz), faqat öqiş uçun.
+// Reestr tizimi (özimizning Django ilovamiz) manzili har doim şu — endi
+// sozlanmaydi (avval popup orqali özgartiriş mumkin edi, lekin bu ikki
 // faylda ikkita mustaqil DEFAULT_LETTER_HOST doimiysi orqali amalga
-// oshirilgan edi va ular mos kelmay qolgan holat haqiqiy xatoga sabab
-// bo'lgan — shuning uchun endi bitta qattiq yozilgan manzil ishlatiladi).
+// oşirilgan edi va ular mos kelmay qolgan holat haqiqiy xatoga sabab
+// bölgan — şuning uçun endi bitta qattiq yozilgan manzil işlatiladi).
 const LETTER_HOST = "https://xatihmauz.pythonanywhere.com";
 const REG_HOST = "https://sr.ihma.uz";
 
-// Xat yaratish sahifasi "/reestr/create/" (Django URL tuzilishi:
-// config/urls.py -> "reestr/" -> reestr/urls.py -> "create/"). Sahifaga kirish
-// login talab qiladi (reestr_talab) — foydalanuvchi allaqachon shu saytga
-// tizimga kirgan bo'lishi kerak (xuddi sr.ihma.uz'da bo'lgani kabi).
+// Xat yaratiş sahifasi "/reestr/create/" (Django URL tuzilişi:
+// config/urls.py -> "reestr/" -> reestr/urls.py -> "create/"). Sahifaga kiriş
+// login talab qiladi (reestr_talab) — foydalanuvçi allaqaçon şu saytga
+// tizimga kirgan bölişi kerak (xuddi sr.ihma.uz'da bölgani kabi).
 const LETTER_CREATE_PATH = "/reestr/create";
 
-// Django login sahifasi — bu yerga tushib qolsak, xodim tizimga kirmagan.
+// Django login sahifasi — bu yerga tuşib qolsak, xodim tizimga kirmagan.
 const LETTER_LOGIN_PATH = "/login";
 
 const LETTER_ORIGIN_URL = new URL(LETTER_HOST);
@@ -27,8 +27,8 @@ const REG_ORIGIN_URL = new URL(REG_HOST);
 const REG_ORIGIN = { hostname: REG_ORIGIN_URL.hostname, port: REG_ORIGIN_URL.port };
 const API_BASE = `${REG_HOST}/api`;
 
-// sr.ihma.uz javob bermay qolsa, kengaytma cheksiz kutib qolmasligi kerak —
-// har bir so'rov shu muddatdan keyin bekor qilinadi.
+// sr.ihma.uz javob bermay qolsa, kengaytma çeksiz kutib qolmasligi kerak —
+// har bir sörov şu muddatdan keyin bekor qilinadi.
 const API_TIMEOUT_MS = 20000;
 
 function waitForTabComplete(tabId, timeoutMs = 20000) {
@@ -97,12 +97,12 @@ function parseRegistrationId(url) {
   try {
     const u = new URL(url);
     if (u.hostname !== REG_ORIGIN.hostname || u.port !== REG_ORIGIN.port) return null;
-    // Qat'iy "yo'l ANIQ /applications/<raqam> bilan tugashi kerak" (oldingi
-    // $ bilan tugaydigan qoida) endi ishlatilmaydi — sr.ihma.uz manzil
-    // oxiriga qo'shimcha bo'lim/parametr qo'shsa (masalan
-    // "/applications/123/baholash" yoki "/applications/123?tab=...") ham
-    // ID baribir topilishi uchun faqat BOSHLANISHI shu shablonga mos
-    // kelishi talab qilinadi.
+    // Qat'iy "yöl ANIQ /applications/<raqam> bilan tugaşi kerak" (oldingi
+    // $ bilan tugaydigan qoida) endi işlatilmaydi — sr.ihma.uz manzil
+    // oxiriga qöşimça bölim/parametr qöşsa (masalan
+    // "/applications/123/baholaş" yoki "/applications/123?tab=...") ham
+    // ID baribir topilişi uçun faqat BOŞLANIŞI şu shablonga mos
+    // kelişi talab qilinadi.
     const m = u.pathname.match(/^\/applications\/(\d+)(?:\/|$)/);
     return m ? m[1] : null;
   } catch {
@@ -136,34 +136,34 @@ async function findOpenRegistrationApplicationId() {
 // chrome.cookies API can read it directly, from the background service
 // worker, without needing any tab open at all.
 //
-// ihma.uz'da bir nechta sub-domen bor (sr.ihma.uz, imp.ihma.uz, ins.sr.ihma.uz
-// va boshqalar), har biri o'zining "Authorization" nomli cookie'sini
-// o'rnatishi mumkin. Agar ulardan biri cookie'sini butun ".ihma.uz"
-// domeniga (sub-domenidan mustaqil) o'rnatgan bo'lsa, u sr.ihma.uz'ga
-// so'rov yuborilganda ham qo'shilib ketishi mumkin edi. Shuning uchun
-// olingan cookie'ning domeni ANIQ "sr.ihma.uz" ekanligi tekshiriladi —
-// boshqacha bo'lsa, tokendan foydalanish o'rniga aniq xato ko'rsatiladi
+// ihma.uz'da bir neçta sub-domen bor (sr.ihma.uz, imp.ihma.uz, ins.sr.ihma.uz
+// va boşqalar), har biri özining "Authorization" nomli cookie'sini
+// örnatişi mumkin. Agar ulardan biri cookie'sini butun ".ihma.uz"
+// domeniga (sub-domenidan mustaqil) örnatgan bölsa, u sr.ihma.uz'ga
+// sörov yuborilganda ham qöşilib ketişi mumkin edi. Şuning uçun
+// olingan cookie'ning domeni ANIQ "sr.ihma.uz" ekanligi tekşiriladi —
+// boşqaça bölsa, tokendan foydalaniş örniga aniq xato körsatiladi
 // (chrome.cookies.getAll() bu Chrome versiyasida url-filter bilan doim
-// bo'sh natija qaytargani uchun ishlatilmadi — get() esa ishonchli ishlaydi,
-// faqat domenni qo'lda tasdiqlash kerak).
-// Ba'zan (masalan bir nechta Set-Cookie javobi ustma-ust tushganda yoki
-// brauzer/proksi o'ziga xos holatida) cookie qiymati IKKITA token
-// birlashgan holda kelishi mumkin — masalan bo'sh joy, ";" yoki boshqa
-// ajratuvchi bilan qo'shilib ketgan. Haqiqiy JWT har doim uchta nuqta bilan
-// ajratilgan segmentdan iborat (header.payload.signature) — shu shaklga
+// böş natija qaytargani uçun işlatilmadi — get() esa işonçli işlaydi,
+// faqat domenni qölda tasdiqlaş kerak).
+// Ba'zan (masalan bir neçta Set-Cookie javobi ustma-ust tuşganda yoki
+// brauzer/proksi öziga xos holatida) cookie qiymati IKKITA token
+// birlaşgan holda kelişi mumkin — masalan böş joy, ";" yoki boshqa
+// ajratuvçi bilan qöşilib ketgan. Haqiqiy JWT har doim uçta nuqta bilan
+// ajratilgan segmentdan iborat (header.payload.signature) — şu şaklga
 // mos keladigan segmentlar orasidan ENG QISQASI (ya'ni haqiqiy, bitta
-// to'liq token) tanlanadi.
+// töliq token) tanlanadi.
 function extractJwtCandidates(rawValue) {
   const parts = String(rawValue || "").split(/[\s;,]+/).filter(Boolean);
   const jwtLike = parts.filter((c) => c.split(".").length === 3);
   return jwtLike.length ? jwtLike : [String(rawValue || "")];
 }
 
-// Token haqiqatan ishlaydimi — engil, autentifikatsiya talab qiladigan
-// so'rov (GetProfileData) bilan tekshiriladi. Uzunlikka qarab taxmin
-// QILINMAYDI (qaysi biri "to'g'ri" ekanini oldindan bilib bo'lmaydi —
-// ba'zan qisqasi, ba'zan uzunrog'i haqiqiy token bo'lishi mumkin), faqat
-// haqiqatan ishlashiga qarab tanlanadi.
+// Token haqiqatan işlaydimi — engil, autentifikatsiya talab qiladigan
+// sörov (GetProfileData) bilan tekşiriladi. Uzunlikka qarab taxmin
+// QILINMAYDI (qaysi biri "töğri" ekanini oldindan bilib bölmaydi —
+// ba'zan qisqasi, ba'zan uzunroği haqiqiy token bölişi mumkin), faqat
+// haqiqatan işlaşiga qarab tanlanadi.
 async function tokenIshlaydimi(token) {
   try {
     const res = await fetch(`${API_BASE}/User/GetProfileData`, {
@@ -175,23 +175,23 @@ async function tokenIshlaydimi(token) {
   }
 }
 
-// ihma.uz'da BIR VAQTNING O'ZIDA ikkita "Authorization" cookie turishi
+// ihma.uz'da BIR VAQTNING ÖZIDA ikkita "Authorization" cookie turişi
 // mumkin ekanligi aniqlandi (DevTools orqali tasdiqlangan): biri aynan
-// sr.ihma.uz'ga (host-only, tor), ikkinchisi butun ".ihma.uz"ga (keng,
-// boshqa subdomen — masalan ins.sr.ihma.uz — ham o'rnatgan/yangilagan
-// bo'lishi mumkin). `chrome.cookies.get()` ikkalasidan FAQAT bittasini
-// qaytaradi va qaysi birini tanlashi kafolatlanmagan — shuning uchun
-// `getAll()` bilan HAMMASI olinadi va orasidan eng tor ko'lamlisi
-// (host-only, aynan sr.ihma.uz) qo'lda tanlanadi.
+// sr.ihma.uz'ga (host-only, tor), ikkinçisi butun ".ihma.uz"ga (keng,
+// boshqa subdomen — masalan ins.sr.ihma.uz — ham örnatgan/yangilagan
+// bölişi mumkin). `chrome.cookies.get()` ikkalasidan FAQAT bittasini
+// qaytaradi va qaysi birini tanlaşi kafolatlanmagan — şuning uçun
+// `getAll()` bilan HAMMASI olinadi va orasidan eng tor kölamlisi
+// (host-only, aynan sr.ihma.uz) qölda tanlanadi.
 function eng_mos_cookieni_tanlash(cookies) {
   const nomzodlar = cookies.filter((c) => {
     const domen = c.domain.replace(/^\./, "");
     return REG_ORIGIN.hostname === domen || REG_ORIGIN.hostname.endsWith("." + domen);
   });
   if (!nomzodlar.length) return null;
-  // Ball: host-only + aynan sr.ihma.uz ikkalasi ham bo'lsa eng yuqori ball —
-  // shunday cookie faqat sr.ihma.uz'ning o'zi tomonidan o'rnatilgan bo'lishi
-  // MUMKIN (RFC 6265 — boshqa host buni soxtalashtira olmaydi).
+  // Ball: host-only + aynan sr.ihma.uz ikkalasi ham bölsa eng yuqori ball —
+  // şunday cookie faqat sr.ihma.uz'ning özi tomonidan örnatilgan bölişi
+  // MUMKIN (RFC 6265 — boshqa host buni soxtalaştira olmaydi).
   nomzodlar.sort((a, b) => {
     const ball = (c) =>
       (c.hostOnly ? 2 : 0) + (c.domain.replace(/^\./, "") === REG_ORIGIN.hostname ? 1 : 0);
@@ -201,11 +201,11 @@ function eng_mos_cookieni_tanlash(cookies) {
 }
 
 async function getAuthTokenFromCookie() {
-  // `getAll({url})` ba'zi Chrome versiyalarida doim bo'sh natija qaytargani
-  // uchun (avval sinab ko'rilgan), faqat `name` bo'yicha so'raladi va mos
-  // domenlar o'zimiz tomonidan filtrlanadi. Agar bu ham bo'sh qaytsa (eski
+  // `getAll({url})` ba'zi Chrome versiyalarida doim böş natija qaytargani
+  // uçun (avval sinab körilgan), faqat `name` böyiça söraladi va mos
+  // domenlar özimiz tomonidan filtrlanadi. Agar bu ham böş qaytsa (eski
   // muammo takrorlansa), yagona natija beradigan `get()`ga qaytiladi —
-  // kengaytma shu holatda ham butunlay ishlamay qolmasligi uchun.
+  // kengaytma şu holatda ham butunlay işlamay qolmasligi uçun.
   let cookie = null;
   try {
     const hammasi = await chrome.cookies.getAll({ name: "Authorization" });
@@ -226,7 +226,7 @@ async function getAuthTokenFromCookie() {
   if (cookieDomeni !== REG_ORIGIN.hostname && !cookie.hostOnly) {
     // Faqat sr.ihma.uz'ga xos, host-only cookie topilmadi — qolgani
     // (masalan ".ihma.uz" darajasidagi umumiy cookie) boshqa subdomenga
-    // tegishli bo'lishi mumkin, token noto'g'ri bo'lib chiqishi mumkin.
+    // tegişli bölişi mumkin, token notöğri bölib çiqişi mumkin.
     throw new Error(
       `Faqat sr.ihma.uz'ga xos sessiya topilmadi (mavjud cookie domeni: ` +
       `${cookie.domain}) — token ihma.uz'ning boşqa sahifasi (masalan ` +
@@ -241,16 +241,16 @@ async function getAuthTokenFromCookie() {
     return candidates[0];
   }
 
-  // Cookie qiymatida bir nechta (JWT shaklidagi) nomzod bor — har birini
-  // navbati bilan HAQIQIY so'rov bilan sinab, ishlaydiganini tanlaymiz.
+  // Cookie qiymatida bir neçta (JWT şaklidagi) nomzod bor — har birini
+  // navbati bilan HAQIQIY sörov bilan sinab, işlaydiganini tanlaymiz.
   for (const candidate of candidates) {
     if (await tokenIshlaydimi(candidate)) {
       return candidate;
     }
   }
-  // Hech biri tasdiqlanmasa ham birinchisini qaytaramiz — keyingi haqiqiy
-  // so'rov baribir aniq ("sessiya tugagan") xato bilan muvaffaqiyatsiz
-  // tugaydi, bu yerda jim qolish noto'g'ri bo'lardi.
+  // Heç biri tasdiqlanmasa ham birinçisini qaytaramiz — keyingi haqiqiy
+  // sörov baribir aniq ("sessiya tugagan") xato bilan muvaffaqiyatsiz
+  // tugaydi, bu yerda jim qoliş notöğri bölardi.
   return candidates[0];
 }
 
@@ -279,9 +279,9 @@ function findOrOpenLetterTab() {
   }, `${LETTER_HOST}${LETTER_CREATE_PATH}/`);
 }
 
-// Tab yuklangach, haqiqatan xat formasida turibmizmi? Django login talab
-// qilsa, /login/ ga yo'naltiradi — bunda "shablon kartasi topilmadi" degan
-// chalg'ituvchi xato o'rniga aniq sabab aytiladi.
+// Tab yuklangaç, haqiqatan xat formasida turibmizmi? Django login talab
+// qilsa, /login/ ga yönaltiradi — bunda "shablon kartasi topilmadi" degan
+// çalğituvçi xato örniga aniq sabab aytiladi.
 async function ensureLetterPageReady(tabId) {
   const tab = await chrome.tabs.get(tabId);
   let path = "";
@@ -318,7 +318,7 @@ function normalizeDateForInput(value) {
 }
 
 // ============================================================
-// AUTOFILL (Django xat formasini to'ldirish, /reestr/create/)
+// AUTOFILL (Django xat formasini töldiriş, /reestr/create/)
 // Runs inside the target page. Must be self-contained apart from the
 // `payload` argument.
 // ============================================================
@@ -350,8 +350,8 @@ function fillLetterForm(payload) {
     }
   }
 
-  // "Rad etish" — tizim o'zi hisoblab bergan xulosa matni (mavjud bo'lsa)
-  // avtomatik qo'yiladi va "Tizim tomonidan aniqlangan sabab" katakchasi
+  // "Rad etiş" — tizim özi hisoblab bergan xulosa matni (mavjud bölsa)
+  // avtomatik qöyiladi va "Tizim tomonidan aniqlangan sabab" katakçasi
   // avtomatik belgilanadi (qarang: runRadFill).
   if (payload.radTizimSababi !== undefined) {
     if (payload.radTizimSababi) {
@@ -364,16 +364,16 @@ function fillLetterForm(payload) {
     filled.radTizimSababi = setVal("radTizimSababiMatni", payload.radTizimSababi);
   }
 
-  // Avtomobil va ko'chmas mulk — sr.ihma.uz API'si (Eligibility/GetBySummary
-  // -> members[].vehicles[]/properties[]) bularni TO'LIQ strukturaviy
-  // ko'rinishda beradi (yil/rusum/davlat raqami, manzil/kadastr raqami),
-  // shuning uchun avval o'ylanganidek qo'lda emas, to'g'ridan-to'g'ri
-  // avtomatik to'ldiriladi. create.html'dagi butun skript IIFE ichiga
-  // o'ralgan bo'lgani uchun addAvtoRad()/addUyRad() haqiqiy global EMAS —
-  // shuning uchun create.html ularni ataylab window.__ihmaFillAvtoRad /
-  // window.__ihmaFillUyRad orqali tashqariga chiqarib qo'ygan, shular
-  // ishlatiladi (shunda dinamik guruh UI'si ham, xodim qo'lda
-  // qo'shganidek, to'g'ri shaklda chiqadi).
+  // Avtomobil va köçmas mulk — sr.ihma.uz API'si (Eligibility/GetBySummary
+  // -> members[].vehicles[]/properties[]) bularni TÖLIQ strukturaviy
+  // körinişda beradi (yil/rusum/davlat raqami, manzil/kadastr raqami),
+  // şuning uçun avval öylanganidek qölda emas, töğridan-töğri
+  // avtomatik töldiriladi. create.html'dagi butun skript IIFE içiga
+  // öralgan bölgani uçun addAvtoRad()/addUyRad() haqiqiy global EMAS —
+  // şuning uçun create.html ularni ataylab window.__ihmaFillAvtoRad /
+  // window.__ihmaFillUyRad orqali taşqariga çiqarib qöygan, şular
+  // işlatiladi (şunda dinamik guruh UI'si ham, xodim qölda
+  // qöşganidek, töğri şaklda çiqadi).
   if (Array.isArray(payload.avtoRad) && payload.avtoRad.length) {
     if (typeof window.__ihmaFillAvtoRad === "function") {
       window.__ihmaFillAvtoRad(payload.avtoRad);
@@ -400,13 +400,13 @@ function fillLetterForm(payload) {
     }
   }
 
-  // "To'lov to'xtatilgan" — bitta tayyor sabab matni (tizim o'zi hisoblab
-  // bergan xulosa) erkin matn maydoniga qo'yiladi (qarang: runToxtatilganFill).
+  // "Tölov töxtatilgan" — bitta tayyor sabab matni (tizim özi hisoblab
+  // bergan xulosa) erkin matn maydoniga qöyiladi (qarang: runToxtatilganFill).
   if (payload.tizimSababi !== undefined) {
     filled.tizimSababi = setVal("tizimSababiMatni", payload.tizimSababi);
   }
 
-  // "Tasdiqlash" — to'lov ma'lumotlari (qarang: runTasdiqlandiFill).
+  // "Tasdiqlaş" — tölov ma'lumotlari (qarang: runTasdiqlandiFill).
   filled.tasdiqSanasi = setVal("tasdiqSanasi", payload.tasdiqSanasi);
   filled.tolovSanasi = setVal("tolovSanasi", payload.tolovSanasi);
   filled.tolovSum = setVal("tolovSum", payload.tolovSum);
@@ -430,7 +430,7 @@ async function fillLetterCommonFields(letterTabId, letterPayload) {
 // ============================================================
 async function apiFetch(url, token, { method = "GET", body } = {}) {
   // AbortController'siz javob bermayotgan server kengaytmani muzlatib
-  // qo'yardi: badge "..." da qotib qolar, foydalanuvchi nima bo'layotganini
+  // qöyardi: badge "..." da qotib qolar, foydalanuvçi nima bölayotganini
   // bilmasdi.
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
@@ -459,12 +459,12 @@ async function apiFetch(url, token, { method = "GET", body } = {}) {
   }
 
   // 401 va 403 ikki xil sabab: 401 — token haqiqatan yaroqsiz/eskirgan
-  // (qaytadan kirish kerak). 403 — token yaroqli, lekin shu hisobda o'sha
-  // amal (masalan "Moslik baholash" bo'limini ko'rish) uchun ruxsat yo'q —
+  // (qaytadan kiriş kerak). 403 — token yaroqli, lekin şu hisobda öşa
+  // amal (masalan "Moslik baholaş" bölimini köriş) uçun ruxsat yöq —
   // bu sessiya emas, balki ROL/RUXSAT masalasi (sr.ihma.uz'da
-  // administratorga murojaat qilish kerak). Ikkalasini bitta "sessiya
-  // tugagan" deb ko'rsatish chalg'ituvchi edi — xodim hali tizimga kirgan
-  // bo'lsa ham shu xabarni ko'rib chalkashib qolgan holat aynan shu edi.
+  // administratorga murojaat qiliş kerak). Ikkalasini bitta "sessiya
+  // tugagan" deb körsatiş çalğituvçi edi — xodim hali tizimga kirgan
+  // bölsa ham şu xabarni körib çalkaşib qolgan holat aynan şu edi.
   if (res.status === 401) {
     throw new Error(
       "sr.ihma.uz sessiyasi tugagan. Öşa sahifada qaytadan tizimga kiring."
@@ -489,10 +489,10 @@ async function apiFetch(url, token, { method = "GET", body } = {}) {
   }
 }
 
-// Uchala "oddiy" shablon (Tasdiqlash/Tayinlash/Ariza kiritilgan) ham faqat
+// Uçala "oddiy" shablon (Tasdiqlaş/Tayinlaş/Ariza kiritilgan) ham faqat
 // "Asosiy ma'lumotlar" (Ariza raqami/maqsadi/sanasi) talab qiladi —
-// Application/Get javobi buni to'g'ridan-to'g'ri beradi, alohida
-// dastur/nom qidiruvi kerak emas (eski tizimda SocialProgramme ro'yxatidan
+// Application/Get javobi buni töğridan-töğri beradi, alohida
+// dastur/nom qidiruvi kerak emas (eski tizimda SocialProgramme röyxatidan
 // programmeId orqali qidirilardi).
 function commonLetterPayload(registration) {
   return {
@@ -508,9 +508,9 @@ async function runCommonFieldsFill(template, letterTabId, registration) {
   return { template, payload, fillReport };
 }
 
-// Joriy (isCurrent) baholash xulosasini (Eligibility/GetBySummary) o'qiydi —
-// "rad" va "toxtatilgan" ikkalasi ham shu manbadan foydalanadi, faqat undan
-// olingan ma'lumotni har biri boshqacha ishlatadi (pastga qarang).
+// Joriy (isCurrent) baholaş xulosasini (Eligibility/GetBySummary) öqiydi —
+// "rad" va "toxtatilgan" ikkalasi ham şu manbadan foydalanadi, faqat undan
+// olingan ma'lumotni har biri boşqaça işlatadi (pastga qarang).
 async function fetchCurrentSummary(id, token) {
   const revisions = await apiFetch(
     `${API_BASE}/Eligibility/GetRevisionsByApplication?applicationId=${encodeURIComponent(id)}`,
@@ -524,15 +524,15 @@ async function fetchCurrentSummary(id, token) {
   );
 }
 
-// summary.members[].vehicles[]/properties[] — sr.ihma.uz bularni TO'LIQ
-// strukturaviy ko'rinishda beradi (yil/rusum/davlat raqami, manzil/kadastr
-// raqami), shuning uchun avval o'ylanganidek qo'lda emas, to'g'ridan-to'g'ri
+// summary.members[].vehicles[]/properties[] — sr.ihma.uz bularni TÖLIQ
+// strukturaviy körinişda beradi (yil/rusum/davlat raqami, manzil/kadastr
+// raqami), şuning uçun avval öylanganidek qölda emas, töğridan-töğri
 // olib, Django formasidagi avtoRad/uyRad dinamik guruhlariga aylantiriladi.
-// Mulk "isResidential: false" bo'lsa — bu Nizomning 33-band "b" qismidagi
-// ALOHIDA asos ("daromad olib keluvchi ... noturar joylar"), oddiy
-// ko'chmas mulkdan farqli — shuning uchun manzilga "(noturar joy)" deb
-// aniq belgilab qo'yiladi (joriy forma tuzilishida alohida maydon yo'q,
-// lekin matnda farq yo'qolib ketmasligi kerak).
+// Mulk "isResidential: false" bölsa — bu Nizomning 33-band "b" qismidagi
+// ALOHIDA asos ("daromad olib keluvçi ... noturar joylar"), oddiy
+// köçmas mulkdan farqli — şuning uçun manzilga "(noturar joy)" deb
+// aniq belgilab qöyiladi (joriy forma tuzilişida alohida maydon yöq,
+// lekin matnda farq yöqolib ketmasligi kerak).
 function extractAvtoUy(summary) {
   const avtoRad = [];
   const uyRad = [];
@@ -561,7 +561,7 @@ function extractAvtoUy(summary) {
   return { avtoRad, uyRad };
 }
 
-// "2026-07-01".."2026-09-30" -> "Iyul-Sentyabr, 2026" (bir oy bo'lsa "Iyul, 2026").
+// "2026-07-01".."2026-09-30" -> "Iyul-Sentyabr, 2026" (bir oy bölsa "Iyul, 2026").
 function davrMatni(incomeWindow) {
   const m1 = String((incomeWindow && incomeWindow.start) || "").match(/^(\d{4})-(\d{2})/);
   const m2 = String((incomeWindow && incomeWindow.end) || "").match(/^(\d{4})-(\d{2})/);
@@ -576,13 +576,13 @@ function davrMatni(incomeWindow) {
 }
 
 // Har bir oila a'zosining 0 dan katta daromad manbalari (income.items[]) —
-// rasmiy ish haqi, pensiya, yakka tartibdagi tadbirkor daromadi, shartli
-// hisoblangan (normativ) daromadlar va h.k. Tizimdagi summa BARCHA davr
-// (incomeWindow, odatda 3 oy) bo'yicha jami; Nizomning 18-bandiga ko'ra
-// hisob o'rtacha OYLIK bo'yicha yuritilgani uchun summa oylar soniga
-// bo'linadi (tekshirildi: jami/oila a'zolari/3 = perCapitaIncome).
+// rasmiy iş haqi, pensiya, yakka tartibdagi tadbirkor daromadi, şartli
+// hisoblangan (normativ) daromadlar va h.k. Tizimdagi summa BARÇA davr
+// (incomeWindow, odatda 3 oy) böyiça jami; Nizomning 18-bandiga köra
+// hisob örtaça OYLIK böyiça yuritilgani uçun summa oylar soniga
+// bölinadi (tekşirildi: jami/oila a'zolari/3 = perCapitaIncome).
 // Tizim daromad manbaining tashkilot nomini bermaydi (faqat tur va summa),
-// shuning uchun "tashkilot" bo'sh qoldiriladi va "turi" ishlatiladi.
+// şuning uçun "tashkilot" böş qoldiriladi va "turi" işlatiladi.
 function extractRasmiyDaromad(summary) {
   const out = [];
   const months = (summary && summary.assessment && summary.assessment.incomeWindow
@@ -609,15 +609,15 @@ function failedCheckCodes(summary) {
   return new Set(checks.filter((c) => c.passed === false).map((c) => c.code));
 }
 
-// "Rad etish" — tizim o'zi hisoblab bergan umumiy xulosa matni avtomatik
-// qo'yiladi, avtomobil/ko'chmas mulk esa sr.ihma.uz'dagi haqiqiy
-// (members[].vehicles[]/properties[]) ma'lumotlar asosida to'liq
-// avtomatik to'ldiriladi (qarang: extractAvtoUy). Rasmiy/norasmiy
-// daromad ("rasmiyRad"/"norasmiyRad") — tizim API'sida bu ikkisi uchun
+// "Rad etiş" — tizim özi hisoblab bergan umumiy xulosa matni avtomatik
+// qöyiladi, avtomobil/köçmas mulk esa sr.ihma.uz'dagi haqiqiy
+// (members[].vehicles[]/properties[]) ma'lumotlar asosida töliq
+// avtomatik töldiriladi (qarang: extractAvtoUy). Rasmiy/norasmiy
+// daromad ("rasmiyRad"/"norasmiyRad") — tizim API'sida bu ikkisi uçun
 // alohida tuzilgan ma'lumot (egasi/tashkilot/miqdor, yoki norasmiy
-// bandlik turi) topilmadi — Nizomning 15-bandiga ko'ra bular ijtimoiy
-// xodimning o'z so'rovnomasida (savolnoma) qayd etiladi, standart
-// baholash API orqali ochiq emas — shuning uchun bular hamon qo'lda
+// bandlik turi) topilmadi — Nizomning 15-bandiga köra bular ijtimoiy
+// xodimning öz sörovnomasida (savolnoma) qayd etiladi, standart
+// baholaş API orqali oçiq emas — şuning uçun bular hamon qölda
 // kiritiladi.
 async function runRadFill(id, letterTabId, registration, statusCode, token) {
   const payload = {
@@ -633,31 +633,31 @@ async function runRadFill(id, letterTabId, registration, statusCode, token) {
   try {
     const summary = await fetchCurrentSummary(id, token);
     payload.radTizimSababi = (summary && summary.assessment && summary.assessment.rejectReasonText) || "";
-    // Faqat HAQIQATAN o'tmagan mezonlarga tegishli bo'limlar to'ldiriladi:
-    // masalan daromad bo'yicha rad etilgan oilada bitta (ruxsat etilgan)
-    // avtomobil bo'lsa, u "avtomobil sababli rad" deb xatga tushmasligi kerak.
+    // Faqat HAQIQATAN ötmagan mezonlarga tegişli bölimlar töldiriladi:
+    // masalan daromad böyiça rad etilgan oilada bitta (ruxsat etilgan)
+    // avtomobil bölsa, u "avtomobil sababli rad" deb xatga tuşmasligi kerak.
     const failed = failedCheckCodes(summary);
     const { avtoRad, uyRad } = extractAvtoUy(summary);
     if (failed.has("HH_NEW_VEHICLES_CHECK") || failed.has("HH_VEHICLES_CHECK")) payload.avtoRad = avtoRad;
     if (failed.has("HH_PROPERTIES_CHECK")) payload.uyRad = uyRad;
     if (failed.has("HH_INCOME_CHECK")) payload.rasmiyRad = extractRasmiyDaromad(summary);
-    // "O'rganish imkoniyati mavjud emas" (ijtimoiy xodim borganda oila
-    // yashash joyida bo'lmagan — Nizom 13-band) = "Uyda bo'lmagan".
+    // "Örganiş imkoniyati mavjud emas" (ijtimoiy xodim borganda oila
+    // yaşaş joyida bölmagan — Nizom 13-band) = "Uyda bölmagan".
     if (failed.has("HH_OPPORTUNITY_CHECK")) payload.uydaEmasRad = true;
   } catch (err) {
-    // Ma'lumotlarni olib bo'lmasa ham, umumiy maydonlar baribir to'ldiriladi
-    // — xodim sabab bo'limini to'liq qo'lda to'ldiradi.
+    // Ma'lumotlarni olib bölmasa ham, umumiy maydonlar baribir töldiriladi
+    // — xodim sabab bölimini töliq qölda töldiradi.
   }
 
   const fillReport = await fillLetterCommonFields(letterTabId, payload);
   return { template: "rad", payload, fillReport };
 }
 
-// "To'lov to'xtatilgan" — sr.ihma.uz'da hali doimiy kriteriy-checkbox
-// xaritasi yo'q (sabablar juda xilma-xil: bandlik, so'rovnoma va h.k.),
-// shuning uchun bu shablon hamon tizimning tayyor jumlasini
-// (assessment.rejectReasonText) to'g'ridan-to'g'ri erkin matn maydoniga
-// qo'yadi (qarang: reestr/templates/reestr/create.html "toxtatilganFields").
+// "Tölov töxtatilgan" — sr.ihma.uz'da hali doimiy kriteriy-checkbox
+// xaritasi yöq (sabablar juda xilma-xil: bandlik, sörovnoma va h.k.),
+// şuning uçun bu shablon hamon tizimning tayyor jumlasini
+// (assessment.rejectReasonText) töğridan-töğri erkin matn maydoniga
+// qöyadi (qarang: reestr/templates/reestr/create.html "toxtatilganFields").
 async function runToxtatilganFill(id, letterTabId, registration, token) {
   const payload = { ...commonLetterPayload(registration), tizimSababi: "" };
 
@@ -665,7 +665,7 @@ async function runToxtatilganFill(id, letterTabId, registration, token) {
     const summary = await fetchCurrentSummary(id, token);
     payload.tizimSababi = (summary && summary.assessment && summary.assessment.rejectReasonText) || "";
   } catch (err) {
-    // Sabab matnini olib bo'lmasa ham, umumiy maydonlar baribir to'ldiriladi.
+    // Sabab matnini olib bölmasa ham, umumiy maydonlar baribir töldiriladi.
   }
 
   const fillReport = await fillLetterCommonFields(letterTabId, payload);
@@ -673,7 +673,7 @@ async function runToxtatilganFill(id, letterTabId, registration, token) {
 }
 
 // ============================================================
-// TASDIQLASH — to'lov ma'lumotlari
+// TASDIQLAŞ — tölov ma'lumotlari
 // ============================================================
 const UZ_OYLAR = [
   "Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun",
@@ -691,14 +691,14 @@ function formatYearMonth(isoDateStr) {
   return `${m[1]}, ${UZ_OYLAR[monthIdx]}`;
 }
 
-// Ariza "Tasdiqlangan" (APPROVED, statusId=40) holatiga qachon o'tganini
-// holatlar tarixidan topadi — bu "Tasdiqlash sanasi" (tasdiq_davri) uchun
-// aniq manba (assessment/summary'da bunday sana yo'q).
-// Shu bilan birga, xuddi shu tarixdan ariza QAYTA tekshiruvdan o'tib
-// tasdiqlanganmi (aksincha, birinchi marta o'rganilib tasdiqlanganmi)
+// Ariza "Tasdiqlangan" (APPROVED, statusId=40) holatiga qaçon ötganini
+// holatlar tarixidan topadi — bu "Tasdiqlaş sanasi" (tasdiq_davri) uçun
+// aniq manba (assessment/summary'da bunday sana yöq).
+// Şu bilan birga, xuddi şu tarixdan ariza QAYTA tekşiruvdan ötib
+// tasdiqlanganmi (aksinça, birinçi marta örganilib tasdiqlanganmi)
 // ekanligini ham aniqlaydi — bunday holatlarda tizim status yozuvining
-// "note" maydoniga "Qayta tekshiruv" so'zini qo'shib qo'yadi (real
-// misolda ko'rilgan: "Qayta tekshiruv (jamoa qarori 2026-09-12): ...").
+// "note" maydoniga "Qayta tekşiruv" sözini qöşib qöyadi (real
+// misolda körilgan: "Qayta tekşiruv (jamoa qarori 2026-09-12): ...").
 async function fetchTasdiqlashHolati(id, token) {
   const history = await apiFetch(
     `${API_BASE}/Application/GetStatusHistory?id=${encodeURIComponent(id)}`,
@@ -713,9 +713,9 @@ async function fetchTasdiqlashHolati(id, token) {
   };
 }
 
-// Arizaning to'lov yozuvlarini (PayrollRegisterDetail/GetList) oladi va
-// eng so'nggisini (paidAt bo'yicha) qaytaradi. `applicationID` (katta ID)
-// bu endpoint uchun boshqa endpointlardan farqli maxsus kalit nomi.
+// Arizaning tölov yozuvlarini (PayrollRegisterDetail/GetList) oladi va
+// eng sönggisini (paidAt böyiça) qaytaradi. `applicationID` (katta ID)
+// bu endpoint uçun boshqa endpointlardan farqli maxsus kalit nomi.
 async function fetchLastPayment(id, token) {
   const data = await apiFetch(`${API_BASE}/PayrollRegisterDetail/GetList`, token, {
     method: "POST",
@@ -733,16 +733,16 @@ async function fetchLastPayment(id, token) {
   const sorted = rows.slice().sort((a, b) => new Date(a.paidAt) - new Date(b.paidAt));
   const last = sorted[sorted.length - 1];
   return {
-    // "pan" — karta raqami, tizimning o'zi qisman berkitilgan holda beradi
-    // (masalan "446614******9806") — shu ko'rinishida ishlatiladi.
+    // "pan" — karta raqami, tizimning özi qisman berkitilgan holda beradi
+    // (masalan "446614******9806") — şu körinişida işlatiladi.
     kartaRaqami: last.pan || "",
     tolovSum: last.totalSumm != null ? String(last.totalSumm) : "",
     tolovSanasi: formatYearMonth(last.paidAt),
   };
 }
 
-// "Tasdiqlash" — umumiy maydonlardan tashqari to'lov ma'lumotlarini ham
-// (tasdiqlangan sana + eng so'nggi to'lov: karta raqami/summasi/sanasi)
+// "Tasdiqlaş" — umumiy maydonlardan taşqari tölov ma'lumotlarini ham
+// (tasdiqlangan sana + eng sönggi tölov: karta raqami/summasi/sanasi)
 // avtomatik oladi.
 async function runTasdiqlandiFill(id, letterTabId, registration, token) {
   const payload = { ...commonLetterPayload(registration) };
@@ -752,7 +752,7 @@ async function runTasdiqlandiFill(id, letterTabId, registration, token) {
     payload.tasdiqSanasi = holati.tasdiqSanasi;
     payload.isQayta = holati.isQayta;
   } catch (err) {
-    // Sana/holat topilmasa ham qolgan maydonlar to'ldiriladi.
+    // Sana/holat topilmasa ham qolgan maydonlar töldiriladi.
   }
 
   try {
@@ -763,8 +763,8 @@ async function runTasdiqlandiFill(id, letterTabId, registration, token) {
       payload.tolovSanasi = payment.tolovSanasi;
     }
   } catch (err) {
-    // To'lov ma'lumotlarini olib bo'lmasa ham umumiy maydonlar to'ldiriladi
-    // — xodim qolganini qo'lda kiritadi.
+    // Tölov ma'lumotlarini olib bölmasa ham umumiy maydonlar töldiriladi
+    // — xodim qolganini qölda kiritadi.
   }
 
   const fillReport = await fillLetterCommonFields(letterTabId, payload);
@@ -776,10 +776,10 @@ async function runTasdiqlandiFill(id, letterTabId, registration, token) {
 //   "APPROVED"          -> "tasdiqlandi"
 //   "WAITING LIST"       -> "tayinlandi"
 //   "PENDING APPROVAL"   -> "arizaKiritilgan"
-//   "PAYMENT_SUSPENDED"  -> "toxtatilgan" (yangi: to'lov to'xtatilgan)
-//   "REJECTED" / "RECHECK_REJECTED" (yoki ichida "REJECT" so'zi bo'lgan
+//   "PAYMENT_SUSPENDED"  -> "toxtatilgan" (yangi: tölov töxtatilgan)
+//   "REJECTED" / "RECHECK_REJECTED" (yoki içida "REJECT" sözi bölgan
 //   boshqa variant) -> "rad"
-// Hech biri mos kelmasa, eng neytral variant — "arizaKiritilgan" qaytariladi.
+// Heç biri mos kelmasa, eng neytral variant — "arizaKiritilgan" qaytariladi.
 function decideTemplate(statusCode) {
   const code = String(statusCode || "").trim().toUpperCase();
   if (code === "APPROVED") return "tasdiqlandi";
@@ -790,7 +790,7 @@ function decideTemplate(statusCode) {
   return "arizaKiritilgan";
 }
 
-// Entry point for the "To'ldirish" button. Self-sufficient given just the
+// Entry point for the "Töldiriş" button. Self-sufficient given just the
 // id: opens/finds the letter-create page, asks sr.ihma.uz what the
 // ariza's real outcome is, clicks the matching template card on the page
 // itself (so the user sees the same selection they'd have made by hand),

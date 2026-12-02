@@ -17,7 +17,7 @@ const TEMPLATE_NOMLARI = {
   arizaKiritilgan: "Ariza kiritilgan",
 };
 
-// "Tasdiqlash" uchun avtomatik to'ldiriladigan to'lov maydonlari.
+// "Tasdiqlaş" uçun avtomatik töldiriladigan tölov maydonlari.
 const TOLOV_MAYDON_NOMLARI = {
   tasdiqSanasi: "Tasdiqlaş sanasi",
   tolovSanasi: "Tölov sanasi",
